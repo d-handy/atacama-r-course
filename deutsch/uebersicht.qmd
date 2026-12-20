@@ -1,0 +1,45 @@
+---
+title: "Kursübersicht"
+subtitle: "Methoden und Werkzeuge der Kapitel"
+toc: false
+---
+
+Zu jedem Kapitel stehen hier die Frage, die es beantwortet, und alle Methoden und Werkzeuge, die es einführt.
+
+## [1 Was misst eine Station?](kapitel-1.qmd)
+
+*Wie viel Regen ist viel Regen?*
+
+- RStudio und Notebook: Fenster, Hilfe, Projekt, Chunks, Pakete laden, Text formatieren, Rendern, Reproduzierbarkeit
+- Erste Auswertung: Daten einlesen, Zeilen filtern und sortieren, Spalten berechnen, Summe, Mittelwert und Median, Säulen- und Liniendiagramm
+- Stichprobe: Stichprobenverteilung und Standardfehler
+
+## 2 Messfehler oder Extremereignis? *(in Arbeit)*
+
+*Welchen Werten ist zu trauen?*
+
+- Daten aufbereiten: Trennzeichen und weitere Dateiformate, Datentypen, Datum und Zeit, Faktoren, Zeilen und Spalten ansprechen, Daten speichern
+- Umformen: Spalten auswählen, Gruppen bilden, Bedingungen verknüpfen
+- Beschreiben: Streuungsmaße und Quantile, Häufigkeiten und Anteile kategorialer Daten, Korrelation
+- Darstellen: die Grammatik von `ggplot2`, Histogramm, Boxplot, Linien-, Streu- und Balkendiagramm, Farbe und Facetten
+
+## 3 Sind Winterextreme bei El Niño stärker? *(in Arbeit)*
+
+*Wie groß ist der Zusammenhang?*
+
+- Lineare Regression: Aufbau und Annahmen des Modells, Anpassung mit `lm()`, numerischer und kategorialer Prädiktor, Koeffizienten deuten, Residuen grafisch prüfen
+
+## 4 Wie sicher ist das? *(in Arbeit)*
+
+*Was trägt die Stichprobe?*
+
+- Verteilungen: Normal- und t-Verteilung
+- Mittelwert: Konfidenzintervall und t-Test
+- Regression: Methode der kleinsten Quadrate, Standardfehler, Konfidenzintervalle, R²
+- Resampling: Bootstrap und Permutationstest, ihre Voraussetzungen und Grenzen
+
+## 5 Erkennt ein Algorithmus Ereignistypen? *(in Arbeit)*
+
+*Was leistet ein Modell an neuen Daten?*
+
+- Maschinelles Lernen: Klassifikation mit k nächsten Nachbarn, Trainings- und Testdaten, Kreuzvalidierung, Random Forest für die Vorhersage einer Messgröße, Wichtigkeit der Variablen
