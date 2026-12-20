@@ -147,6 +147,34 @@
     "text": "Literatur\n\n\nDirección Meteorológica de Chile. 2026. Lluvias históricas en el Norte Grande de Chile. El Clima Hoy, 21 de agosto de 2026. https://climatologia.meteochile.gob.cl.\n\n\nHouston, John. 2006. „Variability of precipitation in the Atacama Desert: its causes and hydrological impact“. International Journal of Climatology 26 (15): 2181–98. https://doi.org/10.1002/joc.1359.\n\n\nNOAA Climate Prediction Center. 2026. ONI and RONI index tables. https://www.cpc.ncep.noaa.gov/data/indices/.\n\n\nDennis Handy, Universität zu Köln. Kursmaterial unter CC BY-NC-SA 4.0, Daten unter den oben genannten Lizenzen."
   },
   {
+    "objectID": "deutsch/einrichtung.html",
+    "href": "deutsch/einrichtung.html",
+    "title": "Einrichtung am eigenen Rechner",
+    "section": "",
+    "text": "Im Computerraum sind R, RStudio Desktop und das Paket tidyverse bereits installiert. Diese Anleitung brauchen Sie nur, wenn Sie am eigenen Rechner arbeiten."
+  },
+  {
+    "objectID": "deutsch/einrichtung.html#r-und-rstudio-installieren",
+    "href": "deutsch/einrichtung.html#r-und-rstudio-installieren",
+    "title": "Einrichtung am eigenen Rechner",
+    "section": "R und RStudio installieren",
+    "text": "R und RStudio installieren\nInstallieren Sie zuerst R und danach RStudio Desktop. Quarto ist in RStudio enthalten.\n\nWindows: Unter Download R for Windows wählen Sie base und laden die aktuelle Version.\nmacOS: CRAN bietet zwei Installationsdateien an. Welche Sie brauchen, zeigt das Apple-Menü unter Über diesen Mac. Bei einem Chip „Apple M…“ nehmen Sie die Datei mit arm64 im Namen, bei einem Intel-Prozessor die mit x86_64.\nLinux: Folgen Sie den Hinweisen auf CRAN für Ihre Distribution."
+  },
+  {
+    "objectID": "deutsch/einrichtung.html#paket-installieren",
+    "href": "deutsch/einrichtung.html#paket-installieren",
+    "title": "Einrichtung am eigenen Rechner",
+    "section": "Paket installieren",
+    "text": "Paket installieren\nÖffnen Sie RStudio und geben Sie in der Console ein:\ninstall.packages(\"tidyverse\")\nDas kann einige Minuten dauern. Fragt R, ob Pakete „from sources“ installiert werden sollen, antworten Sie mit no. Die Installation brauchen Sie nur einmal und nach einem Update von R, etwa von 4.5 auf 4.6, erneut."
+  },
+  {
+    "objectID": "deutsch/einrichtung.html#installation-prüfen",
+    "href": "deutsch/einrichtung.html#installation-prüfen",
+    "title": "Einrichtung am eigenen Rechner",
+    "section": "Installation prüfen",
+    "text": "Installation prüfen\nlibrary(tidyverse)\nggplot(mpg, aes(x = displ, y = hwy)) + geom_point()\nErscheint unter Plots ein Punktdiagramm, ist alles bereit. Meldet R stattdessen there is no package called ‘tidyverse’, ist die Installation fehlgeschlagen. Führen Sie install.packages(\"tidyverse\") erneut aus und lesen Sie die Meldungen in der Console."
+  },
+  {
     "objectID": "deutsch/umgang-mit-ki.html",
     "href": "deutsch/umgang-mit-ki.html",
     "title": "Umgang mit KI",

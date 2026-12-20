@@ -155,10 +155,25 @@ div.csl-indent {
     <a class="nav-link active" href="../deutsch/index.html" aria-current="page"> 
 <span class="menu-text">Start</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../deutsch/uebersicht.html"> 
-<span class="menu-text">Kursübersicht</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-weiterführendes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Weiterführendes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-weiterführendes">    
+        <li>
+    <a class="dropdown-item" href="../deutsch/uebersicht.html">
+ <span class="dropdown-text">Kursübersicht</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../deutsch/weiterfuehrend.html">
+ <span class="dropdown-text">Hintergrund: Atacama und El Niño</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../deutsch/einrichtung.html">
+ <span class="dropdown-text">Einrichtung am eigenen Rechner</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../deutsch/umgang-mit-ki.html"> 
 <span class="menu-text">Umgang mit KI</span></a>
@@ -279,7 +294,7 @@ Abbildung&nbsp;1: Nordchile mit den Orten und Stationen dieser Seite. Kartengrun
 <section id="so-arbeiten-sie-mit-dem-kurs" class="level2">
 <h2 class="anchored" data-anchor-id="so-arbeiten-sie-mit-dem-kurs">So arbeiten Sie mit dem Kurs</h2>
 <ul>
-<li>Sie arbeiten mit R und RStudio. Im Computerraum sind beide und das Paket <code>tidyverse</code> installiert, am eigenen Rechner folgen Sie der <a href="einrichtung.qmd">Anleitung zur Einrichtung</a>.</li>
+<li>Sie arbeiten mit R und RStudio. Im Computerraum sind beide und das Paket <code>tidyverse</code> installiert, am eigenen Rechner folgen Sie der <a href="../deutsch/einrichtung.html">Anleitung zur Einrichtung</a>.</li>
 <li>Zu jedem Kapitel legen Sie in RStudio ein leeres Quarto-Notebook an. Am Ende enthält es Ihren Code, Ihre Ergebnisse und Ihre Deutung.</li>
 <li>Tippen Sie den Code selbst, denn beim Tippen machen Sie die Fehler, an denen Sie R lernen.</li>
 <li>Auf der Kursseite sehen Sie, wie der Code arbeitet, und prüfen Ihre Ergebnisse. Grafiken veranschaulichen die statistischen Konzepte. Der Code auf der Kursseite läuft in Ihrem Browser.</li>
