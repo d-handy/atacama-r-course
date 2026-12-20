@@ -1,0 +1,46 @@
+---
+title: "Umgang mit KI"
+subtitle: "Empfehlungen für das Lernen mit KI-Werkzeugen"
+toc: false
+---
+
+KI-Werkzeuge wie ChatGPT, Copilot, Claude oder Gemini schreiben brauchbaren R-Code. Ob der Code das Richtige rechnet, erkennen Sie aber nur, wenn Sie selbst Code geschrieben und gelesen haben. Diese Seite empfiehlt, wie Sie KI beim Durcharbeiten der Kapitel einsetzen. Belegen Sie den Kurs in einer Lehrveranstaltung, gelten für Prüfungsleistungen deren Vorgaben.
+
+::: {.frage}
+**Versuchen Sie jede Aufgabe zuerst selbst. Übernehmen Sie nur Code, den Sie Zeile für Zeile erklären können.**
+:::
+
+## Erst selbst, dann mit KI
+
+Schreiben Sie den Code einer Aufgabe zuerst selbst, auch wenn er nicht auf Anhieb läuft. Wenn Sie hängen bleiben, lassen Sie sich die Fehlermeldung oder die Funktion erklären und korrigieren den Code danach selbst. Schlägt Ihnen eine KI Code vor, führen Sie ihn aus und gehen ihn Zeile für Zeile durch, bevor Sie ihn übernehmen. Diese Übung brauchen Sie, sobald Sie in eigenen Analysen Code prüfen müssen, den eine KI geschrieben hat.
+
+## Was beim Lernen hilft
+
+- sich eine Fehlermeldung erklären lassen und den Code danach selbst korrigieren
+- sich eine R-Funktion, einen Code-Abschnitt oder einen statistischen Begriff erklären lassen, gern an einem Beispiel, das nichts mit der Aufgabe zu tun hat
+- die eigene, funktionierende Lösung kritisieren oder vereinfachen lassen
+- nach geeigneten Methoden oder Darstellungen fragen und selbst entscheiden und begründen, welche Sie verwenden
+- Rechtschreibung und Grammatik einzelner Sätze prüfen lassen
+
+## Was das Lernen kostet
+
+- die Aufgabe einfügen und die Antwort übernehmen
+- „Geht nicht, reparier das“ wiederholen, bis etwas läuft. Oft bleibt Code übrig, der ohne Fehlermeldung falsch rechnet.
+- die Deutung der Ergebnisse formulieren lassen. Die Sätze unter Ihren Ergebnissen schreiben Sie selbst, auch wenn Ihnen vorher eine KI den Code erklärt hat.
+- die Daten in ein KI-Werkzeug hochladen und Zahlen oder Grafiken von dort übernehmen. Jedes Ergebnis soll aus dem Code in Ihrem Notebook stammen, sonst kann es niemand nachrechnen.
+
+## Worauf Sie achten sollten
+
+KI-Werkzeuge antworten oft überzeugend und trotzdem falsch. Sie erfinden Funktionen und Argumente, schlagen veraltete vor oder machen falsche statistische Aussagen. Führen Sie vorgeschlagenen Code deshalb aus und prüfen Sie, ob die Zahl der Zeilen stimmt und einzelne Werte zu den Daten passen. Stimmt etwas nicht, führen Sie den Code Schritt für Schritt aus. Im Zweifel gelten die Kapitel und die Hilfe in R, etwa `?read_csv`.
+
+Bleiben Sie bei den Paketen aus dem Kurs, also beim tidyverse. KI schlägt oft andere Pakete vor, und deren Code können Sie nicht mit den Kapiteln abgleichen.
+
+Geben Sie keine personenbezogenen Daten in KI-Werkzeuge ein, etwa Namen oder Matrikelnummern.
+
+## KI-Einsatz offenlegen
+
+Halten Sie im Notebook fest, wo Sie KI genutzt haben. So können Sie und andere später nachvollziehen, welcher Code woher stammt.
+
+- Nennen Sie am Anfang des Notebooks in einem kurzen Absatz die KI-Werkzeuge, mit Version oder Modell, soweit bekannt.
+- Kennzeichnen Sie Chunks, deren Code wesentlich von einer KI stammt, mit einem Kommentar, z. B. `# KI-unterstützt`, und notieren Sie dazu, wie Sie das Ergebnis geprüft haben.
+- Fügen Sie am Ende einen Chunk mit `sessionInfo()` ein. Er hält fest, mit welcher R-Version und welchen Paketversionen Ihre Ergebnisse entstanden sind.
