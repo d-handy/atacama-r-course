@@ -18,7 +18,3 @@ The course is currently under development. The first chapter is available in Ger
 
 - **Weather stations:** Hoffmeister, D. (2018). Meteorological and soil measurements of the permanent weather stations in the Atacama desert, Chile. CRC1211 Database. [doi:10.5880/CRC1211DB.1](https://doi.org/10.5880/CRC1211DB.1). CC BY-NC-SA 4.0.
 - **Event catalogue:** Matus, F. et al. (2026). Extreme precipitation events: a comprehensive catalog for northern Chile (17.5°S to 30.0°S). *Earth System Science Data* 18, 7861–7881. [doi:10.5194/essd-18-7861-2026](https://doi.org/10.5194/essd-18-7861-2026). CC BY 4.0.
-
-## License
-
-© 2026 Dennis Handy. All course material, including code and derived data, is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
