@@ -54,9 +54,9 @@ Nordchile mit den Orten und Stationen dieser Seite. Kartengrundlage: Natural Ear
 
 Die Atacama im Norden Chiles ist die trockenste Wüste außerhalb der Polargebiete. Trotzdem maß eine Wetterstation an ihrer Küste nördlich von Taltal vom 16. bis 18. August 2026 knapp 45 mm Regen. Eine zweite Station wenige Kilometer landeinwärts maß in diesen drei Tagen 18 mm, mehr als in jedem der sieben Jahre davor. Der Sturm brachte Hagel und Schnee, weiter nördlich löste er in Iquique eine Schlammlawine und in Tocopilla Überschwemmungen aus [@dmc2026].
 
-Zur selben Zeit entwickelte sich im Pazifik ein sehr starker El Niño, nach einem der beiden gängigen Indizes der stärkste seit Beginn der Messreihe 1950 ([mehr dazu](weiterfuehrend.qmd#rekord)) [@cpc2026]. Im Süden der Atacama bringen El-Niño-Winter im Mittel mehr Regen [@houston2006]. Der El Niño hält noch an, und ob er diesen Sturm begünstigt hat, ist bisher nicht untersucht. Den Zusammenhang selbst könnte ohnehin kein einzelner Sturm zeigen, dafür müssen Sie viele Winter vergleichen.
+Zur selben Zeit entwickelte sich im Pazifik ein sehr starker El Niño, nach einem der beiden gängigen Indizes der stärkste seit Beginn der Messreihe 1950 ([mehr dazu](weiterfuehrend.qmd#rekord)) [@cpc2026]. Im Süden der Atacama bringen El-Niño-Winter im Mittel mehr Regen [@houston2006]. Der El Niño hält noch an, und ob er diesen Sturm begünstigt hat, ist bisher nicht untersucht. Ob El-Niño-Winter stärkere Extremregen bringen, zeigt erst der Vergleich vieler Winter.
 
-Regen kann in der Atacama zerstören und ein Naturwunder hervorbringen, manchmal am selben Küstenabschnitt. An der Ruta 1, der Küstenstraße zwischen Paposo und El Cobre nördlich der beiden Wetterstationen, wurden Schwemmfächer reaktiviert, vermutlich beim Sturm vom August. Sie spülten die Straße an vielen Stellen weg.
+An der Ruta 1, der Küstenstraße zwischen Paposo und El Cobre nördlich der beiden Wetterstationen, wurden Schwemmfächer reaktiviert, vermutlich beim Sturm vom August. Sie spülten die Straße an vielen Stellen weg.
 
 ![Ruta 1 zwischen Paposo und El Cobre, Oktober 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0](../images/kuestenstrasse.jpg){fig-alt="Eine Küstenstraße in der Wüste ist auf breiter Fläche von Geröll und großen Felsblöcken bedeckt und ausgewaschen, im Hintergrund der Pazifik und ein intaktes Straßenstück."}
 
@@ -78,9 +78,9 @@ Um die Frage mit Daten zu beantworten, muss sie messbar werden. Sie müssen fest
 
 Jede dieser Festlegungen kann das Ergebnis verändern. Welche Winter als El-Niño-Winter gelten, hängt zum Beispiel davon ab, welchen Index man verwendet ([mehr dazu](weiterfuehrend.qmd#rekord)).
 
-Die Daten dafür sind 41 Winter von 1979 bis 2019 aus einem veröffentlichten Ereigniskatalog. Bei so wenigen Wintern kann ein Unterschied zwischen El-Niño-Wintern und den übrigen auch zufällig entstehen. Wie groß er ist und wie deutlich er sich vom Zufall abhebt, prüfen Sie mit statistischen Verfahren. Der Kurs führt dafür von den ersten Codezeilen in R bis zu Regression und maschinellem Lernen.
+Grundlage sind 41 Winter von 1979 bis 2019 aus einem veröffentlichten Ereigniskatalog. Bei so wenigen Wintern kann ein Unterschied zwischen El-Niño-Wintern und den übrigen auch zufällig entstehen. Wie groß er ist und wie deutlich er sich vom Zufall abhebt, prüfen Sie mit statistischen Verfahren. Der Kurs führt dafür von den ersten Codezeilen in R bis zu Regression und maschinellem Lernen.
 
-Der Kurs begleitet die Masterveranstaltung „Methoden der Datenerhebung und Datenanalyse“ in der Geographie an der Universität zu Köln. Die Daten stammen direkt aus der Forschung. Die beiden Wetterstationen nördlich von Taltal betreibt der Kölner [Sonderforschungsbereich 1211 „Earth – Evolution at the dry limit“](https://sfb1211.uni-koeln.de/), und mit ihren Messungen arbeiten Sie in Kapitel 1.
+Der Kurs begleitet die Masterveranstaltung „Methoden der Datenerhebung und Datenanalyse“ in der Geographie an der Universität zu Köln. Die beiden Wetterstationen nördlich von Taltal betreibt der Kölner [Sonderforschungsbereich 1211 „Earth – Evolution at the dry limit“](https://sfb1211.uni-koeln.de/), und mit ihren Messungen arbeiten Sie in Kapitel 1.
 
 Programmierkenntnisse brauchen Sie nicht. Der Kurs steht außerdem allen offen, die Statistik mit R im Selbststudium lernen möchten.
 
@@ -88,8 +88,8 @@ Programmierkenntnisse brauchen Sie nicht. Der Kurs steht außerdem allen offen, 
 
 - Sie arbeiten mit R und RStudio. Im Computerraum des Kölner Kurses sind beide und das Paket `tidyverse` installiert, am eigenen Rechner folgen Sie der [Anleitung zur Einrichtung](einrichtung.qmd).
 - Zu jedem Kapitel legen Sie in RStudio ein leeres Quarto-Notebook an. Am Ende enthält es Ihren Code, Ihre Ergebnisse und Ihre Deutung.
-- Tippen Sie den Code selbst, denn beim Tippen machen Sie die Fehler, an denen Sie R lernen.
-- Auf der Kursseite sehen Sie, wie der Code arbeitet, und prüfen Ihre Ergebnisse. Grafiken veranschaulichen die statistischen Konzepte. Der Code auf der Kursseite läuft in Ihrem Browser.
+- Tippen Sie den Code selbst, statt ihn zu kopieren. So lernen Sie die Schreibweise und üben, Fehlermeldungen zu lesen.
+- Auf der Kursseite sehen Sie, wie der Code arbeitet, und prüfen Ihre Ergebnisse. In interaktiven Grafiken probieren Sie Konzepte selbst aus, etwa wie stark die Mittelwerte von Stichproben schwanken. Der Code auf der Kursseite läuft in Ihrem Browser.
 - Versuchen Sie jede Aufgabe erst selbst und vergleichen Sie danach. Das gilt auch für KI-Werkzeuge. Wie Sie sie sinnvoll einsetzen, steht unter [Umgang mit KI](umgang-mit-ki.qmd).
 
 Die Diskussionsfragen am Ende der Kapitel eignen sich auch für die Arbeit in der Gruppe.

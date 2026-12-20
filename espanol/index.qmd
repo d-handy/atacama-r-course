@@ -54,9 +54,9 @@ Norte de Chile con las localidades y estaciones de esta página. Cartografía ba
 
 El desierto de Atacama, en el norte de Chile, es el desierto más árido fuera de las regiones polares. Aun así, una estación meteorológica en su costa, al norte de Taltal, midió casi 45 mm de lluvia del 16 al 18 de agosto de 2026. Una segunda estación, pocos kilómetros tierra adentro, midió 18 mm en esos tres días, más que en cualquiera de los siete años anteriores. La tormenta trajo granizo y nieve; más al norte provocó un aluvión en Iquique e inundaciones en Tocopilla [@dmc2026].
 
-Al mismo tiempo se desarrollaba en el Pacífico un El Niño muy intenso, según uno de los dos índices habituales el más intenso desde el inicio de la serie de mediciones en 1950 ([más información](contexto.qmd#record)) [@cpc2026]. En el sur de Atacama, los inviernos con El Niño traen en promedio más lluvia [@houston2006]. El Niño aún continúa, y si favoreció esta tormenta no se ha investigado hasta ahora. De todos modos, ninguna tormenta aislada podría mostrar la relación en sí; para ello hay que comparar muchos inviernos.
+Al mismo tiempo se desarrollaba en el Pacífico un El Niño muy intenso, según uno de los dos índices habituales el más intenso desde el inicio de la serie de mediciones en 1950 ([más información](contexto.qmd#record)) [@cpc2026]. En el sur de Atacama, los inviernos con El Niño traen en promedio más lluvia [@houston2006]. El Niño aún continúa, y si favoreció esta tormenta no se ha investigado hasta ahora. Si los inviernos con El Niño traen lluvias extremas más intensas solo se ve al comparar muchos inviernos.
 
-En Atacama, la lluvia puede destruir y también dar lugar a una maravilla natural, a veces en el mismo tramo de costa. En la Ruta 1, la carretera costera entre Paposo y El Cobre, al norte de las dos estaciones meteorológicas, se reactivaron abanicos aluviales, probablemente durante la tormenta de agosto. Se llevaron la carretera en muchos puntos.
+En la Ruta 1, la carretera costera entre Paposo y El Cobre, al norte de las dos estaciones meteorológicas, se reactivaron abanicos aluviales, probablemente durante la tormenta de agosto. Se llevaron la carretera en muchos puntos.
 
 ![Ruta 1 entre Paposo y El Cobre, octubre de 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0](../images/kuestenstrasse.jpg){fig-alt="Una carretera costera en el desierto está cubierta y socavada en una amplia superficie por escombros y grandes bloques de roca; al fondo, el Pacífico y un tramo intacto de la carretera."}
 
@@ -78,9 +78,9 @@ Para responder la pregunta con datos, esta debe volverse medible. Usted debe def
 
 Cada una de estas definiciones puede cambiar el resultado. Qué inviernos se consideran inviernos con El Niño depende, por ejemplo, del índice que se utilice ([más información](contexto.qmd#record)).
 
-Los datos para ello son 41 inviernos, de 1979 a 2019, tomados de un catálogo de eventos publicado. Con tan pocos inviernos, una diferencia entre los inviernos con El Niño y los demás también puede surgir por azar. Qué tan grande es y con qué claridad se distingue del azar lo comprobará con métodos estadísticos. Para ello, el curso lo lleva desde las primeras líneas de código en R hasta la regresión y el aprendizaje automático.
+La base son 41 inviernos, de 1979 a 2019, tomados de un catálogo de eventos publicado. Con tan pocos inviernos, una diferencia entre los inviernos con El Niño y los demás también puede surgir por azar. Qué tan grande es y con qué claridad se distingue del azar lo comprobará con métodos estadísticos. Para ello, el curso lo lleva desde las primeras líneas de código en R hasta la regresión y el aprendizaje automático.
 
-El curso acompaña la asignatura de maestría «Methoden der Datenerhebung und Datenanalyse» (Métodos de recolección y análisis de datos) de Geografía en la Universidad de Colonia. Los datos provienen directamente de la investigación. Las dos estaciones meteorológicas al norte de Taltal son operadas por el [Centro de Investigación Colaborativa 1211 «Earth – Evolution at the dry limit»](https://sfb1211.uni-koeln.de/) de Colonia, y con sus mediciones trabajará usted en el capítulo 1.
+El curso acompaña la asignatura de maestría «Methoden der Datenerhebung und Datenanalyse» (Métodos de recolección y análisis de datos) de Geografía en la Universidad de Colonia. Las dos estaciones meteorológicas al norte de Taltal son operadas por el [Centro de Investigación Colaborativa 1211 «Earth – Evolution at the dry limit»](https://sfb1211.uni-koeln.de/) de Colonia, y con sus mediciones trabajará usted en el capítulo 1.
 
 No necesita conocimientos de programación. Además, el curso está abierto a todas las personas que deseen aprender estadística con R de forma autodidacta.
 
@@ -88,8 +88,8 @@ No necesita conocimientos de programación. Además, el curso está abierto a to
 
 - Usted trabaja con R y RStudio. En la sala de computación del curso de Colonia están instalados ambos y el paquete `tidyverse`; en su propio computador, siga las [instrucciones de instalación](instalacion.qmd).
 - Para cada capítulo, cree en RStudio un notebook de Quarto vacío. Al final contendrá su código, sus resultados y su interpretación.
-- Escriba el código usted mismo, porque al escribirlo comete los errores con los que se aprende R.
-- En la página del curso verá cómo funciona el código y podrá comprobar sus resultados. Los gráficos ilustran los conceptos estadísticos. El código de la página del curso se ejecuta en su navegador.
+- Escriba el código usted mismo en lugar de copiarlo. Así aprende la sintaxis y practica la lectura de los mensajes de error.
+- En la página del curso verá cómo funciona el código y podrá comprobar sus resultados. En gráficos interactivos usted mismo pone a prueba los conceptos, por ejemplo cuánto varían las medias de las muestras. El código de la página del curso se ejecuta en su navegador.
 - Intente primero resolver cada tarea por su cuenta y compare después. Esto también vale para las herramientas de IA. Cómo usarlas de manera adecuada se explica en [Uso de la IA](uso-de-ia.qmd).
 
 Las preguntas para discutir al final de los capítulos también sirven para el trabajo en grupo.

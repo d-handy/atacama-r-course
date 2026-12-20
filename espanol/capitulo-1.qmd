@@ -350,7 +350,7 @@ Haga clic sobre el notebook en *Render* o presione Ctrl + Mayús + K (Mac: Cmd +
 
 En la página aparecen arriba el título del encabezado y, debajo, su frase, el código y la tabla.
 
-Si el [renderizado](glosario.qmd#renderizar) se interrumpe, el mensaje indica la línea. Aparece en la pestaña *Background Jobs*, junto a la Console. La causa más frecuente: un objeto se creó en la Console o en un chunk situado más abajo. En la sesión nueva, ese objeto todavía no existe en ese punto. Por eso el renderizado es la prueba de si su análisis es reproducible. A partir de ahora, renderice después de cada sección de este capítulo.
+Si el [renderizado](glosario.qmd#renderizar) se interrumpe, el mensaje indica la línea. Aparece en la pestaña *Background Jobs*, junto a la Console. A menudo, un objeto se creó en la Console o en un chunk situado más abajo. En la sesión nueva, ese objeto todavía no existe en ese punto. Si el renderizado funciona, su informe surge solo del notebook. Por eso, a partir de ahora, renderice después de cada sección de este capítulo.
 
 ## 3 Un día de tormenta en cifras
 
@@ -541,7 +541,7 @@ ggplot(storm_17, aes(x = hour, y = rain_mm)) +
   geom_col()
 ```
 
-En `ggplot2`, las capas se unen con `+`, no con `|>`. Esta confusión es el error más frecuente al graficar.
+En `ggplot2`, las capas se unen con `+`, no con `|>`. Si los confunde, R se detiene y pregunta en el mensaje: *Did you use `%>%` or `|>` instead of `+`?*
 
 **Paso 3: las etiquetas.** `labs()` es otra capa:
 
@@ -576,7 +576,7 @@ Después cambie en la primera línea `storm_17` por `storm`. ¿Qué muestra ahor
 ::: {.callout-note collapse="true"}
 ## Respuesta
 
-Las barras de los tres días se apilan unas sobre otras según la hora. El gráfico parece un único día muy lluvioso. R no informa ningún error, porque el código es válido. Lo que no es correcto es lo que el gráfico afirma.
+Las barras de los tres días se apilan unas sobre otras según la hora. El gráfico parece un único día muy lluvioso. R no informa ningún error, porque el código es válido. R no comprueba si un gráfico muestra lo que parece mostrar. Eso tiene que hacerlo usted.
 :::
 
 ### ¿Qué tan concentrada cayó la lluvia?
@@ -680,7 +680,7 @@ A continuación, determine en qué hora se alcanzó la mitad del total diario. Y
 En la hora que comienza a las 15:00, la suma acumulada supera los 12,65 mm. La primera mitad se repartió en casi 16 horas; la segunda cayó esencialmente hasta las 20:00.
 :::
 ::: {.mistake data-value="14" data-tol="0"}
-Hasta las 14:00 inclusive habían caído 10,4 mm. Eso todavía está por debajo de la mitad, 12,65 mm.
+Hasta las 14:00 inclusive habían caído 10,4 mm, menos que la mitad del total diario (12,65 mm).
 :::
 ::: {.mistake data-value="16" data-tol="0"}
 Ese es el número de la fila. Las horas se cuentan desde 0; lea el valor en la columna hour.
@@ -716,7 +716,7 @@ storm_17 |>
 
 - **Las fases de lluvia:** Hasta las 5:00 cayeron 6,1 mm; a las 11:00, 2,5 mm en una hora; de las 15:00 a las 19:00, 14,7 mm en cinco horas.
 - **Las pausas:** De las 6:00 a las 10:00 se sumaron solo 0,4 mm. Después de las 20:00 no cayó nada más.
-- **Lo que la suma oculta:** La suma de 25,3 mm no dice que más de la mitad cayó en la tarde, en pocas horas. Para la escorrentía, lo que cuenta es esta intensidad.
+- **Lo que la suma oculta:** La suma de 25,3 mm no dice que más de la mitad cayó en la tarde, en pocas horas.
 :::
 
 ## 4 Cierre
@@ -725,11 +725,11 @@ storm_17 |>
 
 | Pregunta | Respuesta después de este capítulo |
 |---|---|
-| ¿Qué vemos? | En un día cayeron 25,3 mm. En la segunda estación, 2026 aportó más que cada uno de los siete años anteriores. |
+| ¿Qué vemos? | En un día cayeron 25,3 mm. En la segunda estación cayó en los tres días de la tormenta más que en cualquiera de los siete años anteriores. |
 | ¿Qué tan seguro es? | Los 25,3 mm valen para un punto de la costa; 6 km tierra adentro cayeron ese mismo día 5,4 mm. Si los propios valores medidos son correctos lo comprobaremos en el capítulo 2. |
 | ¿Qué no podemos concluir? | Que llueva tanto «en el Atacama», que los extremos estén aumentando o que El Niño haya sido la causa. |
 
-Dónde están las estaciones rara vez es casualidad: están donde alguien tenía una pregunta, dinero y acceso. Lo que sabemos sobre «el Atacama» se basa en ubicaciones de este tipo.
+Dónde se instalan las estaciones lo deciden personas: según su pregunta de investigación y según qué lugares son accesibles y asequibles. Las afirmaciones sobre «el Atacama» se apoyan en estos pocos puntos.
 
 ### Para discutir
 
@@ -815,7 +815,7 @@ sum(storm_17$rain_mm) / (24 * 6)
 - **El cálculo:** El valor está calculado correctamente, como media de 144 valores.
 - **La magnitud medida:** La precipitación se acumula; por eso al día le corresponde una suma. Para la temperatura, la media sería lo adecuado.
 - **Lo que falta:** Con la indicación «mm por 10 minutos, media diaria», el valor sería inequívoco.
-- **La consecuencia:** Quien lee 0,18 mm como precipitación diaria considera irrelevante un día extremo.
+- **La consecuencia:** Leídos como precipitación diaria, 0,18 mm hacen que un día con 25,3 mm parezca casi seco.
 :::
 
 ### Lectura

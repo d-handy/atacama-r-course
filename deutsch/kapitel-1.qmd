@@ -350,7 +350,7 @@ Klicken Sie über dem Notebook auf *Render* oder drücken Sie Strg + Umschalt + 
 
 Auf der Seite stehen oben der Titel aus dem Kopf, darunter Ihr Satz, der Code und die Tabelle.
 
-Bricht das [Rendern](glossar.qmd#rendern) ab, nennt die Meldung die Zeile. Sie steht im Reiter *Background Jobs* neben der Console. Die häufigste Ursache: Ein Objekt wurde in der Console angelegt oder in einem Chunk, der weiter unten steht. In der frischen Sitzung gibt es das Objekt an dieser Stelle noch nicht. Das Rendern ist deshalb der Test, ob Ihre Auswertung reproduzierbar ist. Rendern Sie von nun an nach jedem Abschnitt dieses Kapitels.
+Bricht das [Rendern](glossar.qmd#rendern) ab, nennt die Meldung die Zeile. Sie steht im Reiter *Background Jobs* neben der Console. Oft wurde ein Objekt in der Console angelegt oder in einem Chunk, der weiter unten steht. In der frischen Sitzung gibt es das Objekt an dieser Stelle noch nicht. Läuft das Rendern durch, entsteht Ihr Bericht allein aus dem Notebook. Rendern Sie deshalb von nun an nach jedem Abschnitt dieses Kapitels.
 
 ## 3 Ein Sturmtag in Zahlen
 
@@ -541,7 +541,7 @@ ggplot(storm_17, aes(x = hour, y = rain_mm)) +
   geom_col()
 ```
 
-In `ggplot2` verbindet `+` die Ebenen, nicht `|>`. Diese Verwechslung ist der häufigste Fehler beim Zeichnen.
+In `ggplot2` verbindet `+` die Ebenen, nicht `|>`. Verwechseln Sie beides, bricht R ab und fragt in der Meldung: *Did you use `%>%` or `|>` instead of `+`?*
 
 **Schritt 3: die Beschriftung.** `labs()` ist eine weitere Ebene:
 
@@ -576,7 +576,7 @@ Ihr Titel darf anders lauten. Er sollte Station und Datum nennen.
 ::: {.callout-note collapse="true"}
 ## Auflösung
 
-Die Säulen der drei Tage werden je Uhrzeit aufeinandergestapelt. Das Diagramm sieht aus wie ein einziger, sehr nasser Tag. R meldet keinen Fehler, denn der Code ist gültig. Nur die Aussage stimmt nicht.
+Die Säulen der drei Tage werden je Uhrzeit aufeinandergestapelt. Das Diagramm sieht aus wie ein einziger, sehr nasser Tag. R meldet keinen Fehler, denn der Code ist gültig. Ob ein Diagramm zeigt, was es zu zeigen scheint, prüft R nicht. Das müssen Sie selbst tun.
 :::
 
 ### Wie konzentriert fiel der Regen?
@@ -680,7 +680,7 @@ Bestimmen Sie danach, in welcher Stunde die Hälfte der Tagessumme erreicht war.
 In der Stunde ab 15 Uhr überschreitet die kumulierte Summe 12,65 mm. Die erste Hälfte verteilte sich auf fast 16 Stunden, die zweite fiel im Wesentlichen bis 20 Uhr.
 :::
 ::: {.mistake data-value="14" data-tol="0"}
-Bis einschließlich 14 Uhr sind 10,4 mm gefallen. Das liegt noch unter der Hälfte von 12,65 mm.
+Bis einschließlich 14 Uhr sind 10,4 mm gefallen, weniger als die Hälfte der Tagessumme (12,65 mm).
 :::
 ::: {.mistake data-value="16" data-tol="0"}
 Das ist die Nummer der Zeile. Die Stunden zählen ab 0, lesen Sie den Wert in der Spalte hour ab.
@@ -716,7 +716,7 @@ storm_17 |>
 
 - **Die Regenphasen:** Bis 5 Uhr fielen 6,1 mm, um 11 Uhr in einer Stunde 2,5 mm, von 15 bis 19 Uhr 14,7 mm in fünf Stunden.
 - **Die Pausen:** Von 6 bis 10 Uhr kamen nur 0,4 mm hinzu. Nach 20 Uhr fiel nichts mehr.
-- **Was die Summe verschweigt:** Die Summe von 25,3 mm sagt nicht, dass mehr als die Hälfte am Nachmittag in wenigen Stunden fiel. Für den Abfluss zählt diese Intensität.
+- **Was die Summe verschweigt:** Die Summe von 25,3 mm sagt nicht, dass mehr als die Hälfte am Nachmittag in wenigen Stunden fiel.
 :::
 
 ## 4 Abschluss
@@ -725,11 +725,11 @@ storm_17 |>
 
 | Frage | Antwort nach diesem Kapitel |
 |---|---|
-| Was sehen wir? | An einem Tag fielen 25,3 mm. An der zweiten Station brachte 2026 mehr als jedes der sieben Vorjahre. |
+| Was sehen wir? | An einem Tag fielen 25,3 mm. An der zweiten Station fiel in den drei Sturmtagen mehr als in jedem der sieben Jahre davor. |
 | Wie sicher ist es? | Die 25,3 mm gelten für einen Punkt an der Küste, 6 km landeinwärts fielen am selben Tag 5,4 mm. Ob die Messwerte selbst stimmen, prüfen wir in Kapitel 2. |
 | Was dürfen wir nicht schließen? | Dass es „in der Atacama“ so viel regnet, dass Extreme zunehmen oder dass El Niño die Ursache war. |
 
-Wo Stationen stehen, ist selten Zufall: Sie stehen dort, wo jemand eine Frage, Geld und Zugang hatte. Was wir über „die Atacama“ wissen, beruht auf solchen Standorten.
+Wo Stationen stehen, entscheiden Menschen: nach ihrer Fragestellung und danach, welche Orte erreichbar und bezahlbar sind. Aussagen über „die Atacama“ stützen sich auf diese wenigen Punkte.
 
 ### Zur Diskussion
 
@@ -815,7 +815,7 @@ sum(storm_17$rain_mm) / (24 * 6)
 - **Die Rechnung:** Der Wert ist korrekt gebildet, als Mittel über 144 Werte.
 - **Die Messgröße:** Niederschlag sammelt sich an, deshalb gehört zum Tag eine Summe. Bei der Temperatur wäre das Mittel sinnvoll.
 - **Das Fehlende:** Mit der Angabe „mm je 10 Minuten, Tagesmittel“ wäre der Wert eindeutig.
-- **Die Folge:** Wer 0,18 mm als Tagesniederschlag liest, hält einen Extremtag für belanglos.
+- **Die Folge:** Als Tagesniederschlag gelesen, lassen 0,18 mm einen Tag mit 25,3 mm fast trocken erscheinen.
 :::
 
 ### Lektüre

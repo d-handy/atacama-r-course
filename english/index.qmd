@@ -54,9 +54,9 @@ Northern Chile with the places and stations on this page. Base map: Natural Eart
 
 The Atacama in northern Chile is the driest desert outside the polar regions. Even so, a weather station on its coast north of Taltal measured almost 45 mm of rain from 16 to 18 August 2026. A second station a few kilometres inland measured 18 mm in these three days, more than in any of the seven years before. The storm brought hail and snow; further north it triggered a mudflow in Iquique and floods in Tocopilla [@dmc2026].
 
-At the same time, a very strong El Niño was developing in the Pacific, by one of the two common indices the strongest since the record began in 1950 ([more on this](background.qmd#record)) [@cpc2026]. In the south of the Atacama, El Niño winters bring more rain on average [@houston2006]. The El Niño is still ongoing, and whether it favoured this storm has not yet been studied. In any case, no single storm could show the relationship itself; for that you need to compare many winters.
+At the same time, a very strong El Niño was developing in the Pacific, by one of the two common indices the strongest since the record began in 1950 ([more on this](background.qmd#record)) [@cpc2026]. In the south of the Atacama, El Niño winters bring more rain on average [@houston2006]. The El Niño is still ongoing, and whether it favoured this storm has not yet been studied. Whether El Niño winters bring heavier extreme rainfall only becomes clear by comparing many winters.
 
-In the Atacama, rain can destroy and can bring forth a natural wonder, sometimes on the same stretch of coast. On Ruta 1, the coastal road between Paposo and El Cobre north of the two weather stations, alluvial fans were reactivated, presumably during the August storm. They washed away the road in many places.
+On Ruta 1, the coastal road between Paposo and El Cobre north of the two weather stations, alluvial fans were reactivated, presumably during the August storm. They washed away the road in many places.
 
 ![Ruta 1 between Paposo and El Cobre, October 2026. Photo: Dennis Handy, CC BY-NC-SA 4.0](../images/kuestenstrasse.jpg){fig-alt="A coastal road in the desert is covered over a wide area with rubble and large boulders and washed out; in the background the Pacific and an intact section of road."}
 
@@ -78,9 +78,9 @@ To answer the question with data, it has to become measurable. You have to decid
 
 Each of these decisions can change the result. Which winters count as El Niño winters depends, for example, on which index you use ([more on this](background.qmd#record)).
 
-The data for this are 41 winters from 1979 to 2019 from a published event catalogue. With so few winters, a difference between El Niño winters and the others can also arise by chance. How large it is and how clearly it stands out from chance, you test with statistical methods. To get there, the course leads from the first lines of code in R to regression and machine learning.
+The basis is 41 winters from 1979 to 2019 from a published event catalogue. With so few winters, a difference between El Niño winters and the others can also arise by chance. How large it is and how clearly it stands out from chance, you test with statistical methods. To get there, the course leads from the first lines of code in R to regression and machine learning.
 
-The course accompanies the master's course “Methods of Data Collection and Data Analysis” in Geography at the University of Cologne. The data come straight from research. The two weather stations north of Taltal are operated by the Cologne [Collaborative Research Centre 1211 “Earth – Evolution at the dry limit”](https://sfb1211.uni-koeln.de/), and you work with their measurements in Chapter 1.
+The course accompanies the master's course “Methods of Data Collection and Data Analysis” in Geography at the University of Cologne. The two weather stations north of Taltal are operated by the Cologne [Collaborative Research Centre 1211 “Earth – Evolution at the dry limit”](https://sfb1211.uni-koeln.de/), and you work with their measurements in Chapter 1.
 
 You do not need any programming experience. The course is also open to anyone who wants to learn statistics with R through self-study.
 
@@ -88,8 +88,8 @@ You do not need any programming experience. The course is also open to anyone wh
 
 - You work with R and RStudio. In the computer room of the Cologne course, both are installed along with the package `tidyverse`; on your own computer, follow the [setup instructions](setup.qmd).
 - For each chapter you create an empty Quarto notebook in RStudio. By the end it contains your code, your results and your interpretation.
-- Type the code yourself, because while typing you make the mistakes from which you learn R.
-- On the course page you see how the code works and check your results. Graphics illustrate the statistical concepts. The code on the course page runs in your browser.
+- Type the code yourself instead of copying it. This way you learn the syntax and practise reading error messages.
+- On the course page you see how the code works and check your results. In interactive graphics you try out concepts yourself, for example how much the means of samples vary. The code on the course page runs in your browser.
 - Try each task yourself first and compare afterwards. This also applies to AI tools. How to use them sensibly is described under [Using AI](using-ai.qmd).
 
 The discussion questions at the end of the chapters are also suitable for group work.

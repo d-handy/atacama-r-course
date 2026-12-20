@@ -350,7 +350,7 @@ Click *Render* above the notebook or press Ctrl + Shift + K (Mac: Cmd + Shift + 
 
 At the top of the page is the title from the header, below it your sentence, the code and the table.
 
-If [rendering](glossary.qmd#rendering) stops, the message names the line. It appears in the *Background Jobs* tab next to the Console. The most common cause: an object was created in the Console or in a chunk further down. In the fresh session that object does not yet exist at this point. Rendering is therefore the test of whether your analysis is reproducible. From now on, render after every section of this chapter.
+If [rendering](glossary.qmd#rendering) stops, the message names the line. It appears in the *Background Jobs* tab next to the Console. Often an object was created in the Console or in a chunk further down. In the fresh session that object does not yet exist at this point. If rendering succeeds, your report comes from the notebook alone. From now on, therefore, render after every section of this chapter.
 
 ## 3 A storm day in numbers
 
@@ -541,7 +541,7 @@ ggplot(storm_17, aes(x = hour, y = rain_mm)) +
   geom_col()
 ```
 
-In `ggplot2`, `+` connects the layers, not `|>`. Mixing the two up is the most common mistake when plotting.
+In `ggplot2`, `+` connects the layers, not `|>`. If you mix the two up, R stops and asks in the message: *Did you use `%>%` or `|>` instead of `+`?*
 
 **Step 3: the labels.** `labs()` is another layer:
 
@@ -576,7 +576,7 @@ Then change `storm_17` to `storm` in the first line. What does the chart show no
 ::: {.callout-note collapse="true"}
 ## Answer
 
-The bars of the three days are stacked on top of each other for each hour. The chart looks like a single, very wet day. R reports no error, because the code is valid. Only the statement is wrong.
+The bars of the three days are stacked on top of each other for each hour. The chart looks like a single, very wet day. R reports no error, because the code is valid. R does not check whether a chart shows what it appears to show. You have to do that yourself.
 :::
 
 ### How concentrated was the rain?
@@ -680,7 +680,7 @@ Then determine in which hour half of the daily total had been reached. You have 
 In the hour starting at 15:00, the cumulative sum exceeds 12.65 mm. The first half was spread over almost 16 hours; the second fell essentially by 20:00.
 :::
 ::: {.mistake data-value="14" data-tol="0"}
-Up to and including 14:00, 10.4 mm had fallen. That is still below the halfway mark of 12.65 mm.
+Up to and including 14:00, 10.4 mm had fallen, less than half the daily total (12.65 mm).
 :::
 ::: {.mistake data-value="16" data-tol="0"}
 That is the row number. The hours count from 0; read the value in the column hour.
@@ -716,7 +716,7 @@ storm_17 |>
 
 - **The rain phases:** By 05:00, 6.1 mm had fallen; at 11:00, 2.5 mm in one hour; from 15:00 to 19:00, 14.7 mm in five hours.
 - **The pauses:** From 06:00 to 10:00 only 0.4 mm was added. After 20:00 nothing more fell.
-- **What the total conceals:** The total of 25.3 mm does not tell you that more than half fell in a few hours in the afternoon. For runoff, this intensity is what counts.
+- **What the total conceals:** The total of 25.3 mm does not tell you that more than half fell in a few hours in the afternoon.
 :::
 
 ## 4 Wrap-up
@@ -725,11 +725,11 @@ storm_17 |>
 
 | Question | Answer after this chapter |
 |---|---|
-| What do we see? | On one day, 25.3 mm fell. At the second station, 2026 brought more than any of the seven previous years. |
+| What do we see? | On one day, 25.3 mm fell. At the second station, more fell in the three days of the storm than in any of the seven years before. |
 | How certain is it? | The 25.3 mm apply to one point on the coast; 6 km inland, 5.4 mm fell on the same day. Whether the measurements themselves are correct, we check in Chapter 2. |
 | What must we not conclude? | That it rains this much “in the Atacama”, that extremes are increasing, or that El Niño was the cause. |
 
-Where stations are located is rarely a matter of chance: they stand where someone had a question, money and access. What we know about “the Atacama” rests on such locations.
+Where stations are located is decided by people: according to their research question and to which places are accessible and affordable. Statements about “the Atacama” rest on these few points.
 
 ### For discussion
 
@@ -815,7 +815,7 @@ sum(storm_17$rain_mm) / (24 * 6)
 - **The calculation:** The value is calculated correctly, as a mean over 144 values.
 - **The measured quantity:** Rainfall accumulates, so a day calls for a sum. For temperature the mean would make sense.
 - **What is missing:** With the label “mm per 10 minutes, daily mean”, the value would be unambiguous.
-- **The consequence:** Anyone who reads 0.18 mm as the daily rainfall takes an extreme day to be insignificant.
+- **The consequence:** Read as daily rainfall, 0.18 mm makes a day with 25.3 mm look almost dry.
 :::
 
 ### Reading

@@ -5,45 +5,37 @@ subtitle: "The Atacama and El Niño"
 
 This page explores the case study in more depth. The sections are independent of one another, and you need none of them for the chapters.
 
-## Why the Atacama is so dry {#atacama}
+## The Atacama
+
+### Why the Atacama is so dry {#atacama}
 
 The Atacama in northern Chile is the driest desert outside the polar regions. In its core, less than 2 mm of precipitation falls per year on average [@ritter2026], and in many places years pass without any significant rain. There are three main reasons for this: in the subtropical high-pressure zone the air subsides, so that hardly any rain clouds form. The Andes shield the desert to the east, and off the coast, upwelling deep water cools the air coming from the Pacific [@wilcox2016].
 
-## Since when has the Atacama been so dry? {#aridity}
+### Since when has the Atacama been so dry? {#aridity}
 
 That the high-pressure zone, the Andes and cold coastal water keep the Atacama dry is hardly disputed. What remains open is which of these factors was decisive, and when. Houston and Hartley [-@houston2003] link the onset of extreme aridity to the uplift of the Andes and a stronger cold ocean current 15 to 10 million years ago. Garreaud et al. [-@garreaud2010] tested this explanation with a climate model in which they lowered the Andes. Because the Atacama stayed dry in that case and only received more rain when the ocean off the coast warmed, they consider the cold water more important than the mountains.
 
 The datings also differ widely. Hartley and Chong [-@hartley2002] conclude from sediments that the desert has been hyperarid only since the late Pliocene, that is, for about three million years. On the other hand, some quartz pebbles have lain at the surface since the Oligocene or even longer, which points to a much earlier desiccation, possibly as early as the Eocene [@ritter2026]. The two can be reconciled if the climatic differences within the desert are taken into account [@ritter2018].
 
-## What El Niño is {#enso}
+## El Niño
+
+### What El Niño is and where the name comes from {#enso}
 
 Normally the trade winds push the warm surface water of the tropical Pacific westwards, while cold water wells up off South America. Every few years the trade winds weaken, and the central and eastern Pacific warms for several months. This phase is called El Niño, its cold counterpart La Niña. Because ocean and atmosphere interact in this process, it is called the *El Niño–Southern Oscillation*, ENSO for short.
-
-## Where the name El Niño comes from {#name}
 
 “El Niño”, the Christ Child, was originally the name of an ocean current that appeared every year around Christmas off northern Peru and Ecuador. That today we use it to mean a warming of the entire tropical Pacific goes back to research, for example to Bjerknes [-@bjerknes1969], who linked sea temperature to a large-scale fluctuation in air pressure, the Southern Oscillation. According to Adamson [-@adamson2022], however, economic and geopolitical interests played as large a part in this as the observations did.
 
 How El Niño is defined also has practical consequences, because development funding, for example, can depend on it [@adamson2022]. In early 2017, only the far eastern tropical Pacific off South America warmed, after which heavy rainfall caused severe damage in Peru and Ecuador [@garreaud2018]. According to Adamson, the usual definitions made it harder to prepare for this “coastal El Niño” in Peru.
 
-## Why El Niño does not bring rain everywhere {#rain}
+### Why El Niño does not bring rain everywhere {#rain}
 
 The Atacama receives rain from two directions. Houston [-@houston2006] showed this for 27 stations between 18° and 28° South: in the north and east it rains in summer, when moist air from Amazonia crosses the Andes; in the south it rains in winter, when the moisture comes from the Pacific. Heavy summer rains are more frequent in La Niña years, while winter rainfall tends to be higher in El Niño years. Accordingly, the flood that inundated the city of Calama in February 2001 also fell during a La Niña [@houston2005].
 
 In the dry core, there is an additional factor. According to Vicencio et al. [-@vicencio2024], three quarters of the rain days there are triggered by moist flows from the north, and these are more frequent when there is no El Niño under way. Anyone who adds up rain from the whole Atacama can therefore easily overlook a relationship with ENSO.
 
-ENSO acts only indirectly. For it to rain, a suitable weather situation has to develop, and ENSO influences how favourable the conditions for this are [@houston2006]. In March 2015, this was an upper-level low over the Pacific.
+ENSO acts only indirectly. For it to rain, a suitable weather situation has to develop, and ENSO influences how favourable the conditions for this are [@houston2006].
 
-## The Chañaral flood of 2015 {#chanaral}
-
-From 24 to 26 March 2015, more than 40 mm of rain fell in a single day at several places in the south of the Atacama [@bozkurt2016]. The Río Salado, which otherwise carries hardly any water, swelled to an estimated 1000 m³/s, and in the coastal town of Chañaral the water stood more than 4.5 m deep in places. In the region, 31 people died, 16 were reported missing, and around 30,000 had to leave their homes [@wilcox2016].
-
-The rain was triggered by an upper-level low that was strong but not exceptional. Bozkurt et al. [-@bozkurt2016] therefore investigated what role the unusually warm ocean played, and simulated the same low without this warming. Over northern Chile, 60 to 80% less rain then fell. This is, however, a single event in a single model.
-
-How high the water rose in the town was, however, also due to the town itself. Over decades, copper mines had discharged 150 to 200 million tonnes of mine waste into the bay, and building on the banks had narrowed the riverbed. Contreras et al. [-@contreras2024] recalculated the flood twice: with the terrain before the flood and with the terrain after it, when the interventions carried less weight. With the terrain before the flood, the deposits, about 10 m high, dammed the water and directed it towards the town centre, and the flooded area was almost 12% larger.
-
-Although unusually heavy rain had been forecast, there was no flood forecast on the basis of which the town could have been evacuated [@wilcox2016]. Instead, many people warned one another. This is reported by almost all of the 38 affected people from Chañaral and Diego de Almagro whom Pérez Tello et al. [-@perez2022] interviewed. The interviewees, however, were selected purposively and by snowball sampling, so the selection is not representative.
-
-## Is the 2026 El Niño a record? {#record}
+### Is the 2026 El Niño a record? {#record}
 
 That depends on which index you use. The ONI indicates how strongly the three-month mean sea temperature in the central equatorial Pacific deviates from the mean of a 30-year reference period, which is updated every five years. The RONI subtracts from this the mean deviation of the tropics as a whole. It thus indicates how much more this region deviates than the tropics on average. The US National Weather Service has used it as the official index since 1 February 2026 [@nws2026]. By the ONI, 2026 is a record; by the RONI, so far it is not:
 
@@ -56,8 +48,7 @@ That depends on which index you use. The ONI indicates how strongly the three-mo
 
 ## Questions for further thought
 
-1. Was the Chañaral flood a natural disaster? What data would you need to support your answer?
-2. Suppose an aid organisation pays out funds as soon as an ENSO index exceeds a threshold. What changes if it switches from the ONI to the RONI?
+1. Suppose an aid organisation pays out funds as soon as an ENSO index exceeds a threshold. What changes if it switches from the ONI to the RONI?
 
 ## References
 
