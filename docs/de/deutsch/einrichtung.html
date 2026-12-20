@@ -200,7 +200,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Im Computerraum sind R, RStudio Desktop und das Paket <code>tidyverse</code> bereits installiert. Diese Anleitung brauchen Sie nur, wenn Sie am eigenen Rechner arbeiten.</p>
+<p>Im Computerraum des Kölner Kurses sind R, RStudio Desktop und das Paket <code>tidyverse</code> bereits installiert. Dort brauchen Sie nur den letzten Abschnitt, <em>RStudio einstellen</em>. Am eigenen Rechner gehen Sie alle Schritte der Reihe nach durch.</p>
 <section id="r-und-rstudio-installieren" class="level2">
 <h2 class="anchored" data-anchor-id="r-und-rstudio-installieren">R und RStudio installieren</h2>
 <p>Installieren Sie zuerst <a href="https://cran.r-project.org/">R</a> und danach <a href="https://posit.co/download/rstudio-desktop/">RStudio Desktop</a>. Quarto ist in RStudio enthalten.</p>
@@ -211,16 +211,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 </section>
 <section id="paket-installieren" class="level2">
-<h2 class="anchored" data-anchor-id="paket-installieren">Paket installieren</h2>
+<h2 class="anchored" data-anchor-id="paket-installieren">Pakete installieren</h2>
 <p>Öffnen Sie RStudio und geben Sie in der <em>Console</em> ein:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Das kann einige Minuten dauern. Fragt R, ob Pakete „from sources“ installiert werden sollen, antworten Sie mit <code>no</code>. Die Installation brauchen Sie nur einmal und nach einem Update von R, etwa von 4.5 auf 4.6, erneut.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"tidyverse"</span>, <span class="st">"nycflights13"</span>))</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>nycflights13</code> enthält Beispieldaten für die Lektüre in Kapitel 1.</p>
+<p>Das kann einige Minuten dauern. Fragt R, ob Pakete „from sources“ installiert werden sollen, antworten Sie mit <code>no</code>. Sie installieren die Pakete nur einmal. Nach einem Update von R, etwa von 4.5 auf 4.6, wiederholen Sie die Installation.</p>
 </section>
 <section id="installation-prüfen" class="level2">
 <h2 class="anchored" data-anchor-id="installation-prüfen">Installation prüfen</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> hwy)) <span class="sc">+</span> <span class="fu">geom_point</span>()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Erscheint unter <em>Plots</em> ein Punktdiagramm, ist alles bereit. Meldet R stattdessen <em>there is no package called ‘tidyverse’</em>, ist die Installation fehlgeschlagen. Führen Sie <code>install.packages("tidyverse")</code> erneut aus und lesen Sie die Meldungen in der Console.</p>
+</section>
+<section id="rstudio-einstellen" class="level2">
+<h2 class="anchored" data-anchor-id="rstudio-einstellen">RStudio einstellen</h2>
+<p>Zwei Einstellungen gelten für alle Projekte. Nehmen Sie sie einmal vor, unter <em>Tools → Global Options</em>, und bestätigen Sie mit <em>OK</em>:</p>
+<ul>
+<li><strong>General:</strong> Entfernen Sie den Haken bei <em>Restore .RData into workspace at startup</em> und stellen Sie <em>Save workspace to .RData on exit</em> auf <em>Never</em>. Sonst lädt RStudio beim Start Objekte aus der letzten Sitzung, und Fehler fallen erst beim Rendern auf.</li>
+<li><strong>Code:</strong> Aktivieren Sie <em>Use native pipe operator</em>. Dann setzt Strg + Umschalt + M (Mac: Cmd + Umschalt + M) die Pipe <code>|&gt;</code> ein, die der Kurs verwendet.</li>
+</ul>
 
 
 </section>

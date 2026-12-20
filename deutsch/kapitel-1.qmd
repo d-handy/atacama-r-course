@@ -25,7 +25,7 @@ webr:
 - Daten einlesen, Zeilen auswählen und sortieren, Spalten berechnen, Kennzahlen bilden und darstellen,
 - eine Kennzahl wählen, die zur Messgröße passt, und die Wahl begründen.
 
-**Voraussetzungen:** R, RStudio und das Paket `tidyverse` ([Einrichtung am eigenen Rechner](einrichtung.qmd); im Computerraum ist alles bereits installiert).
+**Voraussetzungen:** R, RStudio und das Paket `tidyverse` ([Einrichtung am eigenen Rechner](einrichtung.qmd); im Computerraum des Kölner Kurses ist alles bereits installiert).
 
 **So ist das Kapitel aufgebaut:** Jeder neue Befehl wird zuerst an einem Beispiel gezeigt und Zeile für Zeile erklärt. Danach wenden Sie ihn selbst auf andere Daten an, und die Kursseite prüft Ihr Ergebnis. Den Code für diese Aufgaben finden Sie nicht im Text. Bei den Selbsttests erscheinen Hinweis und Lösungsweg erst nach einem eigenen Versuch.
 :::
@@ -208,7 +208,7 @@ Tippen Sie die erste Zeile aus dem Block oben, `rain <- c(0.0, 0.1, 0.3, 2.5, 0.
 
 Daraus ergibt sich eine Arbeitsteilung. In der Console probieren Sie aus und schlagen nach. Alles, was zu Ihrem Ergebnis gehört, steht im Notebook.
 
-In der Grundeinstellung speichert RStudio beim Beenden alle Objekte in einer Datei `.RData` und lädt sie beim nächsten Start wieder. Dann stehen im Environment Objekte, die keiner Ihrer Chunks erzeugt hat, und Fehler fallen erst beim Rendern auf. Schalten Sie das einmalig ab, unter *Tools → Global Options → General*:
+In der Grundeinstellung speichert RStudio beim Beenden alle Objekte in einer Datei `.RData` und lädt sie beim nächsten Start wieder. Dann stehen im Environment Objekte, die keiner Ihrer Chunks erzeugt hat, und Fehler fallen erst beim Rendern auf. Falls Sie das nicht schon unter [RStudio einstellen](einrichtung.qmd#rstudio-einstellen) getan haben, schalten Sie es einmalig ab, unter *Tools → Global Options → General*:
 
 - Entfernen Sie den Haken bei *Restore .RData into workspace at startup*.
 - Stellen Sie *Save workspace to .RData on exit* auf *Never*.
@@ -360,7 +360,7 @@ storm_16 <- storm |>
 
 - `|>` heißt [Pipe](glossar.qmd#pipe) und liest sich als „und dann“: Nimm `storm`, und dann filtere.
 - `storm |> filter(…)` bedeutet dasselbe wie `filter(storm, …)`: Die Pipe setzt das Objekt links als erstes Argument der Funktion rechts ein.
-- Sie tippen `|>` mit Strg + Umschalt + M (Mac: Cmd + Umschalt + M). Damit RStudio dabei `|>` einsetzt und nicht die ältere Schreibweise `%>%`, aktivieren Sie einmal unter *Tools → Global Options → Code* die Option *Use native pipe operator*.
+- Sie tippen `|>` mit Strg + Umschalt + M (Mac: Cmd + Umschalt + M). Damit RStudio dabei `|>` einsetzt und nicht die ältere Schreibweise `%>%`, aktivieren Sie unter *Tools → Global Options → Code* die Option *Use native pipe operator*, falls Sie das nicht schon unter [RStudio einstellen](einrichtung.qmd#rstudio-einstellen) getan haben.
 - `filter()` behält die Zeilen, für die eine Bedingung zutrifft.
 - `date == "2026-08-16"` ist diese Bedingung. R prüft sie für jede Zeile und erhält `TRUE` oder `FALSE`. Das Datum steht in Anführungszeichen, weil es kein Objektname ist. R wandelt den Text dabei in ein Datum um und vergleicht zwei Daten.
 - `storm_16 <-` speichert das Ergebnis. Im *Environment* erscheint `storm_16` mit 24 Beobachtungen. `storm` selbst bleibt unverändert.

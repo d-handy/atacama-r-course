@@ -275,7 +275,7 @@ div.csl-indent {
 <li>Daten einlesen, Zeilen auswählen und sortieren, Spalten berechnen, Kennzahlen bilden und darstellen,</li>
 <li>eine Kennzahl wählen, die zur Messgröße passt, und die Wahl begründen.</li>
 </ul>
-<p><strong>Voraussetzungen:</strong> R, RStudio und das Paket <code>tidyverse</code> (<a href="../deutsch/einrichtung.html">Einrichtung am eigenen Rechner</a>; im Computerraum ist alles bereits installiert).</p>
+<p><strong>Voraussetzungen:</strong> R, RStudio und das Paket <code>tidyverse</code> (<a href="../deutsch/einrichtung.html">Einrichtung am eigenen Rechner</a>; im Computerraum des Kölner Kurses ist alles bereits installiert).</p>
 <p><strong>So ist das Kapitel aufgebaut:</strong> Jeder neue Befehl wird zuerst an einem Beispiel gezeigt und Zeile für Zeile erklärt. Danach wenden Sie ihn selbst auf andere Daten an, und die Kursseite prüft Ihr Ergebnis. Den Code für diese Aufgaben finden Sie nicht im Text. Bei den Selbsttests erscheinen Hinweis und Lösungsweg erst nach einem eigenen Versuch.</p>
 </div>
 <section id="die-station" class="level2">
@@ -506,7 +506,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicmFpbiA8LSBjKDAuMCwgMC4x
 </div>
 <p>Tippen Sie die erste Zeile aus dem Block oben, <code>rain &lt;- c(0.0, 0.1, 0.3, 2.5, 0.5, 0.0)</code>, in die Console und drücken Sie Enter. Im Bereich <em>Environment</em> erscheint <code>rain</code> mit seinen Werten.</p>
 <p>Daraus ergibt sich eine Arbeitsteilung. In der Console probieren Sie aus und schlagen nach. Alles, was zu Ihrem Ergebnis gehört, steht im Notebook.</p>
-<p>In der Grundeinstellung speichert RStudio beim Beenden alle Objekte in einer Datei <code>.RData</code> und lädt sie beim nächsten Start wieder. Dann stehen im Environment Objekte, die keiner Ihrer Chunks erzeugt hat, und Fehler fallen erst beim Rendern auf. Schalten Sie das einmalig ab, unter <em>Tools → Global Options → General</em>:</p>
+<p>In der Grundeinstellung speichert RStudio beim Beenden alle Objekte in einer Datei <code>.RData</code> und lädt sie beim nächsten Start wieder. Dann stehen im Environment Objekte, die keiner Ihrer Chunks erzeugt hat, und Fehler fallen erst beim Rendern auf. Falls Sie das nicht schon unter <a href="../deutsch/einrichtung.html#rstudio-einstellen">RStudio einstellen</a> getan haben, schalten Sie es einmalig ab, unter <em>Tools → Global Options → General</em>:</p>
 <ul>
 <li>Entfernen Sie den Haken bei <em>Restore .RData into workspace at startup</em>.</li>
 <li>Stellen Sie <em>Save workspace to .RData on exit</em> auf <em>Never</em>.</li>
@@ -702,7 +702,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicmFpbiA8LSBjKDAuMCwgMC4x
 <ul>
 <li><code>|&gt;</code> heißt <a href="../deutsch/glossar.html#pipe">Pipe</a> und liest sich als „und dann“: Nimm <code>storm</code>, und dann filtere.</li>
 <li><code>storm |&gt; filter(…)</code> bedeutet dasselbe wie <code>filter(storm, …)</code>: Die Pipe setzt das Objekt links als erstes Argument der Funktion rechts ein.</li>
-<li>Sie tippen <code>|&gt;</code> mit Strg + Umschalt + M (Mac: Cmd + Umschalt + M). Damit RStudio dabei <code>|&gt;</code> einsetzt und nicht die ältere Schreibweise <code>%&gt;%</code>, aktivieren Sie einmal unter <em>Tools → Global Options → Code</em> die Option <em>Use native pipe operator</em>.</li>
+<li>Sie tippen <code>|&gt;</code> mit Strg + Umschalt + M (Mac: Cmd + Umschalt + M). Damit RStudio dabei <code>|&gt;</code> einsetzt und nicht die ältere Schreibweise <code>%&gt;%</code>, aktivieren Sie unter <em>Tools → Global Options → Code</em> die Option <em>Use native pipe operator</em>, falls Sie das nicht schon unter <a href="../deutsch/einrichtung.html#rstudio-einstellen">RStudio einstellen</a> getan haben.</li>
 <li><code>filter()</code> behält die Zeilen, für die eine Bedingung zutrifft.</li>
 <li><code>date == "2026-08-16"</code> ist diese Bedingung. R prüft sie für jede Zeile und erhält <code>TRUE</code> oder <code>FALSE</code>. Das Datum steht in Anführungszeichen, weil es kein Objektname ist. R wandelt den Text dabei in ein Datum um und vergleicht zwei Daten.</li>
 <li><code>storm_16 &lt;-</code> speichert das Ergebnis. Im <em>Environment</em> erscheint <code>storm_16</code> mit 24 Beobachtungen. <code>storm</code> selbst bleibt unverändert.</li>
