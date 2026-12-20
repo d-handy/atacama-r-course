@@ -1,0 +1,65 @@
+---
+title: "Hintergrund"
+subtitle: "Die Atacama und El Niño"
+---
+
+Diese Seite vertieft das Fallbeispiel. Die Abschnitte sind voneinander unabhängig, und für die Kapitel brauchen Sie keinen davon.
+
+## Warum die Atacama so trocken ist {#atacama}
+
+Die Atacama im Norden Chiles ist die trockenste Wüste außerhalb der Polargebiete. In ihrem Kern fallen im Mittel weniger als 2 mm Niederschlag im Jahr [@ritter2026], und an vielen Orten vergehen Jahre ohne nennenswerten Regen. Das hat vor allem drei Gründe: Im subtropischen Hochdruckgebiet sinkt die Luft ab, sodass sich kaum Regenwolken bilden. Die Anden schirmen die Wüste nach Osten ab, und vor der Küste kühlt aufsteigendes Tiefenwasser die Luft, die vom Pazifik kommt [@wilcox2016].
+
+## Seit wann ist die Atacama so trocken? {#trockenheit}
+
+Dass Hochdruckgebiet, Anden und kaltes Küstenwasser die Atacama trocken halten, ist kaum umstritten. Offen ist, welcher dieser Faktoren den Ausschlag gab und wann. Houston und Hartley [-@houston2003] bringen den Beginn der extremen Trockenheit mit der Hebung der Anden und einem stärkeren kalten Meeresstrom vor 15 bis 10 Millionen Jahren in Verbindung. Garreaud et al. [-@garreaud2010] haben diese Erklärung mit einem Klimamodell geprüft, in dem sie die Anden absenkten. Weil die Atacama dabei trocken blieb und erst mehr Regen bekam, wenn sich der Ozean vor der Küste erwärmte, halten sie das kalte Wasser für wichtiger als das Gebirge.
+
+Auch die Datierungen gehen weit auseinander. Hartley und Chong [-@hartley2002] schließen aus Sedimenten, dass die Wüste erst seit dem späten Pliozän hyperarid ist, also seit ungefähr drei Millionen Jahren. Andererseits liegen manche Quarzkiesel seit dem Oligozän oder noch länger an der Oberfläche, was für eine sehr viel frühere Austrocknung spricht, möglicherweise schon im Eozän [@ritter2026]. Beides lässt sich vereinbaren, wenn man die Klimaunterschiede innerhalb der Wüste berücksichtigt [@ritter2018].
+
+## Was El Niño ist {#enso}
+
+Normalerweise schieben die Passatwinde das warme Oberflächenwasser des tropischen Pazifiks nach Westen, während vor Südamerika kaltes Wasser aufsteigt. Alle paar Jahre lassen die Passate nach, und der zentrale und östliche Pazifik erwärmt sich für mehrere Monate. Diese Phase heißt El Niño, ihr kaltes Gegenstück La Niña. Weil Ozean und Atmosphäre dabei zusammenwirken, spricht man von der *El Niño–Southern Oscillation*, kurz ENSO.
+
+## Woher der Name El Niño kommt {#name}
+
+„El Niño“, das Christkind, war ursprünglich der Name einer Meeresströmung, die jedes Jahr um Weihnachten vor Nordperu und Ecuador auftrat. Dass wir damit heute eine Erwärmung des gesamten tropischen Pazifiks meinen, geht auf die Forschung zurück, etwa auf Bjerknes [-@bjerknes1969], der die Meerestemperatur mit einer großräumigen Luftdruckschwankung in Verbindung brachte, der Southern Oscillation. Adamson [-@adamson2022] zufolge hatten wirtschaftliche und geopolitische Interessen daran aber ebenso viel Anteil wie die Beobachtungen.
+
+Wie El Niño definiert ist, hat auch praktische Folgen, weil davon zum Beispiel Entwicklungsgelder abhängen können [@adamson2022]. Anfang 2017 erwärmte sich nur der äußerste Osten des tropischen Pazifiks vor Südamerika, worauf in Peru und Ecuador schwere Regenfälle mit großen Schäden folgten [@garreaud2018]. Adamson zufolge haben die üblichen Definitionen die Vorsorge für diesen „Küsten-El-Niño“ in Peru erschwert.
+
+## Warum El Niño nicht überall Regen bringt {#regen}
+
+Die Atacama bekommt aus zwei Richtungen Regen. Houston [-@houston2006] hat das an 27 Stationen zwischen 18° und 28° Süd gezeigt: Im Norden und Osten regnet es im Sommer, wenn feuchte Luft aus Amazonien über die Anden gelangt, im Süden im Winter, wenn die Feuchte vom Pazifik kommt. Starke Sommerregen sind in La-Niña-Jahren häufiger, die Winterregen fallen in El-Niño-Jahren eher höher aus. So fiel auch die Flut, die im Februar 2001 die Stadt Calama überschwemmte, in eine La Niña [@houston2005].
+
+Im trockenen Kern kommt noch etwas hinzu. Dort werden nach Vicencio et al. [-@vicencio2024] drei Viertel der Regentage von feuchten Strömungen aus dem Norden ausgelöst, und die sind häufiger, wenn gerade kein El Niño herrscht. Wer Regen aus der ganzen Atacama zusammenzählt, kann einen Zusammenhang mit ENSO deshalb leicht übersehen.
+
+ENSO wirkt nur mittelbar. Damit es regnet, muss eine passende Wetterlage entstehen, und ENSO beeinflusst, wie günstig die Bedingungen dafür sind [@houston2006]. Im März 2015 war das ein Höhentief über dem Pazifik.
+
+## Die Flut von Chañaral 2015 {#chanaral}
+
+Vom 24. bis 26. März 2015 fielen im Süden der Atacama an mehreren Orten mehr als 40 mm Regen an einem Tag [@bozkurt2016]. Der Río Salado, der sonst kaum Wasser führt, schwoll auf schätzungsweise 1000 m³/s an, und in der Küstenstadt Chañaral stand das Wasser stellenweise über 4,5 m hoch. In der Region starben 31 Menschen, 16 wurden vermisst, und rund 30 000 mussten ihr Zuhause verlassen [@wilcox2016].
+
+Ausgelöst wurde der Regen von einem Höhentief, das zwar stark, aber nicht außergewöhnlich war. Bozkurt et al. [-@bozkurt2016] haben deshalb untersucht, welche Rolle der ungewöhnlich warme Ozean spielte, und dasselbe Tief ohne diese Erwärmung simuliert. Über Nordchile fielen dann 60 bis 80 % weniger Regen. Das ist allerdings ein einzelnes Ereignis in einem einzelnen Modell.
+
+Wie hoch das Wasser in der Stadt stand, lag aber auch an der Stadt selbst. Kupferminen hatten über Jahrzehnte 150 bis 200 Millionen Tonnen Abraum in die Bucht geleitet, und am Ufer war gebaut worden, wodurch das Flussbett enger wurde. Contreras et al. [-@contreras2024] haben die Flut zweimal nachgerechnet: mit dem Gelände vor der Flut und mit dem danach, als die Eingriffe weniger ins Gewicht fielen. Mit dem Gelände vor der Flut stauten die etwa 10 m hohen Ablagerungen das Wasser und lenkten es zum Stadtzentrum, und die überflutete Fläche war fast 12 % größer.
+
+Obwohl ungewöhnlich starker Regen vorhergesagt war, gab es keine Flutvorhersage, auf die hin man die Stadt hätte evakuieren können [@wilcox2016]. Viele Menschen warnten sich stattdessen gegenseitig. Das berichten fast alle der 38 Betroffenen aus Chañaral und Diego de Almagro, die Pérez Tello et al. [-@perez2022] befragt haben. Die Befragten wurden allerdings gezielt und im Schneeballverfahren ausgewählt, die Auswahl ist also nicht repräsentativ.
+
+## Ist der El Niño 2026 ein Rekord? {#rekord}
+
+Das hängt davon ab, welchen Index man verwendet. Der ONI gibt an, wie stark die Meerestemperatur im zentralen äquatorialen Pazifik im Dreimonatsmittel vom Mittel eines 30-jährigen Bezugszeitraums abweicht, der alle fünf Jahre fortgeschrieben wird. Der RONI zieht davon die mittlere Abweichung der gesamten Tropen ab. Er gibt also an, wie viel stärker diese Region abweicht als die Tropen im Mittel. Der US-Wetterdienst verwendet ihn seit dem 1. Februar 2026 als offiziellen Index [@nws2026]. Nach dem ONI ist 2026 ein Rekord, nach dem RONI bisher nicht:
+
+| Index | Sept.–Nov. 2026 | höchster Wert davor |
+|---|---|---|
+| ONI | 2,73 °C | 2,59 °C (Nov. 2015–Jan. 2016) |
+| RONI | 2,15 °C | 2,40 °C (Dez. 1982–Febr. 1983) |
+
+: Werte: @cpc2026
+
+## Fragen zum Weiterdenken
+
+1. War die Flut von Chañaral eine Naturkatastrophe? Welche Daten bräuchten Sie, um das zu begründen?
+2. Angenommen, eine Hilfsorganisation zahlt Gelder aus, sobald ein ENSO-Index einen Schwellenwert überschreitet. Was ändert sich, wenn sie vom ONI zum RONI wechselt?
+
+## Literatur
+
+::: {#refs}
+:::
