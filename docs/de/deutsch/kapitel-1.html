@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Was misst eine Station? – Methoden der Datenerhebung und Datenanalyse</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5e5398e5186bb49c3f4e32da25f41598.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
+  }
+}</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../stil.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Zum Hauptinhalt springen</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Website">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Methoden der Datenerhebung und Datenanalyse</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigation umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../deutsch/index.html"> 
+<span class="menu-text">Start</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../deutsch/kapitel-1.html" aria-current="page"> 
+<span class="menu-text">Kapitel 1</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-weiterführendes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Weiterführendes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-weiterführendes">    
+        <li>
+    <a class="dropdown-item" href="../deutsch/uebersicht.html">
+ <span class="dropdown-text">Kursübersicht</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../deutsch/weiterfuehrend.html">
+ <span class="dropdown-text">Hintergrund: Atacama und El Niño</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../deutsch/einrichtung.html">
+ <span class="dropdown-text">Einrichtung am eigenen Rechner</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../deutsch/glossar.html">
+ <span class="dropdown-text">Glossar</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../deutsch/umgang-mit-ki.html"> 
+<span class="menu-text">Umgang mit KI</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Suchen"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="1">
+    <h2 id="toc-title">Auf dieser Seite</h2>
+   
+  <ul>
+  <li><a href="#die-station" id="toc-die-station" class="nav-link active" data-scroll-target="#die-station">1 Die Station</a>
+  <ul class="collapse">
+  <li><a href="#der-sturm-vom-august-2026" id="toc-der-sturm-vom-august-2026" class="nav-link" data-scroll-target="#der-sturm-vom-august-2026">Der Sturm vom August 2026</a></li>
+  </ul></li>
+  <li><a href="#r-und-rstudio" id="toc-r-und-rstudio" class="nav-link" data-scroll-target="#r-und-rstudio">2 R und RStudio</a>
+  <ul class="collapse">
+  <li><a href="#programm-arbeitsumgebung-notebook" id="toc-programm-arbeitsumgebung-notebook" class="nav-link" data-scroll-target="#programm-arbeitsumgebung-notebook">Programm, Arbeitsumgebung, Notebook</a></li>
+  <li><a href="#erste-befehle" id="toc-erste-befehle" class="nav-link" data-scroll-target="#erste-befehle">Erste Befehle</a></li>
+  <li><a href="#rstudio-und-seine-vier-bereiche" id="toc-rstudio-und-seine-vier-bereiche" class="nav-link" data-scroll-target="#rstudio-und-seine-vier-bereiche">RStudio und seine vier Bereiche</a></li>
+  <li><a href="#ihr-notebook" id="toc-ihr-notebook" class="nav-link" data-scroll-target="#ihr-notebook">Ihr Notebook</a></li>
+  <li><a href="#das-notebook-als-bericht" id="toc-das-notebook-als-bericht" class="nav-link" data-scroll-target="#das-notebook-als-bericht">Das Notebook als Bericht</a></li>
+  </ul></li>
+  <li><a href="#ein-sturmtag-in-zahlen" id="toc-ein-sturmtag-in-zahlen" class="nav-link" data-scroll-target="#ein-sturmtag-in-zahlen">3 Ein Sturmtag in Zahlen</a>
+  <ul class="collapse">
+  <li><a href="#ein-tag-viele-zahlen" id="toc-ein-tag-viele-zahlen" class="nav-link" data-scroll-target="#ein-tag-viele-zahlen">Ein Tag, viele Zahlen</a></li>
+  <li><a href="#text-formatieren" id="toc-text-formatieren" class="nav-link" data-scroll-target="#text-formatieren">Text formatieren</a></li>
+  <li><a href="#der-tag-als-diagramm" id="toc-der-tag-als-diagramm" class="nav-link" data-scroll-target="#der-tag-als-diagramm">Der Tag als Diagramm</a></li>
+  <li><a href="#wie-konzentriert-fiel-der-regen" id="toc-wie-konzentriert-fiel-der-regen" class="nav-link" data-scroll-target="#wie-konzentriert-fiel-der-regen">Wie konzentriert fiel der Regen?</a></li>
+  <li><a href="#der-tag-im-verlauf" id="toc-der-tag-im-verlauf" class="nav-link" data-scroll-target="#der-tag-im-verlauf">Der Tag im Verlauf</a></li>
+  </ul></li>
+  <li><a href="#abschluss" id="toc-abschluss" class="nav-link" data-scroll-target="#abschluss">4 Abschluss</a>
+  <ul class="collapse">
+  <li><a href="#was-wir-sehen-und-was-nicht" id="toc-was-wir-sehen-und-was-nicht" class="nav-link" data-scroll-target="#was-wir-sehen-und-was-nicht">Was wir sehen und was nicht</a></li>
+  <li><a href="#zur-diskussion" id="toc-zur-diskussion" class="nav-link" data-scroll-target="#zur-diskussion">Zur Diskussion</a></li>
+  </ul></li>
+  <li><a href="#hausaufgabe" id="toc-hausaufgabe" class="nav-link" data-scroll-target="#hausaufgabe">5 Hausaufgabe</a>
+  <ul class="collapse">
+  <li><a href="#übertragen" id="toc-übertragen" class="nav-link" data-scroll-target="#übertragen">Übertragen</a></li>
+  <li><a href="#das-portal-sagt-018-mm" id="toc-das-portal-sagt-018-mm" class="nav-link" data-scroll-target="#das-portal-sagt-018-mm">Das Portal sagt 0,18 mm</a></li>
+  <li><a href="#lektüre" id="toc-lektüre" class="nav-link" data-scroll-target="#lektüre">Lektüre</a></li>
+  <li><a href="#fertig-wenn" id="toc-fertig-wenn" class="nav-link" data-scroll-target="#fertig-wenn">Fertig, wenn …</a></li>
+  </ul></li>
+  <li><a href="#literatur" id="toc-literatur" class="nav-link" data-scroll-target="#literatur">Literatur</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Was misst eine Station?</h1>
+<p class="subtitle lead">Kapitel 1: RStudio, Kennzahlen und Diagramme</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="ueberblick">
+<p><strong>Nach diesem Kapitel können Sie</strong></p>
+<ul>
+<li>sich in RStudio orientieren und die Hilfe zu einer Funktion lesen,</li>
+<li>ein eigenes Quarto-Notebook anlegen, gliedern und zu einem reproduzierbaren Bericht rendern,</li>
+<li>Daten einlesen, Zeilen auswählen und sortieren, Spalten berechnen, Kennzahlen bilden und darstellen,</li>
+<li>eine Kennzahl wählen, die zur Messgröße passt, und die Wahl begründen.</li>
+</ul>
+<p><strong>Voraussetzungen:</strong> R, RStudio und das Paket <code>tidyverse</code> (<a href="../deutsch/einrichtung.html">Einrichtung am eigenen Rechner</a>; im Computerraum ist alles bereits installiert).</p>
+<p><strong>So ist das Kapitel aufgebaut:</strong> Jeder neue Befehl wird zuerst an einem Beispiel gezeigt und Zeile für Zeile erklärt. Danach wenden Sie ihn selbst auf andere Daten an, und die Kursseite prüft Ihr Ergebnis. Den Code für diese Aufgaben finden Sie nicht im Text. Bei den Selbsttests erscheinen Hinweis und Lösungsweg erst nach einem eigenen Versuch.</p>
+</div>
+<section id="die-station" class="level2">
+<h2 class="anchored" data-anchor-id="die-station">1 Die Station</h2>
+<section id="der-sturm-vom-august-2026" class="level3">
+<h3 class="anchored" data-anchor-id="der-sturm-vom-august-2026">Der Sturm vom August 2026</h3>
+<p>Vom 16. bis 18. August 2026 zog ein Sturm über die Küste nördlich von Taltal. Zwei Wetterstationen zeichneten ihn auf. Die Station Quebrada Matancilla, rund 6 km landeinwärts, maß in den sieben Jahren davor höchstens 12,2 mm im Jahr, meist nur wenige Millimeter. In den drei Sturmtagen fielen dort 18,0 mm. Die Station Caleta Sur de Punta Grande direkt an der Küste maß in denselben Tagen 44,7 mm. Ihre Jahressummen seit 2019 reichen von 5 bis 40 mm, doch in mehreren Jahren fehlt ein Drittel der Messwerte, für 2024 fehlen sie ganz. Mit den Messungen der Küstenstation lernen Sie in diesem Kapitel R kennen.</p>
+<div class="viz">
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="41" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 40;"><span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>ts <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="at">documentElement</span><span class="op">.</span><span class="at">lang</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"de"</span>) <span class="op">?</span> ({</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="dt">locale</span><span class="op">:</span> <span class="st">"de-DE"</span><span class="op">,</span> <span class="dt">coast</span><span class="op">:</span> <span class="st">"Küste (Caleta Sur de Punta Grande)"</span><span class="op">,</span> <span class="dt">inland</span><span class="op">:</span> <span class="st">"Landeinwärts (Quebrada Matancilla)"</span><span class="op">,</span> <span class="dt">coastShort</span><span class="op">:</span> <span class="st">"Küste"</span><span class="op">,</span> <span class="dt">inlandShort</span><span class="op">:</span> <span class="st">"Landeinwärts"</span><span class="op">,</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="dt">storm</span><span class="op">:</span> <span class="st">"Sturm"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"Niederschlag (mm)"</span><span class="op">,</span> <span class="dt">none</span><span class="op">:</span> <span class="st">"keine Daten"</span><span class="op">,</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="dt">tip</span><span class="op">:</span> (d<span class="op">,</span> f) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> <span class="vs">`Sturm 16.–18.8.2026: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm`</span> <span class="op">:</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: keine Messwerte`</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm, </span><span class="sc">${</span>d<span class="op">.</span><span class="at">valid</span><span class="sc">}</span><span class="vs"> % der Messwerte vorhanden`</span><span class="op">,</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria</span><span class="op">:</span> <span class="st">"Säulendiagramm in zwei Feldern. Links die Küstenstation: Jahressummen 2019 bis 2025 zwischen 4,6 und 40,1 mm, 2024 ohne Daten, der Sturm brachte 44,7 mm. Rechts die Station landeinwärts: Jahressummen zwischen 2,6 und 12,2 mm, der Sturm brachte 18,0 mm."</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>}) <span class="op">:</span> ({</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="dt">locale</span><span class="op">:</span> <span class="st">"en-GB"</span><span class="op">,</span> <span class="dt">coast</span><span class="op">:</span> <span class="st">"Coast (Caleta Sur de Punta Grande)"</span><span class="op">,</span> <span class="dt">inland</span><span class="op">:</span> <span class="st">"Inland (Quebrada Matancilla)"</span><span class="op">,</span> <span class="dt">coastShort</span><span class="op">:</span> <span class="st">"Coast"</span><span class="op">,</span> <span class="dt">inlandShort</span><span class="op">:</span> <span class="st">"Inland"</span><span class="op">,</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  <span class="dt">storm</span><span class="op">:</span> <span class="st">"Storm"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"Rainfall (mm)"</span><span class="op">,</span> <span class="dt">none</span><span class="op">:</span> <span class="st">"no data"</span><span class="op">,</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="dt">tip</span><span class="op">:</span> (d<span class="op">,</span> f) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> <span class="vs">`Storm 16–18 Aug 2026: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm`</span> <span class="op">:</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: no record`</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm, </span><span class="sc">${</span>d<span class="op">.</span><span class="at">valid</span><span class="sc">}</span><span class="vs">% of values present`</span><span class="op">,</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria</span><span class="op">:</span> <span class="st">"Bar chart in two panels. Left, the coastal station: annual totals 2019 to 2025 between 4.6 and 40.1 mm, no data for 2024, 44.7 mm in the storm. Right, the inland station: annual totals between 2.6 and 12.2 mm, 18.0 mm in the storm."</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="56" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 55;"><span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>stationWidth <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">320</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">720</span><span class="op">,</span> width <span class="op">-</span> <span class="dv">40</span>))</span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="61" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 60;"><span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> stationWidth<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">300</span><span class="op">,</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">55</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">40</span><span class="op">,</span> <span class="dt">marginTop</span><span class="op">:</span> <span class="dv">28</span><span class="op">,</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>  <span class="dt">ariaLabel</span><span class="op">:</span> ts<span class="op">.</span><span class="at">aria</span><span class="op">,</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>  <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"13px"</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">background</span><span class="op">:</span> <span class="st">"white"</span>}<span class="op">,</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>  <span class="dt">fx</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="st">"coast"</span><span class="op">,</span> <span class="st">"inland"</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">padding</span><span class="op">:</span> <span class="fl">0.12</span><span class="op">,</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>       <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> stationWidth <span class="op">&lt;</span> <span class="dv">600</span> <span class="op">?</span> ts[d <span class="op">+</span> <span class="st">"Short"</span>] <span class="op">:</span> ts[d]}<span class="op">,</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">...</span>d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">2019</span><span class="op">,</span> <span class="dv">2026</span>)<span class="op">.</span><span class="fu">map</span>(<span class="bu">String</span>)<span class="op">,</span> <span class="st">"gap"</span><span class="op">,</span> <span class="st">"storm"</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">padding</span><span class="op">:</span> <span class="fl">0.15</span><span class="op">,</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>      <span class="dt">tickSize</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> d <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> ts<span class="op">.</span><span class="at">storm</span> <span class="op">:</span> d <span class="op">===</span> <span class="st">"gap"</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="vs">`’</span><span class="sc">${</span>d<span class="op">.</span><span class="fu">slice</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">`</span>}<span class="op">,</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">50</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> ts<span class="op">.</span><span class="at">y</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">labelOffset</span><span class="op">:</span> <span class="dv">42</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">5</span>}<span class="op">,</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">barY</span>(stationBars<span class="op">,</span> {</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fx</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"rain_mm"</span><span class="op">,</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> <span class="st">"#257de0"</span> <span class="op">:</span> d<span class="op">.</span><span class="at">valid</span> <span class="op">&lt;</span> <span class="dv">95</span> <span class="op">?</span> <span class="st">"#e3e3e3"</span> <span class="op">:</span> <span class="st">"#b5b5b5"</span><span class="op">,</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>      <span class="dt">stroke</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">!==</span> <span class="st">"storm"</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">valid</span> <span class="op">&lt;</span> <span class="dv">95</span> <span class="op">?</span> <span class="st">"#8c8c8c"</span> <span class="op">:</span> <span class="st">"none"</span><span class="op">,</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>      <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"3 2"</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> ts<span class="op">.</span><span class="fu">tip</span>(d<span class="op">,</span> fmtS)</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(stationBars<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">!==</span> <span class="st">"storm"</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">!=</span> <span class="kw">null</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">valid</span> <span class="op">&lt;</span> <span class="dv">95</span>)<span class="op">,</span> {</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fx</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"rain_mm"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">valid</span><span class="sc">}</span><span class="vs"> %`</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">7</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#5c5c5c"</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(stationBars<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">==</span> <span class="kw">null</span>)<span class="op">,</span> {</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fx</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> () <span class="kw">=&gt;</span> ts<span class="op">.</span><span class="at">none</span><span class="op">,</span> <span class="dt">rotate</span><span class="op">:</span> <span class="op">-</span><span class="dv">90</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="op">-</span><span class="dv">4</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#5c5c5c"</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(stationBars<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span>)<span class="op">,</span> {</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fx</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"rain_mm"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="fu">fmtS</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">7</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="st">"bold"</span></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#191919"</span>})</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="95" data-source-offset="-0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 94;"><span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>fmtS <span class="op">=</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="fu">toLocaleString</span>(ts<span class="op">.</span><span class="at">locale</span><span class="op">,</span> {<span class="dt">minimumFractionDigits</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">maximumFractionDigits</span><span class="op">:</span> <span class="dv">1</span>})</span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>annualCoast <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"/data/annual_rain_coast.csv"</span>)<span class="op">.</span><span class="fu">csv</span>()</span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>annualInland <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"/data/annual_rain.csv"</span>)<span class="op">.</span><span class="fu">csv</span>()</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="co">// Storm totals 16-18 Aug 2026 from the 10-minute values of both stations</span></span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>stationBars <span class="op">=</span> [</span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span>annualCoast<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="dt">station</span><span class="op">:</span> <span class="st">"coast"</span><span class="op">,</span> <span class="dt">year</span><span class="op">:</span> d<span class="op">.</span><span class="at">year</span><span class="op">,</span> <span class="dt">rain_mm</span><span class="op">:</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">===</span> <span class="st">"NA"</span> <span class="op">?</span> <span class="kw">null</span> <span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">rain_mm</span><span class="op">,</span> <span class="dt">valid</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">valid_percent</span>}))<span class="op">,</span></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">station</span><span class="op">:</span> <span class="st">"coast"</span><span class="op">,</span> <span class="dt">year</span><span class="op">:</span> <span class="st">"storm"</span><span class="op">,</span> <span class="dt">rain_mm</span><span class="op">:</span> <span class="fl">44.7</span><span class="op">,</span> <span class="dt">valid</span><span class="op">:</span> <span class="dv">100</span>}<span class="op">,</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span>annualInland<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> <span class="op">+</span>d<span class="op">.</span><span class="at">year</span> <span class="op">&lt;</span> <span class="dv">2026</span>)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="dt">station</span><span class="op">:</span> <span class="st">"inland"</span><span class="op">,</span> <span class="dt">year</span><span class="op">:</span> d<span class="op">.</span><span class="at">year</span><span class="op">,</span> <span class="dt">rain_mm</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">rain_mm</span><span class="op">,</span> <span class="dt">valid</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">valid_percent</span>}))<span class="op">,</span></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">station</span><span class="op">:</span> <span class="st">"inland"</span><span class="op">,</span> <span class="dt">year</span><span class="op">:</span> <span class="st">"storm"</span><span class="op">,</span> <span class="dt">rain_mm</span><span class="op">:</span> <span class="fl">18.0</span><span class="op">,</span> <span class="dt">valid</span><span class="op">:</span> <span class="dv">100</span>}</span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Jede graue Säule zeigt, wie viel Niederschlag eine Station in einem ganzen Jahr gemessen hat. Die blaue Säule zeigt die Summe der drei Sturmtage vom 16. bis 18. August 2026. Fehlen in einem Jahr mehr als 5 % der Messwerte, ist die Säule heller und gestrichelt umrandet. Die Prozentzahl darüber gibt an, wie viele Messwerte für dieses Jahr vorliegen.</p>
+<p>Messreihen aus dem Gelände sind selten lückenlos, und jede Auswertung muss das berücksichtigen. Eine Jahressumme aus lückenhaften Daten ist nur eine Untergrenze, der tatsächliche Niederschlag kann höher gewesen sein. Prüfen Sie deshalb vor jeder Rechnung, wie viele Werte fehlen. In Teil 2 sehen Sie, wie R fehlende Werte behandelt.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/wetterstation-kueste.jpg" class="img-fluid figure-img" alt="Ein umzäuntes Messfeld mit einem Mast und Geräten steht auf einem Hang mit Kakteen und Sträuchern unter teils bewölktem Himmel. Im Zaun steht eine Person."></p>
+<figcaption>Wetterstation Caleta Sur de Punta Grande, 160 m, März 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0</figcaption>
+</figure>
+</div>
+<p>Die Küstenstation steht auf 25,1° Süd, rund 35 km nördlich von Taltal. Betrieben wird sie wie die Station landeinwärts vom Sonderforschungsbereich 1211 „Earth – Evolution at the dry limit“. Sie zeichnet den Niederschlag im Abstand von 10 Minuten auf.</p>
+</section>
+</section>
+<section id="r-und-rstudio" class="level2">
+<h2 class="anchored" data-anchor-id="r-und-rstudio">2 R und RStudio</h2>
+<section id="programm-arbeitsumgebung-notebook" class="level3">
+<h3 class="anchored" data-anchor-id="programm-arbeitsumgebung-notebook">Programm, Arbeitsumgebung, Notebook</h3>
+<p>Im Kurs arbeiten Sie mit drei Werkzeugen.</p>
+<p><strong><a href="../deutsch/glossar.html#r">R</a></strong> ist ein Programm, das Befehle ausführt, die Sie als Text schreiben. Menüs und Schaltflächen wie in Excel gibt es dafür nicht. Sie schreiben einen Befehl, R rechnet und gibt das Ergebnis aus. Weil jeder Schritt als Text dasteht, können Sie und andere ihn später wiederholen.</p>
+<p><strong><a href="../deutsch/glossar.html#rstudio">RStudio</a></strong> ist eine <em>integrierte Entwicklungsumgebung</em>, englisch <em><a href="../deutsch/glossar.html#ide">IDE</a></em>. Das Programm startet R und bündelt in einem Fenster, was Sie zum Arbeiten brauchen: Code schreiben und ausführen, Ergebnisse, Dateien und Hilfe ansehen. Sie öffnen immer RStudio, R läuft darin im Hintergrund.</p>
+<p><strong>Ein <a href="../deutsch/glossar.html#notebook">Notebook</a></strong> ist eine Datei, in der sich Text und Code abwechseln. Ein Codeblock darin heißt <em><a href="../deutsch/glossar.html#chunk">Chunk</a></em>. Führen Sie einen Chunk aus, steht das Ergebnis direkt darunter. Am Ende machen Sie aus der Datei einen lesbaren Bericht. Im Kurs verwenden Sie Quarto-Notebooks mit der Endung <code>.qmd</code>.</p>
+<p>Codeblöcke auf dieser Seite wie der folgende laufen direkt im Browser. Damit probieren Sie R aus, bevor Sie RStudio öffnen. Beim ersten Klick lädt die Seite R, das dauert einige Sekunden.</p>
+</section>
+<section id="erste-befehle" class="level3">
+<h3 class="anchored" data-anchor-id="erste-befehle">Erste Befehle</h3>
+<p>Der Block enthält sechs Stundenwerte vom Vormittag des 17. August in Millimetern. Klicken Sie auf <em>Run Code</em>, ändern Sie dann einen der Werte und führen Sie den Block erneut aus:</p>
+<div class="cell">
+<div>
+<div id="webr-1" class="exercise-cell">
+
+</div>
+<script type="webr-1-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicmFpbiA8LSBjKDAuMCwgMC4xLCAwLjMsIDIuNSwgMC41LCAwLjApXG5yYWluXG5zdW0ocmFpbilcbm1lYW4ocmFpbikifQ==
+</script>
+</div>
+</div>
+<ul>
+<li><code>c()</code> reiht Werte zu einem <em><a href="../deutsch/glossar.html#vektor">Vektor</a></em> aneinander. Das Komma trennt die Werte, Dezimalstellen stehen hinter einem Punkt: <code>0.3</code>, nicht <code>0,3</code>.</li>
+<li><code>&lt;-</code> legt ein <em><a href="../deutsch/glossar.html#objekt">Objekt</a></em> an, einen Wert unter einem Namen. Lesen Sie die erste Zeile als „<code>rain</code> bekommt diese sechs Werte“. Den Namen wählen Sie selbst. Die Zeile erzeugt keine Ausgabe.</li>
+<li>Ein solches Objekt heißt in vielen Anleitungen auch <em><a href="../deutsch/glossar.html#variable">Variable</a></em>, weil sich sein Inhalt ändern kann. Ändern Sie die Werte und führen Sie den Block erneut aus, steht unter <code>rain</code> danach der neue Inhalt.</li>
+<li>Die zweite Zeile enthält nur den Namen. R zeigt dann den Inhalt des Objekts.</li>
+<li>Die <code>[1]</code> vor jeder Ausgabe gehört nicht zum Ergebnis. Sie nennt die Position des ersten Werts in dieser Zeile. Läuft ein langer Vektor über mehrere Zeilen, steht dort zum Beispiel <code>[13]</code>.</li>
+<li><code>sum()</code> und <code>mean()</code> sind <em><a href="../deutsch/glossar.html#funktion">Funktionen</a></em>: ein Name, dahinter runde Klammern. In den Klammern steht, womit die Funktion rechnen soll. Beide geben eine Zahl zurück, die Summe und den Mittelwert.</li>
+</ul>
+<p>Was in den Klammern steht, heißt <em><a href="../deutsch/glossar.html#argument">Argument</a></em>. Viele Funktionen nehmen mehrere Argumente, die meisten davon mit Namen:</p>
+<div class="cell">
+<div>
+<div id="webr-2" class="exercise-cell">
+
+</div>
+<script type="webr-2-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicm91bmQoMi41NjcpXG5yb3VuZCgyLjU2NywgZGlnaXRzID0gMSkifQ==
+</script>
+</div>
+</div>
+<ul>
+<li><code>round()</code> rundet. Das erste Argument ist die Zahl.</li>
+<li><code>digits = 1</code> setzt das Argument <code>digits</code> auf 1, also eine Nachkommastelle. Mit <code>=</code> geben Sie einem Argument einen Wert.</li>
+<li>Fehlt ein Argument, gilt seine <em><a href="../deutsch/glossar.html#voreinstellung">Voreinstellung</a></em>. Bei <code>digits</code> ist das 0, deshalb ergibt die erste Zeile 3.</li>
+</ul>
+<p>Manche Argumente sind Schalter. Sie erwarten <code>TRUE</code> (ja) oder <code>FALSE</code> (nein). <code>sort()</code> ordnet Werte der Größe nach. Der Schalter <code>decreasing</code> legt fest, ob absteigend sortiert wird, also der größte Wert zuerst:</p>
+<div class="cell">
+<div>
+<div id="webr-3" class="exercise-cell">
+
+</div>
+<script type="webr-3-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicmFpbiA8LSBjKDAuMCwgMC4xLCAwLjMsIDIuNSwgMC41LCAwLjApXG5zb3J0KHJhaW4sIGRlY3JlYXNpbmcgPSBUUlVFKSJ9
+</script>
+</div>
+</div>
+<p>Die erste Zeile legt <code>rain</code> noch einmal an, damit der Block auch für sich läuft.</p>
+<div class="frage">
+<p><strong>Sagen Sie vorher:</strong> Was gibt <code>sort(rain)</code> aus, wenn Sie das Argument <code>decreasing</code> weglassen? Prüfen Sie es im Block. Setzen Sie danach den Schalter auf <code>FALSE</code> und vergleichen Sie.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Auflösung
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Ohne das Argument gilt seine Voreinstellung <code>decreasing = FALSE</code>. R sortiert dann aufsteigend, der kleinste Wert steht vorn. <code>sort(rain)</code> und <code>sort(rain, decreasing = FALSE)</code> liefern deshalb dasselbe.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="rstudio-und-seine-vier-bereiche" class="level3">
+<h3 class="anchored" data-anchor-id="rstudio-und-seine-vier-bereiche">RStudio und seine vier Bereiche</h3>
+<p>Ab hier arbeiten Sie in RStudio. Öffnen Sie RStudio, nicht das Programm R. Das Fenster ist in vier Bereiche geteilt. Beim ersten Start sehen Sie nur drei, weil noch keine Datei geöffnet ist. Jeder Bereich hat oben Reiter, über die Sie zwischen seinen Ansichten wechseln, etwa zwischen <em>Files</em>, <em>Plots</em> und <em>Help</em>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../images/rstudio-bereiche.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="RStudio mit dem Notebook dieses Kapitels, nachdem der erste Chunk ausgeführt wurde. Die Nummern entsprechen den Bereichen darunter."><img src="../images/rstudio-bereiche.png" class="img-fluid figure-img" alt="Bildschirmfoto von RStudio, in vier Bereiche geteilt und mit 1 bis 4 nummeriert. Oben links (1) das Notebook chapter-1.qmd mit einem Chunk, der tidyverse lädt, die Datei storm_hourly.csv einliest und die Tabelle anzeigt. Oben rechts (2) der Reiter Environment mit dem Objekt storm, 72 Beobachtungen und 3 Variablen. Unten links (3) die Console mit den Meldungen zum Einlesen. Unten rechts (4) der Reiter Files mit dem Projektordner."></a></p>
+<figcaption>RStudio mit dem Notebook dieses Kapitels, nachdem der erste Chunk ausgeführt wurde. Die Nummern entsprechen den Bereichen darunter.</figcaption>
+</figure>
+</div>
+<div class="rstudio">
+<div class="pane">
+<p><strong>1 Source</strong> (oben links)</p>
+<p>Hier liegt Ihr Notebook. Was hier steht, speichern Sie als Datei (Strg + S, Mac: Cmd + S). Solange Änderungen nicht gespeichert sind, zeigt RStudio den Dateinamen rot und mit Sternchen. Der Bereich erscheint, sobald eine Datei geöffnet ist.</p>
+</div>
+<div class="pane">
+<p><strong>2 Environment</strong> (oben rechts)</p>
+<p>Alle Objekte, die Sie seit dem Start von RStudio angelegt haben, zum Beispiel eingelesene Tabellen.</p>
+</div>
+<div class="pane">
+<p><strong>3 Console</strong> (unten links)</p>
+<p>Hier führt R Befehle aus. Was Sie hinter dem Zeichen <code>&gt;</code> eingeben und mit Enter abschicken, berechnet R sofort, hält es aber in keiner Datei fest. Steht am Zeilenanfang <code>+</code>, wartet R auf den Rest des Befehls, meist auf eine schließende Klammer oder ein Anführungszeichen. Mit Esc brechen Sie ab.</p>
+</div>
+<div class="pane">
+<p><strong>4 Files, Plots, Help</strong> (unten rechts)</p>
+<p>Die Dateien des Projekts, Diagramme und die Hilfe.</p>
+</div>
+</div>
+<p>Tippen Sie die erste Zeile aus dem Block oben, <code>rain &lt;- c(0.0, 0.1, 0.3, 2.5, 0.5, 0.0)</code>, in die Console und drücken Sie Enter. Im Bereich <em>Environment</em> erscheint <code>rain</code> mit seinen Werten.</p>
+<p>Daraus ergibt sich eine Arbeitsteilung. In der Console probieren Sie aus und schlagen nach. Alles, was zu Ihrem Ergebnis gehört, steht im Notebook.</p>
+<p>In der Grundeinstellung speichert RStudio beim Beenden alle Objekte in einer Datei <code>.RData</code> und lädt sie beim nächsten Start wieder. Dann stehen im Environment Objekte, die keiner Ihrer Chunks erzeugt hat, und Fehler fallen erst beim Rendern auf. Schalten Sie das einmalig ab, unter <em>Tools → Global Options → General</em>:</p>
+<ul>
+<li>Entfernen Sie den Haken bei <em>Restore .RData into workspace at startup</em>.</li>
+<li>Stellen Sie <em>Save workspace to .RData on exit</em> auf <em>Never</em>.</li>
+</ul>
+<section id="die-hilfe-lesen" class="level4">
+<h4 class="anchored" data-anchor-id="die-hilfe-lesen">Die Hilfe lesen</h4>
+<p>Jede Funktion hat eine Hilfeseite, auf Englisch. Geben Sie in der Console <code>?round</code> ein. Die Seite öffnet sich unten rechts und ist bei allen Funktionen gleich aufgebaut:</p>
+<ul>
+<li><em>Description</em> sagt in wenigen Sätzen, was die Funktion tut.</li>
+<li><em>Usage</em> zeigt den Aufruf mit allen Argumenten und ihren Voreinstellungen. Bei <code>round</code> steht dort <code>round(x, digits = 0, ...)</code>: das Argument <code>x</code> für die Zahl und <code>digits</code> mit der Voreinstellung 0, wie im Beispiel oben.</li>
+<li><em>Arguments</em> erklärt jedes Argument.</li>
+<li><em>Value</em> beschreibt, was die Funktion zurückgibt.</li>
+<li><em>Examples</em> am Ende enthält lauffähige Beispiele.</li>
+</ul>
+<p>Die Hilfeseite zu <code>round</code> beschreibt mehrere verwandte Funktionen auf einmal. Die Zeile zu <code>round</code> finden Sie unter <em>Usage</em>.</p>
+<p>Steht der Cursor im Notebook oder in der Console auf einem Funktionsnamen, öffnet F1 dieselbe Hilfeseite.</p>
+<p>Messreihen haben Lücken. Einen fehlenden Wert schreibt R als <code>NA</code>. Geben Sie in der Console ein:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">c</span>(<span class="fl">0.2</span>, <span class="cn">NA</span>, <span class="fl">1.6</span>))</span></code></pre></div>
+<p>Das Ergebnis ist <code>NA</code>, denn der Mittelwert aus einem unbekannten Wert ist selbst unbekannt. Öffnen Sie mit <code>?mean</code> die Hilfeseite zu <code>mean()</code> und suchen Sie dort das Argument, mit dem <code>mean()</code> fehlende Werte vor der Rechnung entfernt. Berechnen Sie den Mittelwert damit.</p>
+<div class="check" data-label="Mittelwert ohne den fehlenden Wert">
+<div class="right" data-value="0.9" data-tol="0.001">
+<p>Das Argument blendet die Lücke aus, es füllt sie nicht. Bei einem Mittelwert ist das oft vertretbar. Eine Summe aus lückenhaften Daten fällt dagegen zu klein aus.</p>
+</div>
+<div class="mistake" data-value="0.6" data-tol="0.01">
+<p>Hier zählt der fehlende Wert als 0 und geht in den Teiler ein. Ein fehlender Wert ist aber kein Nullwert.</p>
+</div>
+<div class="mistake" data-value="1.8" data-tol="0.001">
+<p>Das ist die Summe der beiden vorhandenen Werte, gesucht ist ihr Mittelwert.</p>
+</div>
+<div class="mistake" data-value="2.25" data-tol="0.001">
+<p>Mit dem Komma als Dezimalzeichen liest R fünf Werte: 0, 2, <code>NA</code>, 1 und 6. In R trennt das Komma Werte, Dezimalstellen stehen hinter einem Punkt.</p>
+</div>
+<div class="clue">
+<p>Sehen Sie im Abschnitt <em>Arguments</em> nach. Das Argument beginnt mit <code>na</code> und erwartet <code>TRUE</code> oder <code>FALSE</code>.</p>
+</div>
+<div class="worked">
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">c</span>(<span class="fl">0.2</span>, <span class="cn">NA</span>, <span class="fl">1.6</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="ihr-notebook" class="level3">
+<h3 class="anchored" data-anchor-id="ihr-notebook">Ihr Notebook</h3>
+<p>Jetzt legen Sie in RStudio Ihr eigenes Notebook an. Für jedes Kapitel entsteht eines.</p>
+<ol type="1">
+<li><p><strong>Projekt anlegen:</strong> <em>File → New Project → New Directory → New Project</em>, Name zum Beispiel <code>atacama</code>. Wählen Sie einen Ort, den Sie wiederfinden, nicht den Ordner <em>Downloads</em>. Den Ort wählen Sie im Dialog unter <em>Create project as subdirectory of</em> mit <em>Browse</em>. Die Häkchen darunter, etwa bei <em>Use renv with this project</em>, lassen Sie frei. RStudio startet danach neu, oben rechts steht dann <code>atacama</code>. Ein Projekt ist ein Ordner, den RStudio sich merkt. Alle Dateipfade beginnen dort. Deshalb findet R die Daten später unter <code>data/storm_hourly.csv</code>.</p>
+<p><strong>Wieder öffnen:</strong> Beim nächsten Mal öffnen Sie das Projekt mit einem Doppelklick auf <code>atacama.Rproj</code> oder über das Menü oben rechts. Ohne geöffnetes Projekt findet R die Daten nicht.</p></li>
+<li><p><strong>Daten ablegen:</strong> Erzeugen Sie im Projektordner den Ordner <code>data</code>, im Bereich <em>Files</em> über das Ordnersymbol mit dem grünen Plus (<em>New Folder</em>). Laden Sie <a href="../data/storm_hourly.csv" download="">storm_hourly.csv</a> herunter. Der Browser legt die Datei meist im Ordner <em>Downloads</em> ab, verschieben Sie sie von dort nach <code>data</code>. Öffnen und speichern Sie die Dateien nicht in Excel, denn Excel kann dabei Trennzeichen und Dezimalzeichen verändern.</p></li>
+<li><p><strong>Leeres Notebook anlegen:</strong> <em>File → New File → Quarto Document…</em>, dann <em>Create Empty Document</em>. Speichern Sie es als <code>chapter-1.qmd</code> im Projektordner, nicht in <code>data</code>. Stellen Sie oben links im Editor von <em>Visual</em> auf <em>Source</em> um. Der Kurs zeigt die Schreibweise der Source-Ansicht.</p></li>
+<li><p><strong>Kopf ausfüllen:</strong> Ganz oben steht zwischen zwei Zeilen mit <code>---</code>, was für das ganze Dokument gilt. Den Titel in Anführungszeichen dürfen Sie ändern, die beiden Zeilen mit <code>---</code> müssen bleiben:</p></li>
+</ol>
+<div class="sourceCode" id="cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Chapter 1: What does a station measure?"</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span><span class="at"> html</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<p><code>format: html</code> legt fest, dass beim <a href="../deutsch/glossar.html#rendern">Rendern</a> eine Webseite entsteht.</p>
+<ol start="5" type="1">
+<li><strong>Chunk einfügen:</strong> Strg + Alt + I (Mac: Cmd + Option + I). Ein Chunk beginnt mit der Zeile <code>```{r}</code> und endet mit <code>```</code>. Tippen Sie den folgenden Code hinein und führen Sie ihn mit Strg + Umschalt + Enter aus (Mac: Cmd + Umschalt + Enter). Dasselbe bewirkt ein Klick auf das grüne Dreieck oben rechts am Chunk. Strg + Enter (Mac: Cmd + Enter) führt nur die Zeile aus, in der der Cursor steht. Speichern Sie zwischendurch mit Strg + S (Mac: Cmd + S).</li>
+</ol>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>storm <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/storm_hourly.csv"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>storm</span></code></pre></div>
+<ul>
+<li><code>library(tidyverse)</code> lädt das <em><a href="../deutsch/glossar.html#paket">Paket</a></em> <code>tidyverse</code>. Ein Paket ist eine Erweiterung mit zusätzlichen Funktionen. Installiert wird ein Paket nur einmal, laden müssen Sie es in jeder neuen Sitzung, also nach jedem Start von RStudio. Die Meldungen dazu, auch <em>Conflicts</em> und Warnungen zur R-Version, sind Hinweise und keine Fehler.</li>
+<li><code>read_csv()</code> liest die Tabelle ein, <code>&lt;-</code> legt sie als Objekt <code>storm</code> an. Der Dateiname steht in Anführungszeichen. Für R ist das Text. Ohne Anführungszeichen würde R ein Objekt dieses Namens suchen.</li>
+<li>Beim Einlesen meldet <code>read_csv()</code>, wie viele Zeilen und Spalten es gefunden hat (<em>Rows: 72 Columns: 3</em>) und welchen Datentyp es jeder Spalte zuordnet (<em>Column specification</em>). Stimmen diese Angaben mit der Beschreibung unten überein, hat das Einlesen geklappt.</li>
+<li>Die letzte Zeile zeigt die Tabelle an, wie <code>rain</code> oben den Vektor.</li>
+</ul>
+<p>Die Tabelle hat 72 Zeilen, eine je Stunde vom 16. bis 18. August, und drei Spalten: <code>date</code>, <code>hour</code> und <code>rain_mm</code>, die Niederschlagssumme der Stunde in Millimetern.</p>
+<p>In der Statistik heißt jede Spalte einer solchen Tabelle <em><a href="../deutsch/glossar.html#variable">Variable</a></em>: ein Merkmal, das von Zeile zu Zeile andere Werte annehmen kann, hier Datum, Stunde und Niederschlag. Jede Zeile ist eine <em><a href="../deutsch/glossar.html#beobachtung">Beobachtung</a></em>, hier eine Stunde. Das Wort Variable hat also zwei Bedeutungen. In R bezeichnet es ein benanntes Objekt wie <code>rain</code>, in einer Tabelle ein Merkmal.</p>
+<p>Zwei Dinge sollten Sie jetzt sehen:</p>
+<ul>
+<li><strong>Im Bereich <em>Environment</em></strong> steht <code>storm</code> mit 72 Beobachtungen und 3 Variablen. Ein Klick auf den Namen öffnet die Tabelle zum Durchblättern.</li>
+<li><strong>In der Ausgabe unter dem Chunk</strong> steht unter jedem Spaltennamen der Datentyp: <code>&lt;date&gt;</code> für ein Datum, <code>&lt;dbl&gt;</code> für eine Dezimalzahl. Erzeugt ein Chunk mehrere Ausgaben, zeigt RStudio sie als kleine Kacheln. Die Tabelle sehen Sie nach einem Klick auf die Kachel <em>spec_tbl_df</em>.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Die wichtigsten Datentypen
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Datentyp</th>
+<th>In Tabellen</th>
+<th>Beispiel</th>
+<th>Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dezimalzahl (<em>numeric</em>)</td>
+<td><code>&lt;dbl&gt;</code></td>
+<td><code>2.5</code></td>
+<td>Messwerte, Summen</td>
+</tr>
+<tr class="even">
+<td>Ganze Zahl (<em>integer</em>)</td>
+<td><code>&lt;int&gt;</code></td>
+<td><code>3L</code></td>
+<td>Zählungen; das <code>L</code> kennzeichnet eine ganze Zahl</td>
+</tr>
+<tr class="odd">
+<td>Text (<em>character</em>)</td>
+<td><code>&lt;chr&gt;</code></td>
+<td><code>"Taltal"</code></td>
+<td>Namen und Bezeichnungen, immer in Anführungszeichen</td>
+</tr>
+<tr class="even">
+<td>Wahrheitswert (<em>logical</em>)</td>
+<td><code>&lt;lgl&gt;</code></td>
+<td><code>TRUE</code>, <code>FALSE</code></td>
+<td>Schalter und Ergebnisse von Vergleichen</td>
+</tr>
+<tr class="odd">
+<td>Datum (<em>Date</em>)</td>
+<td><code>&lt;date&gt;</code></td>
+<td><code>as.Date("2026-08-17")</code></td>
+<td>Kalendertage</td>
+</tr>
+<tr class="even">
+<td>Faktor (<em>factor</em>)</td>
+<td><code>&lt;fct&gt;</code></td>
+<td><code>factor("Winter")</code></td>
+<td>Kategorien mit festen Stufen, etwa Jahreszeiten</td>
+</tr>
+</tbody>
+</table>
+<p>Den Datentyp eines Objekts zeigt <code>class()</code>: <code>class(rain)</code> ergibt <code>"numeric"</code>. Ein Vektor enthält nur Werte eines Typs. Mischen Sie Zahlen und Text, macht R alles zu Text: <code>c(1, "a")</code> ergibt <code>"1" "a"</code>. Ein fehlender Wert <code>NA</code> kann in jedem Datentyp vorkommen.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tipp</span>Wenn eine Fehlermeldung erscheint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><em>‘data/storm_hourly.csv’ does not exist</em>: Das Projekt ist nicht geöffnet, oder die Datei liegt nicht im Ordner <code>data</code>. Oben rechts in RStudio muss der Projektname stehen. Lädt man eine Datei zweimal herunter, hängt der Browser eine Nummer wie <code>(1)</code> an den Namen, und der Pfad passt nicht mehr.</li>
+<li><em>there is no package called ‘tidyverse’</em>: Das Paket ist nicht installiert. Wie das geht, steht unter <a href="../deutsch/einrichtung.html#paket-installieren">Einrichtung am eigenen Rechner</a>.</li>
+<li><em>could not find function “read_csv”</em>: <code>library(tidyverse)</code> wurde in dieser Sitzung noch nicht ausgeführt.</li>
+<li><em>object ‘storm’ not found</em>: Der Chunk, der <code>storm</code> erzeugt, lief noch nicht, oder der Name ist anders geschrieben. R unterscheidet Groß- und Kleinschreibung.</li>
+<li><em>unexpected symbol</em> oder <em>unexpected ‘,’</em>: Im Code fehlt etwas oder steht etwas zu viel, meist ein Komma, eine Klammer oder ein Anführungszeichen. Die Meldung nennt die Stelle, an der R nicht weiterkam.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="das-notebook-als-bericht" class="level3">
+<h3 class="anchored" data-anchor-id="das-notebook-als-bericht">Das Notebook als Bericht</h3>
+<p>Ein Notebook, das nur Code enthält, ist ein Skript. Zum Bericht macht es der Text zwischen den Chunks: Er nennt die Frage, die ein Chunk beantwortet, und deutet das Ergebnis. Donald Knuth hat dafür den Begriff <em>literate programming</em> geprägt. Ein Programm wird so geschrieben, dass es einem Menschen erklärt, was der Computer tun soll <span class="citation" data-cites="knuth1984">(<a href="#ref-knuth1984" role="doc-biblioref">Knuth 1984</a>)</span>.</p>
+<p>Für die Forschung folgt daraus <a href="../deutsch/glossar.html#reproduzierbarkeit">Reproduzierbarkeit</a>. Zahlen, Diagramme und Deutung entstehen aus derselben Datei. Ändern sich die Daten, wird alles neu berechnet, und wer ein Ergebnis anzweifelt, kann jeden Schritt nachvollziehen. Ein Wert, den jemand von Hand aus der Console in ein Textdokument übertragen hat, lässt sich so nicht prüfen.</p>
+<p><strong>Jetzt Sie:</strong> Schreiben Sie über den Chunk in Ihrem Notebook einen Satz, welche Daten er einliest: Station, Zeitraum und zeitliche Auflösung.</p>
+<section id="rendern" class="level4">
+<h4 class="anchored" data-anchor-id="rendern">Rendern</h4>
+<p>Klicken Sie über dem Notebook auf <em>Render</em> oder drücken Sie Strg + Umschalt + K (Mac: Cmd + Umschalt + K). RStudio startet eine frische R-Sitzung, führt alle Chunks von oben nach unten aus und baut aus Text, Code und Ergebnissen eine HTML-Seite. Sie liegt danach im Projektordner neben <code>chapter-1.qmd</code>. RStudio zeigt die Seite je nach Einstellung im Bereich <em>Viewer</em> oder in einem eigenen Fenster. Neben der HTML-Datei legt Quarto den Ordner <code>chapter-1_files</code> an, den die Seite braucht. Löschen Sie ihn nicht.</p>
+<p>Auf der Seite stehen oben der Titel aus dem Kopf, darunter Ihr Satz, der Code und die Tabelle.</p>
+<p>Bricht das <a href="../deutsch/glossar.html#rendern">Rendern</a> ab, nennt die Meldung die Zeile. Sie steht im Reiter <em>Background Jobs</em> neben der Console. Die häufigste Ursache: Ein Objekt wurde in der Console angelegt oder in einem Chunk, der weiter unten steht. In der frischen Sitzung gibt es das Objekt an dieser Stelle noch nicht. Das Rendern ist deshalb der Test, ob Ihre Auswertung reproduzierbar ist. Rendern Sie von nun an nach jedem Abschnitt dieses Kapitels.</p>
+</section>
+</section>
+</section>
+<section id="ein-sturmtag-in-zahlen" class="level2">
+<h2 class="anchored" data-anchor-id="ein-sturmtag-in-zahlen">3 Ein Sturmtag in Zahlen</h2>
+<p>Sie arbeiten in Ihrem Notebook aus Teil 2 weiter und rechnen mit der Tabelle <code>storm</code>, die Sie dort eingelesen haben. Legen Sie für jedes Beispiel einen neuen Chunk an (Strg + Alt + I), tippen Sie den Code ab und führen Sie ihn aus.</p>
+<section id="ein-tag-viele-zahlen" class="level3">
+<h3 class="anchored" data-anchor-id="ein-tag-viele-zahlen">Ein Tag, viele Zahlen</h3>
+<p>Die Tabelle enthält drei Tage. Für eine Tagessumme brauchen Sie zwei Schritte: die Zeilen eines Tages auswählen und sie zu einer Zahl verdichten. Das Beispiel zeigt beides am 16. August, dem Tag vor dem Hauptereignis.</p>
+<section id="zeilen-auswählen" class="level4">
+<h4 class="anchored" data-anchor-id="zeilen-auswählen">Zeilen auswählen</h4>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>storm_16 <span class="ot">&lt;-</span> storm <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">==</span> <span class="st">"2026-08-16"</span>)</span></code></pre></div>
+<ul>
+<li><code>|&gt;</code> heißt <a href="../deutsch/glossar.html#pipe">Pipe</a> und liest sich als „und dann“: Nimm <code>storm</code>, und dann filtere.</li>
+<li><code>storm |&gt; filter(…)</code> bedeutet dasselbe wie <code>filter(storm, …)</code>: Die Pipe setzt das Objekt links als erstes Argument der Funktion rechts ein.</li>
+<li>Sie tippen <code>|&gt;</code> mit Strg + Umschalt + M (Mac: Cmd + Umschalt + M). Damit RStudio dabei <code>|&gt;</code> einsetzt und nicht die ältere Schreibweise <code>%&gt;%</code>, aktivieren Sie einmal unter <em>Tools → Global Options → Code</em> die Option <em>Use native pipe operator</em>.</li>
+<li><code>filter()</code> behält die Zeilen, für die eine Bedingung zutrifft.</li>
+<li><code>date == "2026-08-16"</code> ist diese Bedingung. R prüft sie für jede Zeile und erhält <code>TRUE</code> oder <code>FALSE</code>. Das Datum steht in Anführungszeichen, weil es kein Objektname ist. R wandelt den Text dabei in ein Datum um und vergleicht zwei Daten.</li>
+<li><code>storm_16 &lt;-</code> speichert das Ergebnis. Im <em>Environment</em> erscheint <code>storm_16</code> mit 24 Beobachtungen. <code>storm</code> selbst bleibt unverändert.</li>
+</ul>
+<p>Für Bedingungen gibt es sechs Vergleiche:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Schreibweise</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>==</code></td>
+<td>gleich</td>
+</tr>
+<tr class="even">
+<td><code>!=</code></td>
+<td>ungleich</td>
+</tr>
+<tr class="odd">
+<td><code>&gt;</code> und <code>&gt;=</code></td>
+<td>größer, größer oder gleich</td>
+</tr>
+<tr class="even">
+<td><code>&lt;</code> und <code>&lt;=</code></td>
+<td>kleiner, kleiner oder gleich</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="zeilen-verdichten" class="level4">
+<h4 class="anchored" data-anchor-id="zeilen-verdichten">Zeilen verdichten</h4>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>storm_16 <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">total_mm =</span> <span class="fu">sum</span>(rain_mm))</span></code></pre></div>
+<p><code>summarise()</code> berechnet aus allen Zeilen eine <a href="../deutsch/glossar.html#kennzahl">Kennzahl</a> und gibt eine Tabelle mit einer Zeile zurück. Links vom Gleichheitszeichen steht der Name der neuen Spalte, den Sie frei wählen, rechts die Rechnung. Am 16. August fielen 1,9 mm.</p>
+<p><strong>Jetzt Sie:</strong> Berechnen Sie den Niederschlag am 17. August. Legen Sie dafür in einem neuen Chunk <code>storm_17</code> an.</p>
+<div class="check" data-label="Niederschlag am 17. August 2026" data-unit="mm">
+<div class="right" data-value="25.3" data-tol="0.05">
+<p>In Mitteleuropa wäre das ein regenreicher Tag. Landeinwärts fielen am selben Tag 5,4 mm, an der Küste fast fünfmal so viel.</p>
+</div>
+<div class="mistake" data-value="1.9" data-tol="0.01">
+<p>Das ist der 16. August aus dem Beispiel. Passen Sie das Datum im Filter an.</p>
+</div>
+<div class="mistake" data-value="1.05" data-tol="0.01">
+<p>Das ist der Mittelwert der 24 Stundensummen: So viel fiel in einer durchschnittlichen Stunde.</p>
+</div>
+<div class="mistake" data-value="0.18" data-tol="0.006">
+<p>Das ist das Mittel der 10-Minuten-Werte. Mit dieser Zahl beschäftigen wir uns weiter unten.</p>
+</div>
+<div class="mistake" data-value="0.45" data-tol="0.01">
+<p>Das ist der Median: In der Hälfte der Stunden fiel höchstens so viel.</p>
+</div>
+<div class="mistake" data-value="4.7" data-tol="0.01">
+<p>Das ist die niederschlagsreichste Stunde, nicht der ganze Tag.</p>
+</div>
+<div class="mistake" data-value="44.7" data-tol="0.05">
+<p>Das ist die Summe aller drei Tage. Haben Sie mit storm statt mit storm_17 gerechnet?</p>
+</div>
+<div class="mistake" data-value="17.5" data-tol="0.05">
+<p>Das ist die Summe des 18. August.</p>
+</div>
+<div class="clue">
+<p>Der Aufbau ist derselbe wie am 16. August. Es ändern sich das Datum im Filter und der Name des Objekts.</p>
+</div>
+<div class="worked">
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>storm_17 <span class="ot">&lt;-</span> storm <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">==</span> <span class="st">"2026-08-17"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>storm_17 <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">total_mm =</span> <span class="fu">sum</span>(rain_mm))</span></code></pre></div>
+</div>
+</div>
+<p>Schreiben Sie unter den Chunk einen Satz, der diese Tagessumme mit einem gewöhnlichen Jahr vergleicht.</p>
+</section>
+<section id="mehrere-kennzahlen" class="level4">
+<h4 class="anchored" data-anchor-id="mehrere-kennzahlen">Mehrere Kennzahlen</h4>
+<p><code>summarise()</code> nimmt mehrere Kennzahlen auf einmal, durch Kommas getrennt:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>storm_17 <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_mm =</span> <span class="fu">sum</span>(rain_mm),</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_mm  =</span> <span class="fu">mean</span>(rain_mm)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div>
+<p>Der Mittelwert beträgt 1,05 mm je Stunde.</p>
+<p>Der <a href="../deutsch/glossar.html#mittelwert">Mittelwert</a> ist die Summe aller Werte geteilt durch ihre Anzahl, hier 25,3 mm durch 24 Stunden. Der <a href="../deutsch/glossar.html#median">Median</a> ist der mittlere Wert, wenn man die Werte der Größe nach ordnet: Die eine Hälfte der Werte ist höchstens so groß, die andere mindestens so groß. Bei einer geraden Anzahl wie 24 Stunden ist er das Mittel der beiden mittleren Werte.</p>
+<p><strong>Jetzt Sie:</strong> Ergänzen Sie den Median (<code>median()</code>) und den größten Stundenwert (<code>max()</code>).</p>
+<div class="check" data-label="Median der Stundenwerte am 17. August" data-unit="mm">
+<div class="right" data-value="0.45" data-tol="0.005">
+<p>Die Hälfte der Stunden brachte höchstens 0,45 mm. Der Mittelwert ist mehr als doppelt so groß.</p>
+</div>
+<div class="mistake" data-value="1.05" data-tol="0.01">
+<p>Das ist der Mittelwert. Der Median steht in der Spalte, die Sie mit median() anlegen.</p>
+</div>
+<div class="mistake" data-value="4.7" data-tol="0.01">
+<p>Das ist der größte Stundenwert, also das Maximum.</p>
+</div>
+<div class="mistake" data-value="0" data-tol="0">
+<p>Diesen Median erhalten Sie für storm oder storm_16. Rechnen Sie mit storm_17.</p>
+</div>
+<div class="clue">
+<p>Fügen Sie hinter der Zeile mit <code>mean_mm</code> ein Komma an und schreiben Sie in die nächste Zeile <code>median_mm = …</code> nach demselben Muster.</p>
+</div>
+<div class="worked">
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>storm_17 <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_mm  =</span> <span class="fu">sum</span>(rain_mm),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_mm   =</span> <span class="fu">mean</span>(rain_mm),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_mm =</span> <span class="fu">median</span>(rain_mm),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_mm    =</span> <span class="fu">max</span>(rain_mm)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div>
+</div>
+</div>
+<div class="frage">
+<p><strong>Deuten Sie:</strong> Warum liegt der Median so weit unter dem Mittelwert? Welche der vier Zahlen beschreibt eine typische Stunde dieses Tages, welche den Tag als Ganzes?</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Eine gute Antwort enthält
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Die <a href="../deutsch/glossar.html#verteilung">Verteilung</a>:</strong> Sie ist <a href="../deutsch/glossar.html#verteilung">rechtsschief</a>. In sieben Stunden fiel nichts, in wenigen sehr viel.</li>
+<li><strong>Der Mittelwert:</strong> Die wenigen nassen Stunden ziehen ihn nach oben. Der Median reagiert darauf kaum.</li>
+<li><strong>Die Zuordnung:</strong> Für eine typische Stunde steht der Median, für den Tag die Summe.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="einen-fehler-provozieren" class="level4">
+<h4 class="anchored" data-anchor-id="einen-fehler-provozieren">Einen Fehler provozieren</h4>
+<p>Ersetzen Sie im <code>filter()</code> das doppelte Gleichheitszeichen durch ein einfaches und führen Sie den Chunk aus:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>storm <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="at">date =</span> <span class="st">"2026-08-17"</span>)</span></code></pre></div>
+<p>Lesen Sie die Meldung bis zum Ende. R benennt die Ursache und schlägt die Korrektur vor: <code>==</code> vergleicht zwei Werte, <code>=</code> weist einem Argument einen Wert zu. Stellen Sie den Code danach wieder her.</p>
+</section>
+</section>
+<section id="text-formatieren" class="level3">
+<h3 class="anchored" data-anchor-id="text-formatieren">Text formatieren</h3>
+<p>Text außerhalb der Chunks schreiben Sie in Markdown. Wenige Zeichen genügen:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sie schreiben</th>
+<th>Es entsteht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>## Der 17. August</code></td>
+<td>eine Überschrift, mit <code>###</code> eine Unterüberschrift</td>
+</tr>
+<tr class="even">
+<td><code>*typisch*</code></td>
+<td>kursiver Text</td>
+</tr>
+<tr class="odd">
+<td><code>**25,3 mm**</code></td>
+<td>fetter Text</td>
+</tr>
+<tr class="even">
+<td><code>- erster Punkt</code></td>
+<td>ein Listenpunkt, je Zeile einer</td>
+</tr>
+<tr class="odd">
+<td><code>$\bar{x} = 1{,}05$</code></td>
+<td>eine Formel</td>
+</tr>
+</tbody>
+</table>
+<p>Formeln stehen zwischen zwei Dollarzeichen und folgen der Schreibweise von LaTeX. <code>\bar{x}</code> erzeugt ein x mit Strich, das übliche Zeichen für den Mittelwert. Die geschweiften Klammern um das Komma verhindern, dass nach dem Dezimalkomma eine Lücke entsteht.</p>
+<p><strong>Jetzt Sie:</strong> Gliedern Sie Ihr Notebook. Setzen Sie über jeden Abschnitt eine Überschrift, etwa „Daten“ und „Der 17. August“, und heben Sie in Ihrem Satz zum 17. August die Tagessumme hervor.</p>
+<p>Schreiben Sie in einen eigenen Chunk ganz am Ende Ihres Notebooks <code>sessionInfo()</code>. Neue Chunks fügen Sie ab jetzt darüber ein. Die Ausgabe hält fest, mit welcher R-Version und welchen Paketversionen Ihre Ergebnisse entstanden sind.</p>
+</section>
+<section id="der-tag-als-diagramm" class="level3">
+<h3 class="anchored" data-anchor-id="der-tag-als-diagramm">Der Tag als Diagramm</h3>
+<p>Ein Diagramm in <code>ggplot2</code> besteht aus drei Angaben: den Daten, der Zuordnung von Spalten zu Achsen (<code>aes()</code>, kurz für <em>aesthetics</em>) und der geometrischen Form (<code>geom_…</code>). Bauen Sie es in drei Schritten auf und führen Sie den Chunk nach jedem Schritt aus. Das Paket <code>ggplot2</code> gehört zum tidyverse und ist mit <code>library(tidyverse)</code> bereits geladen.</p>
+<p><strong>Schritt 1: Daten und Zuordnung.</strong></p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(storm_17, <span class="fu">aes</span>(<span class="at">x =</span> hour, <span class="at">y =</span> rain_mm))</span></code></pre></div>
+<p>Es erscheint ein leeres Koordinatensystem. Die Achsen sind bereits auf die Wertebereiche von <code>hour</code> und <code>rain_mm</code> eingestellt, aber R weiß noch nicht, wie die Daten gezeichnet werden sollen.</p>
+<p><strong>Schritt 2: die Form.</strong> Jede weitere Ebene wird mit <code>+</code> am Zeilenende angehängt. <code>geom_col()</code> zeichnet für jede Zeile eine Säule:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(storm_17, <span class="fu">aes</span>(<span class="at">x =</span> hour, <span class="at">y =</span> rain_mm)) <span class="sc">+</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>()</span></code></pre></div>
+<p>In <code>ggplot2</code> verbindet <code>+</code> die Ebenen, nicht <code>|&gt;</code>. Diese Verwechslung ist der häufigste Fehler beim Zeichnen.</p>
+<p><strong>Schritt 3: die Beschriftung.</strong> <code>labs()</code> ist eine weitere Ebene:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(storm_17, <span class="fu">aes</span>(<span class="at">x =</span> hour, <span class="at">y =</span> rain_mm)) <span class="sc">+</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Hour of day"</span>)</span></code></pre></div>
+<p><strong>Jetzt Sie:</strong> Ergänzen Sie in <code>labs()</code> eine Beschriftung der y-Achse mit Einheit (<code>y = …</code>) und einen Titel (<code>title = …</code>), der Station und Datum nennt. Die Argumente werden durch Kommas getrennt.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Lösung
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(storm_17, <span class="fu">aes</span>(<span class="at">x =</span> hour, <span class="at">y =</span> rain_mm)) <span class="sc">+</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Hour of day"</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Precipitation (mm)"</span>,</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Caleta Sur de Punta Grande, 17 August 2026"</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div>
+<p><a href="../images/loesung-saeulen-17-august.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/loesung-saeulen-17-august.png" class="img-fluid" alt="Säulendiagramm des stündlichen Niederschlags am 17. August 2026 an der Küstenstation, mit Achsenbeschriftungen und Titel. Die höchste Säule liegt bei 18 Uhr mit 4,7 mm."></a></p>
+<p>Ihr Titel darf anders lauten. Er sollte Station und Datum nennen.</p>
+</div>
+</div>
+</div>
+<p>Ändern Sie danach in der ersten Zeile <code>storm_17</code> zu <code>storm</code>. Was zeigt das Diagramm jetzt, und warum ist es irreführend?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Auflösung
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Die Säulen der drei Tage werden je Uhrzeit aufeinandergestapelt. Das Diagramm sieht aus wie ein einziger, sehr nasser Tag. R meldet keinen Fehler, denn der Code ist gültig. Nur die Aussage stimmt nicht.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="wie-konzentriert-fiel-der-regen" class="level3">
+<h3 class="anchored" data-anchor-id="wie-konzentriert-fiel-der-regen">Wie konzentriert fiel der Regen?</h3>
+<p>Das Diagramm zeigt, dass der Regen nicht gleichmäßig fiel. Wie stark er sich auf wenige Stunden konzentrierte, lässt sich als Anteil ausdrücken: die Summe der nassesten Stunden geteilt durch die Tagessumme. Dafür brauchen Sie drei neue Werkzeuge. Das Beispiel rechnet mit der nassesten einzelnen Stunde.</p>
+<p><strong>Sortieren.</strong> <code>arrange()</code> sortiert die Zeilen nach einer Spalte, aufsteigend. <code>desc()</code> kehrt die Reihenfolge um:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>storm_17 <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(rain_mm))</span></code></pre></div>
+<p>Oben stehen jetzt die nassesten Stunden: 18 Uhr mit 4,7 mm, danach 17 Uhr und 15 Uhr.</p>
+<p><strong>Die obersten Zeilen behalten.</strong> <code>slice_max()</code> sortiert und behält nur die <code>n</code> Zeilen mit den größten Werten:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>wettest_1 <span class="ot">&lt;-</span> storm_17 <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(rain_mm, <span class="at">n =</span> <span class="dv">1</span>)</span></code></pre></div>
+<p><code>wettest_1</code> ist eine Tabelle mit einer einzigen Zeile.</p>
+<p><strong>Eine Spalte herausgreifen.</strong> Für die Division brauchen Sie zwei einzelne Zahlen, keine Tabellen. Das Dollarzeichen greift eine Spalte als Vektor heraus: <code>storm_17$rain_mm</code> enthält die 24 Stundenwerte, so wie <code>rain</code> im ersten Beispiel dieses Kapitels sechs enthielt. Auf einen Vektor lässt sich <code>sum()</code> direkt anwenden:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(wettest_1<span class="sc">$</span>rain_mm) <span class="sc">/</span> <span class="fu">sum</span>(storm_17<span class="sc">$</span>rain_mm)</span></code></pre></div>
+<p>Das Ergebnis ist 0,186. Die nasseste Stunde brachte 18,6 % des Tagesniederschlags.</p>
+<p><strong>Jetzt Sie:</strong> Welcher Anteil der Tagessumme fiel in den drei nassesten Stunden?</p>
+<div class="check" data-label="Anteil der drei nassesten Stunden am 17. August" data-unit="%">
+<div class="right" data-value="40.3" data-tol="0.5">
+<p>Rund 40 % des Tagesniederschlags fielen in drei Stunden. Für Abfluss und Erosion kann diese Konzentration wichtiger sein als die Tagessumme.</p>
+</div>
+<div class="right" data-value="0.403" data-tol="0.005">
+<p>Als Anteil sind das 0,40, also rund 40 %.</p>
+</div>
+<div class="mistake" data-value="10.2" data-tol="0.05">
+<p>Das ist die Summe der drei Stunden in mm. Teilen Sie sie noch durch die Tagessumme.</p>
+</div>
+<div class="mistake" data-value="18.6" data-tol="0.3">
+<p>Das ist der Wert aus dem Beispiel, der Anteil der nassesten einzelnen Stunde. Gesucht sind drei.</p>
+</div>
+<div class="mistake" data-value="22.8" data-tol="0.3">
+<p>Hier steht die Summe aller drei Tage im Nenner. Gefragt ist nach dem 17. August.</p>
+</div>
+<div class="clue">
+<p>Legen Sie <code>wettest_3</code> nach dem Muster von <code>wettest_1</code> an. Es ändert sich nur der Wert von <code>n</code>. Danach teilen Sie wie im Beispiel.</p>
+</div>
+<div class="worked">
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>wettest_3 <span class="ot">&lt;-</span> storm_17 <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(rain_mm, <span class="at">n =</span> <span class="dv">3</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(wettest_3<span class="sc">$</span>rain_mm) <span class="sc">/</span> <span class="fu">sum</span>(storm_17<span class="sc">$</span>rain_mm)</span></code></pre></div>
+</div>
+</div>
+</section>
+<section id="der-tag-im-verlauf" class="level3">
+<h3 class="anchored" data-anchor-id="der-tag-im-verlauf">Der Tag im Verlauf</h3>
+<p>Die Säulen zeigen jede Stunde für sich. Wie sich der Niederschlag über den Tag aufsummiert, zeigt eine <a href="../deutsch/glossar.html#kumulierte-summe">kumulierte Summe</a>. Sie liefert für jede Stunde einen eigenen Wert und ist deshalb eine neue Spalte, während <code>summarise()</code> den ganzen Tag zu einer Zahl verdichtet.</p>
+<p><code>mutate()</code> fügt einer Tabelle Spalten hinzu. Die Zahl der Zeilen bleibt gleich:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>storm_17 <span class="ot">&lt;-</span> storm_17 <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cum_mm =</span> <span class="fu">cumsum</span>(rain_mm))</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>storm_17</span></code></pre></div>
+<ul>
+<li><code>cumsum()</code> addiert die Werte fortlaufend: In jeder Zeile steht die Summe aller Stunden bis einschließlich dieser.</li>
+<li><code>cum_mm =</code> benennt die neue Spalte, wie bei <code>summarise()</code>.</li>
+<li><code>storm_17 &lt;-</code> überschreibt die alte Tabelle mit der erweiterten. Ohne diese Zuweisung würde R die neue Spalte anzeigen, aber nicht behalten.</li>
+</ul>
+<p>In der letzten Zeile muss <code>cum_mm</code> die Tagessumme ergeben. Prüfen Sie das an Ihrer Ausgabe.</p>
+<p><strong>Jetzt Sie:</strong> Zeichnen Sie <code>cum_mm</code> gegen <code>hour</code> als Linie. Gegenüber dem Säulendiagramm ändern sich zwei Stellen: die Spalte in <code>aes()</code> und die Form, hier <code>geom_line()</code>. Beschriften Sie die Achsen.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Lösung
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(storm_17, <span class="fu">aes</span>(<span class="at">x =</span> hour, <span class="at">y =</span> cum_mm)) <span class="sc">+</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Hour of day"</span>, <span class="at">y =</span> <span class="st">"Cumulative precipitation (mm)"</span>)</span></code></pre></div>
+<p><a href="../images/loesung-kumuliert-17-august.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/loesung-kumuliert-17-august.png" class="img-fluid" alt="Liniendiagramm der kumulierten Niederschlagssumme am 17. August 2026. Die Linie steigt bis 5 Uhr auf gut 6 mm, bleibt bis 10 Uhr fast flach, steigt um 11 Uhr und von 15 bis 19 Uhr steil an und endet bei 25,3 mm."></a></p>
+</div>
+</div>
+</div>
+<p>Bestimmen Sie danach, in welcher Stunde die Hälfte der Tagessumme erreicht war. Dafür haben Sie alle Werkzeuge: Die Tagessumme berechnen Sie mit <code>sum()</code> und <code>$</code>, und <code>filter()</code> behält die Zeilen, in denen <code>cum_mm</code> mindestens so groß ist wie die Hälfte davon.</p>
+<div class="check" data-label="In welcher Stunde war die Hälfte der Tagessumme erreicht?" data-unit="Uhr">
+<div class="right" data-value="15" data-tol="0">
+<p>In der Stunde ab 15 Uhr überschreitet die kumulierte Summe 12,65 mm. Die erste Hälfte verteilte sich auf fast 16 Stunden, die zweite fiel im Wesentlichen bis 20 Uhr.</p>
+</div>
+<div class="mistake" data-value="14" data-tol="0">
+<p>Bis einschließlich 14 Uhr sind 10,4 mm gefallen. Das liegt noch unter der Hälfte von 12,65 mm.</p>
+</div>
+<div class="mistake" data-value="16" data-tol="0">
+<p>Das ist die Nummer der Zeile. Die Stunden zählen ab 0, lesen Sie den Wert in der Spalte hour ab.</p>
+</div>
+<div class="mistake" data-value="18" data-tol="0">
+<p>Das ist die nasseste Stunde. Gesucht ist die Stunde, in der die kumulierte Summe die Hälfte erreicht.</p>
+</div>
+<div class="mistake" data-value="12" data-tol="0">
+<p>Das ist die Hälfte des Tages in Stunden. Gesucht ist die Hälfte der Niederschlagssumme.</p>
+</div>
+<div class="mistake" data-value="12.65" data-tol="0.01">
+<p>Das ist die Schwelle in mm. Gesucht ist die Stunde, in der sie erreicht wird.</p>
+</div>
+<div class="clue">
+<p>Speichern Sie die Schwelle als Objekt, etwa <code>half</code>. Im Filter vergleichen Sie <code>cum_mm</code> mit <code>&gt;=</code> gegen dieses Objekt. Die erste Zeile des Ergebnisses ist die gesuchte Stunde.</p>
+</div>
+<div class="worked">
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>half <span class="ot">&lt;-</span> <span class="fu">sum</span>(storm_17<span class="sc">$</span>rain_mm) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>storm_17 <span class="sc">|&gt;</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(cum_mm <span class="sc">&gt;=</span> half)</span></code></pre></div>
+</div>
+</div>
+<div class="frage">
+<p><strong>Deuten Sie:</strong> Beschreiben Sie den Verlauf der Linie in zwei Sätzen. Was verraten die steilen und die flachen Abschnitte, das die Tagessumme verschweigt?</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Eine gute Antwort enthält
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Die Regenphasen:</strong> Bis 5 Uhr fielen 6,1 mm, um 11 Uhr in einer Stunde 2,5 mm, von 15 bis 19 Uhr 14,7 mm in fünf Stunden.</li>
+<li><strong>Die Pausen:</strong> Von 6 bis 10 Uhr kamen nur 0,4 mm hinzu. Nach 20 Uhr fiel nichts mehr.</li>
+<li><strong>Was die Summe verschweigt:</strong> Die Summe von 25,3 mm sagt nicht, dass mehr als die Hälfte am Nachmittag in wenigen Stunden fiel. Für den Abfluss zählt diese Intensität.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="abschluss" class="level2">
+<h2 class="anchored" data-anchor-id="abschluss">4 Abschluss</h2>
+<section id="was-wir-sehen-und-was-nicht" class="level3">
+<h3 class="anchored" data-anchor-id="was-wir-sehen-und-was-nicht">Was wir sehen und was nicht</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Frage</th>
+<th>Antwort nach diesem Kapitel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Was sehen wir?</td>
+<td>An einem Tag fielen 25,3 mm. An der zweiten Station brachte 2026 mehr als jedes der sieben Vorjahre.</td>
+</tr>
+<tr class="even">
+<td>Wie sicher ist es?</td>
+<td>Die 25,3 mm gelten für einen Punkt an der Küste, 6 km landeinwärts fielen am selben Tag 5,4 mm. Ob die Messwerte selbst stimmen, prüfen wir in Kapitel 2.</td>
+</tr>
+<tr class="odd">
+<td>Was dürfen wir nicht schließen?</td>
+<td>Dass es „in der Atacama“ so viel regnet, dass Extreme zunehmen oder dass El Niño die Ursache war.</td>
+</tr>
+</tbody>
+</table>
+<p>Wo Stationen stehen, ist selten Zufall: Sie stehen dort, wo jemand eine Frage, Geld und Zugang hatte. Was wir über „die Atacama“ wissen, beruht auf solchen Standorten.</p>
+</section>
+<section id="zur-diskussion" class="level3">
+<h3 class="anchored" data-anchor-id="zur-diskussion">Zur Diskussion</h3>
+<ol type="1">
+<li>Am 17. und 18. August fielen an der Küste 42,8 mm, 6 km landeinwärts 17,5 mm. Welche Erklärungen kommen infrage, und wie ließen sie sich prüfen?</li>
+<li>Wer entscheidet, wo Stationen stehen? Welche Orte und wessen Risiken bleiben dadurch unsichtbar?</li>
+</ol>
+</section>
+</section>
+<section id="hausaufgabe" class="level2">
+<h2 class="anchored" data-anchor-id="hausaufgabe">5 Hausaufgabe</h2>
+<p>Die Hausaufgabe setzt Ihr Notebook fort. Legen Sie für jede Aufgabe einen eigenen Abschnitt mit Überschrift an.</p>
+<section id="übertragen" class="level3">
+<h3 class="anchored" data-anchor-id="übertragen">Übertragen</h3>
+<p>Wiederholen Sie die Auswertung für den <strong>18. August</strong>, diesmal ohne Vorlage und in einem eigenen Abschnitt Ihres Notebooks: Tagessumme, Anteil der drei nassesten Stunden, Säulendiagramm, kumulierte Summe als Linie und zwei Sätze zum Vergleich mit dem 17. August.</p>
+<div class="check" data-label="Anteil der drei nassesten Stunden am 18. August" data-unit="%">
+<div class="right" data-value="55.4" data-tol="0.6">
+<p>Es fiel weniger Regen als am Vortag, 17,5 statt 25,3 mm, aber stärker auf wenige Stunden konzentriert.</p>
+</div>
+<div class="right" data-value="0.554" data-tol="0.006">
+<p>Als Anteil sind das 0,55, also rund 55 %. Es fiel weniger Regen als am Vortag, 17,5 statt 25,3 mm, aber stärker konzentriert.</p>
+</div>
+<div class="mistake" data-value="9.7" data-tol="0.05">
+<p>Das ist die Summe der drei Stunden in mm. Teilen Sie sie noch durch die Tagessumme.</p>
+</div>
+<div class="mistake" data-value="38.3" data-tol="0.4">
+<p>Im Nenner steht noch die Summe des 17. August.</p>
+</div>
+<div class="mistake" data-value="40.3" data-tol="0.5">
+<p>Das ist der Wert für den 17. August. Prüfen Sie das Datum im Filter.</p>
+</div>
+<div class="clue">
+<p>Legen Sie zuerst <code>storm_18</code> an. Danach steht in jedem Schritt <code>storm_18</code> statt <code>storm_17</code>.</p>
+</div>
+<div class="worked">
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>storm_18 <span class="ot">&lt;-</span> storm <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">==</span> <span class="st">"2026-08-18"</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>wettest_18 <span class="ot">&lt;-</span> storm_18 <span class="sc">|&gt;</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(rain_mm, <span class="at">n =</span> <span class="dv">3</span>)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(wettest_18<span class="sc">$</span>rain_mm) <span class="sc">/</span> <span class="fu">sum</span>(storm_18<span class="sc">$</span>rain_mm)</span></code></pre></div>
+</div>
+</div>
+</section>
+<section id="das-portal-sagt-018-mm" class="level3">
+<h3 class="anchored" data-anchor-id="das-portal-sagt-018-mm">Das Portal sagt 0,18 mm</h3>
+<p>Das Datenportal der Station gibt für den 17. August bei der Auflösung „24 h“ den Wert <strong>0,18 mm</strong> aus. Das ist kein Tippfehler. Finden Sie heraus, wie er zustande kommt.</p>
+<div class="check" data-label="Durch welche Zahl wurde die Tagessumme geteilt?">
+<div class="right" data-value="144" data-tol="0">
+<p>Die Station speichert 6 Werte je Stunde, also 144 am Tag. 25,3 geteilt durch 144 ergibt 0,18.</p>
+</div>
+<div class="mistake" data-value="140" data-tol="4">
+<p>Die Größenordnung stimmt. Leiten Sie den genauen Teiler aus dem Messabstand der Station her.</p>
+</div>
+<div class="mistake" data-value="24" data-tol="0">
+<p>Das ergäbe 1,05 mm, das Mittel je Stunde. Wie oft speichert die Station?</p>
+</div>
+<div class="mistake" data-value="6" data-tol="0">
+<p>So viele Werte speichert die Station je Stunde. Gesucht ist die Zahl für den ganzen Tag.</p>
+</div>
+<div class="clue">
+<p>Die Station speichert alle 10 Minuten einen Wert.</p>
+</div>
+<div class="worked">
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(storm_17<span class="sc">$</span>rain_mm) <span class="sc">/</span> (<span class="dv">24</span> <span class="sc">*</span> <span class="dv">6</span>)</span></code></pre></div>
+</div>
+</div>
+<div class="frage">
+<p><strong>Deuten Sie:</strong> Ist der Portalwert falsch? Schreiben Sie drei bis vier Sätze in Ihr Notebook, bevor Sie weiterlesen.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Eine gute Antwort enthält
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Die Rechnung:</strong> Der Wert ist korrekt gebildet, als Mittel über 144 Werte.</li>
+<li><strong>Die Messgröße:</strong> Niederschlag sammelt sich an, deshalb gehört zum Tag eine Summe. Bei der Temperatur wäre das Mittel sinnvoll.</li>
+<li><strong>Das Fehlende:</strong> Mit der Angabe „mm je 10 Minuten, Tagesmittel“ wäre der Wert eindeutig.</li>
+<li><strong>Die Folge:</strong> Wer 0,18 mm als Tagesniederschlag liest, hält einen Extremtag für belanglos.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="lektüre" class="level3">
+<h3 class="anchored" data-anchor-id="lektüre">Lektüre</h3>
+<p>Lesen Sie Ausschnitte aus zwei frei verfügbaren, englischsprachigen Lehrbüchern. Beantworten Sie die Fragen in einem Abschnitt <em>Lektüre</em> Ihres Notebooks, jeweils in wenigen Sätzen.</p>
+<ol type="1">
+<li><strong><a href="https://r4ds.hadley.nz/data-transform">R for Data Science</a>, Kapitel 3 „Data transformation“, Abschnitte 3.2, 3.4 und 3.5.</strong> Die Beispiele verwenden die Tabelle <code>flights</code> aus dem Paket <code>nycflights13</code>. Installieren Sie es einmal mit <code>install.packages("nycflights13")</code> und tippen Sie einige Beispiele in einem Chunk mit.
+<ul>
+<li>Abschnitt 3.2.2 zeigt zwei häufige Fehler mit <code>filter()</code>. Den ersten haben Sie in Teil 3 schon provoziert. Erklären Sie, warum <code>month == 1 | 2</code> keine Fehlermeldung, aber ein falsches Ergebnis liefert, und schreiben Sie einen Filter, der in <code>storm</code> den 17. und den 18. August behält.</li>
+<li>Welche Funktionen aus Abschnitt 3.5.3 haben Sie in diesem Kapitel schon benutzt, und wofür?</li>
+</ul></li>
+<li><strong><a href="https://openintro-ims.netlify.app/data-design">Introduction to Modern Statistics</a>, Kapitel 2 „Study design“, Abschnitt 2.1.</strong>
+<ul>
+<li>Ein Netz von Wetterstationen: Welcher der vier Stichprobenarten aus Abschnitt 2.1.5 entspricht es, oder ist es eher eine Gelegenheitsstichprobe (Abschnitt 2.1.4)? Begründen Sie mit dem Absatz über die Standorte in Teil 4.</li>
+</ul></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Eine gute Antwort enthält
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Fehler mit <code>filter()</code>:</strong> <code>|</code> verknüpft zwei vollständige Bedingungen. In <code>month == 1 | 2</code> steht rechts nur die Zahl 2, und die gilt für sich genommen als wahr. Die Bedingung trifft deshalb auf jede Zeile zu, und der Filter behält alles. Richtig ist <code>filter(date == "2026-08-17" | date == "2026-08-18")</code> oder kürzer <code>filter(date %in% c("2026-08-17", "2026-08-18"))</code>. Mit Text statt einer Zahl, also <code>date == "2026-08-17" | "2026-08-18"</code>, bricht R mit einer Fehlermeldung ab.</li>
+<li><strong><code>slice_</code>-Funktionen:</strong> <code>slice_max()</code> hat die nassesten Stunden des 17. August geliefert.</li>
+<li><strong>Stationsnetz:</strong> Keine der vier Zufallsauswahlen passt, denn die Standorte wurden nicht zufällig gewählt. Am nächsten kommt die Gelegenheitsstichprobe: Stationen stehen, wo Zugang, Geld und eine Fragestellung zusammenkamen. Schwer erreichbare Orte sind deshalb unterrepräsentiert, und die Stichprobe kann verzerrt sein.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="fertig-wenn" class="level3">
+<h3 class="anchored" data-anchor-id="fertig-wenn">Fertig, wenn …</h3>
+<ul class="task-list">
+<li><label><input type="checkbox">Ihr Notebook mit <em>Render</em> ohne Fehler zu einer HTML-Seite wird. Dabei läuft der gesamte Code in einer frischen Sitzung von oben nach unten, und am Ende steht <code>sessionInfo()</code>.</label></li>
+<li><label><input type="checkbox">Ihr Notebook durch Überschriften gegliedert ist und unter jedem Ergebnis mindestens ein Satz Deutung steht.</label></li>
+<li><label><input type="checkbox">Sie für <code>filter()</code>, <code>summarise()</code>, <code>mutate()</code> und <code>arrange()</code> je in einem Satz sagen können, was die Funktion mit einer Tabelle macht.</label></li>
+<li><label><input type="checkbox">Sie ohne Nachsehen erklären können, warum 25,3 mm, 1,05 mm und 0,18 mm denselben Tag beschreiben.</label></li>
+<li><label><input type="checkbox">Ihr Notebook die Abschnitte zum 18. August, zum Portalwert und zur Lektüre enthält.</label></li>
+</ul>
+</section>
+</section>
+<section id="literatur" class="level2">
+<h2 class="anchored" data-anchor-id="literatur">Literatur</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-knuth1984" class="csl-entry" role="listitem">
+Knuth, Donald E. 1984. <span>„Literate Programming“</span>. <em>The Computer Journal</em> 27 (2): 97–111. <a href="https://doi.org/10.1093/comjnl/27.2.97">https://doi.org/10.1093/comjnl/27.2.97</a>.
+</div>
+</div>
+
+
+<script type="webr-data">
+eyJvcHRpb25zIjp7ImJhc2VVcmwiOiJodHRwczovL3dlYnIuci13YXNtLm9yZy92MC42LjAvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsiZXZhbHVhdGUiLCJrbml0ciIsImh0bWx0b29scyJdLCJyZXBvcyI6W119LCJyZW5kZXJfZGYiOiJkZWZhdWx0In0=
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0zIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV8zO1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItMyIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzMgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici0zLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHdlYnItMy1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8zID0gd2ViUk9qcy5wcm9jZXNzKF93ZWJyX2VkaXRvcl8zLCB7fSk7XG4ifSx7ImNlbGxOYW1lIjoid2Vici13aWRnZXQtMiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMjtcbiAgaWYgKHdpbmRvdy5IVE1MV2lkZ2V0cykge1xuICAgIHdpbmRvdy5IVE1MV2lkZ2V0cy5zdGF0aWNSZW5kZXIoKTtcbiAgfVxuICBpZiAod2luZG93LlBhZ2VkVGFibGVEb2MpIHtcbiAgICB3aW5kb3cuUGFnZWRUYWJsZURvYy5pbml0QWxsKCk7XG4gIH1cbn1cbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLTIiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF93ZWJyX2VkaXRvcl8yID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMi1jb250ZW50c1xcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGJsb2NrID0gSlNPTi5wYXJzZShiNjREZWNvZGUoc2NyaXB0Q29udGVudCkpO1xuXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKHsgaWQ6IGB3ZWJyLTItY29udGVudHNgIH0sIGJsb2NrLmF0dHIpO1xuICBjb25zdCBlZGl0b3IgPSBuZXcgV2ViUkV4ZXJjaXNlRWRpdG9yKHdlYlJPanMud2ViUlByb21pc2UsIGJsb2NrLmNvZGUsIG9wdGlvbnMpO1xuXG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxuX3dlYnJfdmFsdWVfMiA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMiwge30pO1xuIn0seyJjZWxsTmFtZSI6IndlYnItd2lkZ2V0LTEiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ7XG4gIC8vIFdhaXQgZm9yIG91dHB1dCB0byBiZSB3cml0dGVuIHRvIHRoZSBET00sIHRoZW4gdHJpZ2dlciB3aWRnZXQgcmVuZGVyaW5nXG4gIGF3YWl0IF93ZWJyX3ZhbHVlXzE7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici0xIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldCIsInNvdXJjZSI6InZpZXdvZiBfd2Vicl9lZGl0b3JfMSA9IHtcbiAgY29uc3QgeyBXZWJSRXhlcmNpc2VFZGl0b3IsIGI2NERlY29kZSB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3Qgc2NyaXB0Q29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLTEtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici0xLWNvbnRlbnRzYCB9LCBibG9jay5hdHRyKTtcbiAgY29uc3QgZWRpdG9yID0gbmV3IFdlYlJFeGVyY2lzZUVkaXRvcih3ZWJST2pzLndlYlJQcm9taXNlLCBibG9jay5jb2RlLCBvcHRpb25zKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl93ZWJyX3ZhbHVlXzEgPSB3ZWJST2pzLnByb2Nlc3MoX3dlYnJfZWRpdG9yXzEsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXByZWx1ZGUiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ3ZWJST2pzID0ge1xuICBjb25zdCB7IFdlYlIsIENoYW5uZWxUeXBlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lLldlYlI7XG4gIGNvbnN0IHtcbiAgICBXZWJSRXZhbHVhdG9yLFxuICAgIFdlYlJFbnZpcm9ubWVudE1hbmFnZXIsXG4gICAgc2V0dXBSLFxuICAgIGI2NERlY29kZSxcbiAgICBjb2xsYXBzZVBhdGhcbiAgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG5cbiAgY29uc3Qgc3RhdHVzQ29udGFpbmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJleGVyY2lzZS1sb2FkaW5nLXN0YXR1c1wiKTtcbiAgY29uc3QgaW5kaWNhdG9yQ29udGFpbmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJleGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaW5kaWNhdG9yQ29udGFpbmVyLmNsYXNzTGlzdC5yZW1vdmUoXCJkLW5vbmVcIik7XG5cbiAgbGV0IHN0YXR1c1RleHQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwiZGl2XCIpXG4gIHN0YXR1c1RleHQuY2xhc3NMaXN0ID0gXCJleGVyY2lzZS1sb2FkaW5nLWRldGFpbHNcIjtcbiAgc3RhdHVzVGV4dCA9IHN0YXR1c0NvbnRhaW5lci5hcHBlbmRDaGlsZChzdGF0dXNUZXh0KTtcbiAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBJbml0aWFsaXNlYDtcblxuICAvLyBIb2lzdCBpbmRpY2F0b3Igb3V0IGZyb20gZmluYWwgc2xpZGUgd2hlbiBydW5uaW5nIHVuZGVyIHJldmVhbFxuICBjb25zdCByZXZlYWxTdGF0dXMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCAuZXhlcmNpc2UtbG9hZGluZy1pbmRpY2F0b3JcIik7XG4gIGlmIChyZXZlYWxTdGF0dXMpIHtcbiAgICByZXZlYWxTdGF0dXMucmVtb3ZlKCk7XG4gICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIi5yZXZlYWwgPiAuc2xpZGVzXCIpLmFwcGVuZENoaWxkKHJldmVhbFN0YXR1cyk7XG4gIH1cblxuICAvLyBNYWtlIGFueSByZXZlYWwgc2xpZGVzIHdpdGggbGl2ZSBjZWxscyBzY3JvbGxhYmxlXG4gIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoXCIucmV2ZWFsIC5leGVyY2lzZS1jZWxsXCIpLmZvckVhY2goKGVsKSA9PiB7XG4gICAgZWwuY2xvc2VzdCgnc2VjdGlvbi5zbGlkZScpLmNsYXNzTGlzdC5hZGQoXCJzY3JvbGxhYmxlXCIpO1xuICB9KVxuXG4gIC8vIHdlYlIgc3VwcGxlbWVudGFsIGRhdGEgYW5kIG9wdGlvbnNcbiAgY29uc3QgZGF0YUNvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici1kYXRhXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZGF0YSA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKGRhdGFDb250ZW50KSk7XG5cbiAgLy8gR3JhYiBsaXN0IG9mIHJlc291cmNlcyB0byBiZSBkb3dubG9hZGVkXG4gIGNvbnN0IGZpbGVzQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ2ZnMtZmlsZVxcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGZpbGVzID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZmlsZXNDb250ZW50KSk7XG5cbiAgLy8gSW5pdGlhbGlzZSB3ZWJSIGFuZCBzZXR1cCBmb3IgUiBjb2RlIGV2YWx1YXRpb25cbiAgbGV0IHdlYlJQcm9taXNlID0gKGFzeW5jICh3ZWJSKSA9PiB7XG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyB3ZWJSYDtcbiAgICBhd2FpdCB3ZWJSLmluaXQoKTtcblxuICAgIC8vIEluc3RhbGwgcHJvdmlkZWQgbGlzdCBvZiBwYWNrYWdlc1xuICAgIC8vIEVuc3VyZSB3ZWJSIGRlZmF1bHQgcmVwbyBpcyBpbmNsdWRlZFxuICAgIGRhdGEucGFja2FnZXMucmVwb3MucHVzaChcImh0dHBzOi8vcmVwby5yLXdhc20ub3JnXCIpXG4gICAgYXdhaXQgZGF0YS5wYWNrYWdlcy5wa2dzLm1hcCgocGtnKSA9PiAoKSA9PiB7XG4gICAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHBhY2thZ2U6ICR7cGtnfWA7XG4gICAgICByZXR1cm4gd2ViUi5ldmFsUlZvaWQoYFxuICAgICAgICB3ZWJyOjppbnN0YWxsKHBrZywgcmVwb3MgPSByZXBvcylcbiAgICAgICAgbGlicmFyeShwa2csIGNoYXJhY3Rlci5vbmx5ID0gVFJVRSlcbiAgICAgIGAsIHsgZW52OiB7XG4gICAgICAgIHBrZzogcGtnLFxuICAgICAgICByZXBvczogZGF0YS5wYWNrYWdlcy5yZXBvcyxcbiAgICAgIH19KTtcbiAgICB9KS5yZWR1Y2UoKGN1ciwgbmV4dCkgPT4gY3VyLnRoZW4obmV4dCksIFByb21pc2UucmVzb2x2ZSgpKTtcblxuICAgIC8vIERvd25sb2FkIGFuZCBpbnN0YWxsIHJlc291cmNlc1xuICAgIGF3YWl0IGZpbGVzLm1hcCgoZmlsZSkgPT4gYXN5bmMgKCkgPT4ge1xuICAgICAgY29uc3QgbmFtZSA9IGZpbGUuc3Vic3RyaW5nKGZpbGUubGFzdEluZGV4T2YoJy8nKSArIDEpO1xuICAgICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyByZXNvdXJjZTogJHtuYW1lfWA7XG4gICAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IGZldGNoKGZpbGUpO1xuICAgICAgaWYgKCFyZXNwb25zZS5vaykge1xuICAgICAgICB0aHJvdyBuZXcgRXJyb3IoYENhbid0IGRvd25sb2FkIFxcYCR7ZmlsZX1cXGAuIEVycm9yICR7cmVzcG9uc2Uuc3RhdHVzfTogXCIke3Jlc3BvbnNlLnN0YXR1c1RleHR9XCIuYCk7XG4gICAgICB9XG4gICAgICBjb25zdCBkYXRhID0gYXdhaXQgcmVzcG9uc2UuYXJyYXlCdWZmZXIoKTtcblxuICAgICAgLy8gU3RvcmUgVVJMcyBpbiB0aGUgY3dkIHdpdGhvdXQgYW55IHN1YmRpcmVjdG9yeSBzdHJ1Y3R1cmVcbiAgICAgIGlmIChmaWxlLmluY2x1ZGVzKFwiOi8vXCIpKSB7XG4gICAgICAgIGZpbGUgPSBuYW1lO1xuICAgICAgfVxuXG4gICAgICAvLyBDb2xsYXBzZSBoaWdoZXIgZGlyZWN0b3J5IHN0cnVjdHVyZVxuICAgICAgZmlsZSA9IGNvbGxhcHNlUGF0aChmaWxlKTtcblxuICAgICAgLy8gQ3JlYXRlIGRpcmVjdG9yeSB0cmVlLCBpZ25vcmluZyBcImRpcmVjdG9yeSBleGlzdHNcIiBWRlMgZXJyb3JzXG4gICAgICBjb25zdCBwYXJ0cyA9IGZpbGUuc3BsaXQoJy8nKS5zbGljZSgwLCAtMSk7XG4gICAgICBsZXQgcGF0aCA9ICcnO1xuICAgICAgd2hpbGUgKHBhcnRzLmxlbmd0aCA+IDApIHtcbiAgICAgICAgcGF0aCArPSBwYXJ0cy5zaGlmdCgpICsgJy8nO1xuICAgICAgICBjb25zdCBhbmFseXNpcyA9IGF3YWl0IHdlYlIuRlMuYW5hbHl6ZVBhdGgocGF0aCk7XG4gICAgICAgIGlmICghYW5hbHlzaXMuZXhpc3RzKSB7XG4gICAgICAgICAgdHJ5IHtcbiAgICAgICAgICAgIGF3YWl0IHdlYlIuRlMubWtkaXIocGF0aCk7XG4gICAgICAgICAgfSBjYXRjaCAoZSkge1xuICAgICAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBGaWxlc3lzdGVtIEVycm9yOiBcIiR7ZS5tZXNzYWdlfVwiLmApO1xuICAgICAgICAgIH1cbiAgICAgICAgfVxuICAgICAgfVxuXG4gICAgICAvLyBXcml0ZSB0aGlzIGZpbGUgdG8gdGhlIFZGU1xuICAgICAgcmV0dXJuIGF3YWl0IHdlYlIuRlMud3JpdGVGaWxlKGZpbGUsIG5ldyBVaW50OEFycmF5KGRhdGEpKTtcbiAgICB9KS5yZWR1Y2UoKGN1ciwgbmV4dCkgPT4gY3VyLnRoZW4obmV4dCksIFByb21pc2UucmVzb2x2ZSgpKTtcblxuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgSW5zdGFsbGluZyB3ZWJSIHNoaW1zYDtcbiAgICBhd2FpdCB3ZWJSLmV2YWxSVm9pZChgd2Vicjo6c2hpbV9pbnN0YWxsKClgKTtcblxuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgV2ViUiBlbnZpcm9ubWVudCBzZXR1cGA7XG4gICAgYXdhaXQgc2V0dXBSKHdlYlIsIGRhdGEpO1xuXG4gICAgc3RhdHVzVGV4dC5yZW1vdmUoKTtcbiAgICBpZiAoc3RhdHVzQ29udGFpbmVyLmNoaWxkcmVuLmxlbmd0aCA9PSAwKSB7XG4gICAgICBzdGF0dXNDb250YWluZXIucGFyZW50Tm9kZS5yZW1vdmUoKTtcbiAgICB9XG4gICAgcmV0dXJuIHdlYlI7XG4gIH0pKG5ldyBXZWJSKGRhdGEub3B0aW9ucykpO1xuXG4gIC8vIEtlZXAgdHJhY2sgb2YgaW5pdGlhbCBPSlMgYmxvY2sgcmVuZGVyXG4gIGNvbnN0IHJlbmRlcmVkT2pzID0ge307XG5cbiAgY29uc3QgcHJvY2VzcyA9IGFzeW5jIChjb250ZXh0LCBpbnB1dHMpID0+IHtcbiAgICBjb25zdCB3ZWJSID0gYXdhaXQgd2ViUlByb21pc2U7XG4gICAgY29uc3QgZXZhbHVhdG9yID0gbmV3IFdlYlJFdmFsdWF0b3Iod2ViUiwgY29udGV4dClcbiAgICBhd2FpdCBldmFsdWF0b3IucHJvY2VzcyhpbnB1dHMpO1xuICAgIHJldHVybiBldmFsdWF0b3IuY29udGFpbmVyO1xuICB9XG5cbiAgcmV0dXJuIHtcbiAgICBwcm9jZXNzLFxuICAgIHdlYlJQcm9taXNlLFxuICAgIHJlbmRlcmVkT2pzLFxuICB9O1xufVxuIn1dfQ==
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
+</section>
+
+</main> <!-- /main -->
+<script>
+// Self-check: compares a typed result with the expected value and with typical mistakes.
+(() => {
+  const de = document.documentElement.lang.startsWith("de");
+  const t = de ? {
+    check: "Prüfen", hint: "Hinweis anzeigen", solution: "Lösungsweg anzeigen", right: "Richtig. ", wrong: "Noch nicht. ",
+    nan: "Bitte eine Zahl eingeben, zum Beispiel 12,3.",
+    other: "Dieser Wert passt zu keinem der üblichen Fehler. Prüfen Sie, welche Zeilen und welche Spalte in die Rechnung eingehen."
+  } : {
+    check: "Check", hint: "Show hint", solution: "Show solution", right: "Correct. ", wrong: "Not yet. ",
+    nan: "Please enter a number, for example 12.3.",
+    other: "This value matches none of the common mistakes. Check which rows and which column enter the calculation."
+  };
+  document.querySelectorAll(".check").forEach((box, i) => {
+    const d = box.dataset, id = "check-" + i;
+    const part = c => box.querySelector(":scope > " + c);
+    const near = (x, e) => Math.abs(x - +e.dataset.value) <= +(e.dataset.tol || 0.01) + 1e-9;
+    const form = document.createElement("form");
+    form.innerHTML = `<label for="${id}"></label><div class="check-row"><input id="${id}" type="text" inputmode="decimal" autocomplete="off" aria-describedby="${id}-out"><span class="check-unit"></span><button type="submit">${t.check}</button></div><p id="${id}-out" class="check-out" role="status" aria-live="polite"></p><div class="check-more"></div>`;
+    form.querySelector("label").textContent = d.label;
+    form.querySelector(".check-unit").textContent = d.unit || "";
+    box.prepend(form);
+    const out = form.querySelector(".check-out"), more = form.querySelector(".check-more");
+    const offer = (cls, text) => {
+      const el = part(cls);
+      if (!el || el.dataset.offered) return;
+      el.dataset.offered = "1";
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = text;
+      b.onclick = () => { el.classList.add("shown"); b.remove(); };
+      more.append(b);
+    };
+    let tries = 0;
+    form.onsubmit = ev => {
+      ev.preventDefault();
+      const raw = form.querySelector("input").value.trim().replace(",", ".").replace(/\s*(mm|%)$/, "");
+      const x = raw === "" ? NaN : Number(raw);
+      if (!Number.isFinite(x)) { out.className = "check-out"; out.textContent = t.nan; return; }
+      const ok = [...box.querySelectorAll(":scope > .right")].find(e => near(x, e));
+      const typical = [...box.querySelectorAll(":scope > .mistake")].find(e => near(x, e));
+      out.className = "check-out " + (ok ? "ok" : "no");
+      out.textContent = ok ? t.right + ok.textContent.trim() : t.wrong + (typical ? typical.textContent.trim() : t.other);
+      if (ok) { offer(".worked", t.solution); return; }
+      tries++;
+      offer(".clue", t.hint);
+      if (tries > 1) offer(".worked", t.solution);
+    };
+  });
+})();
+</script>
+<!-- Glossar-Popups: Links ins Glossar zeigen beim Darüberfahren oder Ansteuern
+     per Tastatur die Definition aus glossar.html. Nutzt das von Quarto geladene tippy.
+     Schlägt das Laden fehl, bleibt der Link ein normaler Link. -->
+<script>
+(function () {
+  function start() {
+    if (typeof tippy !== "function") return;
+    var links = document.querySelectorAll('main a[href*="glossar.html#"]');
+    if (!links.length) return;
+    var cache = {};
+
+    function loadPage(url) {
+      if (!cache[url]) {
+        cache[url] = fetch(url)
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then(function (html) { return new DOMParser().parseFromString(html, "text/html"); });
+      }
+      return cache[url];
+    }
+
+    links.forEach(function (link) {
+      var url = link.href.split("#")[0];
+      var id = decodeURIComponent(link.hash.slice(1));
+      link.classList.add("begriff");
+      var loaded = false;
+      tippy(link, {
+        content: "Lädt …",
+        theme: "quarto",
+        allowHTML: true,
+        interactive: true,
+        trigger: "mouseenter focus",
+        touch: false,
+        maxWidth: 360,
+        appendTo: document.body,
+        aria: { content: "describedby" },
+        onShow: function (instance) {
+          if (loaded) return;
+          loadPage(url).then(function (doc) {
+            var sec = doc.getElementById(id);
+            var def = sec && sec.querySelector(".def");
+            if (!def) throw new Error("not found");
+            var box = document.createElement("div");
+            box.className = "glossar-popup";
+            box.innerHTML = def.innerHTML;
+            // Links im Popup relativ zur Glossarseite auflösen
+            box.querySelectorAll("a[href]").forEach(function (a) {
+              a.href = new URL(a.getAttribute("href"), url).href;
+            });
+            var more = document.createElement("p");
+            more.className = "mehr";
+            var a = document.createElement("a");
+            a.href = link.href;
+            a.textContent = "Im Glossar";
+            more.appendChild(a);
+            box.appendChild(more);
+            instance.setContent(box);
+            // Formeln setzen, wie Quarto es für Fußnoten-Popups tut
+            if (window.Quarto && window.Quarto.typesetMath) window.Quarto.typesetMath(box);
+            if (instance.popperInstance) instance.popperInstance.update();
+            loaded = true;
+          }).catch(function () {
+            instance.destroy();
+          });
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRzID0gZG9jdW1lbnQuZG9jdW1lbnRFbGVtZW50Lmxhbmcuc3RhcnRzV2l0aChcImRlXCIpID8gKHtcbiAgbG9jYWxlOiBcImRlLURFXCIsIGNvYXN0OiBcIkvDvHN0ZSAoQ2FsZXRhIFN1ciBkZSBQdW50YSBHcmFuZGUpXCIsIGlubGFuZDogXCJMYW5kZWlud8OkcnRzIChRdWVicmFkYSBNYXRhbmNpbGxhKVwiLCBjb2FzdFNob3J0OiBcIkvDvHN0ZVwiLCBpbmxhbmRTaG9ydDogXCJMYW5kZWlud8OkcnRzXCIsXG4gIHN0b3JtOiBcIlN0dXJtXCIsIHk6IFwiTmllZGVyc2NobGFnIChtbSlcIiwgbm9uZTogXCJrZWluZSBEYXRlblwiLFxuICB0aXA6IChkLCBmKSA9PiBkLnllYXIgPT09IFwic3Rvcm1cIiA/IGBTdHVybSAxNi7igJMxOC44LjIwMjY6ICR7ZihkLnJhaW5fbW0pfSBtbWAgOiBkLnJhaW5fbW0gPT0gbnVsbCA/IGAke2QueWVhcn06IGtlaW5lIE1lc3N3ZXJ0ZWAgOiBgJHtkLnllYXJ9OiAke2YoZC5yYWluX21tKX0gbW0sICR7ZC52YWxpZH0gJSBkZXIgTWVzc3dlcnRlIHZvcmhhbmRlbmAsXG4gIGFyaWE6IFwiU8OkdWxlbmRpYWdyYW1tIGluIHp3ZWkgRmVsZGVybi4gTGlua3MgZGllIEvDvHN0ZW5zdGF0aW9uOiBKYWhyZXNzdW1tZW4gMjAxOSBiaXMgMjAyNSB6d2lzY2hlbiA0LDYgdW5kIDQwLDEgbW0sIDIwMjQgb2huZSBEYXRlbiwgZGVyIFN0dXJtIGJyYWNodGUgNDQsNyBtbS4gUmVjaHRzIGRpZSBTdGF0aW9uIGxhbmRlaW53w6RydHM6IEphaHJlc3N1bW1lbiB6d2lzY2hlbiAyLDYgdW5kIDEyLDIgbW0sIGRlciBTdHVybSBicmFjaHRlIDE4LDAgbW0uXCJcbn0pIDogKHtcbiAgbG9jYWxlOiBcImVuLUdCXCIsIGNvYXN0OiBcIkNvYXN0IChDYWxldGEgU3VyIGRlIFB1bnRhIEdyYW5kZSlcIiwgaW5sYW5kOiBcIklubGFuZCAoUXVlYnJhZGEgTWF0YW5jaWxsYSlcIiwgY29hc3RTaG9ydDogXCJDb2FzdFwiLCBpbmxhbmRTaG9ydDogXCJJbmxhbmRcIixcbiAgc3Rvcm06IFwiU3Rvcm1cIiwgeTogXCJSYWluZmFsbCAobW0pXCIsIG5vbmU6IFwibm8gZGF0YVwiLFxuICB0aXA6IChkLCBmKSA9PiBkLnllYXIgPT09IFwic3Rvcm1cIiA/IGBTdG9ybSAxNuKAkzE4IEF1ZyAyMDI2OiAke2YoZC5yYWluX21tKX0gbW1gIDogZC5yYWluX21tID09IG51bGwgPyBgJHtkLnllYXJ9OiBubyByZWNvcmRgIDogYCR7ZC55ZWFyfTogJHtmKGQucmFpbl9tbSl9IG1tLCAke2QudmFsaWR9JSBvZiB2YWx1ZXMgcHJlc2VudGAsXG4gIGFyaWE6IFwiQmFyIGNoYXJ0IGluIHR3byBwYW5lbHMuIExlZnQsIHRoZSBjb2FzdGFsIHN0YXRpb246IGFubnVhbCB0b3RhbHMgMjAxOSB0byAyMDI1IGJldHdlZW4gNC42IGFuZCA0MC4xIG1tLCBubyBkYXRhIGZvciAyMDI0LCA0NC43IG1tIGluIHRoZSBzdG9ybS4gUmlnaHQsIHRoZSBpbmxhbmQgc3RhdGlvbjogYW5udWFsIHRvdGFscyBiZXR3ZWVuIDIuNiBhbmQgMTIuMiBtbSwgMTguMCBtbSBpbiB0aGUgc3Rvcm0uXCJcbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJzdGF0aW9uV2lkdGggPSBNYXRoLm1heCgzMjAsIE1hdGgubWluKDcyMCwgd2lkdGggLSA0MCkpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJQbG90LnBsb3Qoe1xuICB3aWR0aDogc3RhdGlvbldpZHRoLCBoZWlnaHQ6IDMwMCxcbiAgbWFyZ2luTGVmdDogNTUsIG1hcmdpbkJvdHRvbTogNDAsIG1hcmdpblRvcDogMjgsXG4gIGFyaWFMYWJlbDogdHMuYXJpYSxcbiAgc3R5bGU6IHtmb250U2l6ZTogXCIxM3B4XCIsIGNvbG9yOiBcIiMxOTE5MTlcIiwgYmFja2dyb3VuZDogXCJ3aGl0ZVwifSxcbiAgZng6IHtkb21haW46IFtcImNvYXN0XCIsIFwiaW5sYW5kXCJdLCBsYWJlbDogbnVsbCwgcGFkZGluZzogMC4xMixcbiAgICAgICB0aWNrRm9ybWF0OiBkID0+IHN0YXRpb25XaWR0aCA8IDYwMCA/IHRzW2QgKyBcIlNob3J0XCJdIDogdHNbZF19LFxuICB4OiB7ZG9tYWluOiBbLi4uZDMucmFuZ2UoMjAxOSwgMjAyNikubWFwKFN0cmluZyksIFwiZ2FwXCIsIFwic3Rvcm1cIl0sIGxhYmVsOiBudWxsLCBwYWRkaW5nOiAwLjE1LFxuICAgICAgdGlja1NpemU6IDAsIHRpY2tGb3JtYXQ6IGQgPT4gZCA9PT0gXCJzdG9ybVwiID8gdHMuc3Rvcm0gOiBkID09PSBcImdhcFwiID8gXCJcIiA6IGDigJkke2Quc2xpY2UoMil9YH0sXG4gIHk6IHtkb21haW46IFswLCA1MF0sIGxhYmVsOiB0cy55LCBsYWJlbEFuY2hvcjogXCJjZW50ZXJcIiwgbGFiZWxBcnJvdzogZmFsc2UsIGxhYmVsT2Zmc2V0OiA0MiwgZ3JpZDogdHJ1ZSwgdGlja3M6IDV9LFxuICBtYXJrczogW1xuICAgIFBsb3QuYmFyWShzdGF0aW9uQmFycywge1xuICAgICAgZng6IFwic3RhdGlvblwiLCB4OiBcInllYXJcIiwgeTogXCJyYWluX21tXCIsXG4gICAgICBmaWxsOiBkID0+IGQueWVhciA9PT0gXCJzdG9ybVwiID8gXCIjMjU3ZGUwXCIgOiBkLnZhbGlkIDwgOTUgPyBcIiNlM2UzZTNcIiA6IFwiI2I1YjViNVwiLFxuICAgICAgc3Ryb2tlOiBkID0+IGQueWVhciAhPT0gXCJzdG9ybVwiICYmIGQudmFsaWQgPCA5NSA/IFwiIzhjOGM4Y1wiIDogXCJub25lXCIsXG4gICAgICBzdHJva2VEYXNoYXJyYXk6IFwiMyAyXCIsIHRpdGxlOiBkID0+IHRzLnRpcChkLCBmbXRTKVxuICAgIH0pLFxuICAgIFBsb3QudGV4dChzdGF0aW9uQmFycy5maWx0ZXIoZCA9PiBkLnllYXIgIT09IFwic3Rvcm1cIiAmJiBkLnJhaW5fbW0gIT0gbnVsbCAmJiBkLnZhbGlkIDwgOTUpLCB7XG4gICAgICBmeDogXCJzdGF0aW9uXCIsIHg6IFwieWVhclwiLCB5OiBcInJhaW5fbW1cIiwgdGV4dDogZCA9PiBgJHtkLnZhbGlkfSAlYCwgZHk6IC03LCBmb250U2l6ZTogMTAsIGZpbGw6IFwiIzVjNWM1Y1wiXG4gICAgfSksXG4gICAgUGxvdC50ZXh0KHN0YXRpb25CYXJzLmZpbHRlcihkID0+IGQucmFpbl9tbSA9PSBudWxsKSwge1xuICAgICAgZng6IFwic3RhdGlvblwiLCB4OiBcInllYXJcIiwgeTogMCwgdGV4dDogKCkgPT4gdHMubm9uZSwgcm90YXRlOiAtOTAsIHRleHRBbmNob3I6IFwic3RhcnRcIiwgZHg6IC00LCBmb250U2l6ZTogMTAsIGZpbGw6IFwiIzVjNWM1Y1wiXG4gICAgfSksXG4gICAgUGxvdC50ZXh0KHN0YXRpb25CYXJzLmZpbHRlcihkID0+IGQueWVhciA9PT0gXCJzdG9ybVwiKSwge1xuICAgICAgZng6IFwic3RhdGlvblwiLCB4OiBcInllYXJcIiwgeTogXCJyYWluX21tXCIsIHRleHQ6IGQgPT4gZm10UyhkLnJhaW5fbW0pLCBkeTogLTcsIGZvbnRXZWlnaHQ6IFwiYm9sZFwiXG4gICAgfSksXG4gICAgUGxvdC5ydWxlWShbMF0sIHtzdHJva2U6IFwiIzE5MTkxOVwifSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImZtdFMgPSBkID0+IGQudG9Mb2NhbGVTdHJpbmcodHMubG9jYWxlLCB7bWluaW11bUZyYWN0aW9uRGlnaXRzOiAxLCBtYXhpbXVtRnJhY3Rpb25EaWdpdHM6IDF9KVxuYW5udWFsQ29hc3QgPSBGaWxlQXR0YWNobWVudChcIi9kYXRhL2FubnVhbF9yYWluX2NvYXN0LmNzdlwiKS5jc3YoKVxuYW5udWFsSW5sYW5kID0gRmlsZUF0dGFjaG1lbnQoXCIvZGF0YS9hbm51YWxfcmFpbi5jc3ZcIikuY3N2KClcbi8vIFN0b3JtIHRvdGFscyAxNi0xOCBBdWcgMjAyNiBmcm9tIHRoZSAxMC1taW51dGUgdmFsdWVzIG9mIGJvdGggc3RhdGlvbnNcbnN0YXRpb25CYXJzID0gW1xuICAuLi5hbm51YWxDb2FzdC5tYXAoZCA9PiAoe3N0YXRpb246IFwiY29hc3RcIiwgeWVhcjogZC55ZWFyLCByYWluX21tOiBkLnJhaW5fbW0gPT09IFwiTkFcIiA/IG51bGwgOiArZC5yYWluX21tLCB2YWxpZDogK2QudmFsaWRfcGVyY2VudH0pKSxcbiAge3N0YXRpb246IFwiY29hc3RcIiwgeWVhcjogXCJzdG9ybVwiLCByYWluX21tOiA0NC43LCB2YWxpZDogMTAwfSxcbiAgLi4uYW5udWFsSW5sYW5kLmZpbHRlcihkID0+ICtkLnllYXIgPCAyMDI2KS5tYXAoZCA9PiAoe3N0YXRpb246IFwiaW5sYW5kXCIsIHllYXI6IGQueWVhciwgcmFpbl9tbTogK2QucmFpbl9tbSwgdmFsaWQ6ICtkLnZhbGlkX3BlcmNlbnR9KSksXG4gIHtzdGF0aW9uOiBcImlubGFuZFwiLCB5ZWFyOiBcInN0b3JtXCIsIHJhaW5fbW06IDE4LjAsIHZhbGlkOiAxMDB9XG5dXG4ifV19
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../deutsch";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollbarer Code","output":"Scrollbare Ausgabe"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Wetterdaten: Hoffmeister (2018), CRC1211DB, CC BY-NC-SA 4.0. Ereigniskatalog: Matus et al.&nbsp;(2026), CC BY 4.0. Karte: Natural Earth.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

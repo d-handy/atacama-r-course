@@ -8,7 +8,7 @@ The station data and the event catalogue were retrieved on 16 December 2026, the
 
 **Source:** Hoffmeister, D. (2018). Meteorological and soil measurements of the permanent weather stations in the Atacama desert, Chile. CRC1211 Database (CRC1211DB). [doi:10.5880/CRC1211DB.1](https://doi.org/10.5880/CRC1211DB.1)
 
-**Licence:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The two derived files below are shared under the same licence.
+**Licence:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The three derived files below are shared under the same licence.
 
 ### `storm_hourly.csv`
 
@@ -33,6 +33,12 @@ Annual rainfall at station 32 from 2019 to 2026 (8 rows). The value for 2026 cov
 | `valid_percent` | Share of the year's possible 10-minute values that are present, in percent |
 
 Changes: the 10-minute rainfall values were summed per calendar year, ignoring missing values, and rounded to 0.1 mm. `valid_percent` was added. All other variables were dropped.
+
+### `annual_rain_coast.csv`
+
+Annual rainfall at station 31 from 2019 to 2025 (7 rows), for the figure at the start of chapter 1. Columns as in `annual_rain.csv`. The station has no record for 2024; there `rain_mm` is `NA` and `valid_percent` is 0. The record starts on 28 February 2019.
+
+Changes: as for `annual_rain.csv`. Retrieved on 20 December 2026.
 
 ## Event catalogue
 

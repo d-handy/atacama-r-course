@@ -1,0 +1,71 @@
+<!-- Glossar-Popups: Links ins Glossar zeigen beim Darüberfahren oder Ansteuern
+     per Tastatur die Definition aus glossar.html. Nutzt das von Quarto geladene tippy.
+     Schlägt das Laden fehl, bleibt der Link ein normaler Link. -->
+<script>
+(function () {
+  function start() {
+    if (typeof tippy !== "function") return;
+    var links = document.querySelectorAll('main a[href*="glossar.html#"]');
+    if (!links.length) return;
+    var cache = {};
+
+    function loadPage(url) {
+      if (!cache[url]) {
+        cache[url] = fetch(url)
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then(function (html) { return new DOMParser().parseFromString(html, "text/html"); });
+      }
+      return cache[url];
+    }
+
+    links.forEach(function (link) {
+      var url = link.href.split("#")[0];
+      var id = decodeURIComponent(link.hash.slice(1));
+      link.classList.add("begriff");
+      var loaded = false;
+      tippy(link, {
+        content: "Lädt …",
+        theme: "quarto",
+        allowHTML: true,
+        interactive: true,
+        trigger: "mouseenter focus",
+        touch: false,
+        maxWidth: 360,
+        appendTo: document.body,
+        aria: { content: "describedby" },
+        onShow: function (instance) {
+          if (loaded) return;
+          loadPage(url).then(function (doc) {
+            var sec = doc.getElementById(id);
+            var def = sec && sec.querySelector(".def");
+            if (!def) throw new Error("not found");
+            var box = document.createElement("div");
+            box.className = "glossar-popup";
+            box.innerHTML = def.innerHTML;
+            // Links im Popup relativ zur Glossarseite auflösen
+            box.querySelectorAll("a[href]").forEach(function (a) {
+              a.href = new URL(a.getAttribute("href"), url).href;
+            });
+            var more = document.createElement("p");
+            more.className = "mehr";
+            var a = document.createElement("a");
+            a.href = link.href;
+            a.textContent = "Im Glossar";
+            more.appendChild(a);
+            box.appendChild(more);
+            instance.setContent(box);
+            // Formeln setzen, wie Quarto es für Fußnoten-Popups tut
+            if (window.Quarto && window.Quarto.typesetMath) window.Quarto.typesetMath(box);
+            if (instance.popperInstance) instance.popperInstance.update();
+            loaded = true;
+          }).catch(function () {
+            instance.destroy();
+          });
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>

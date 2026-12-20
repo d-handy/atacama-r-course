@@ -12,7 +12,6 @@ Zu jedem Kapitel stehen hier die Frage, die es beantwortet, und alle Methoden un
 
 - RStudio und Notebook: Fenster, Hilfe, Projekt, Chunks, Pakete laden, Text formatieren, Rendern, Reproduzierbarkeit
 - Erste Auswertung: Daten einlesen, Zeilen filtern und sortieren, Spalten berechnen, Summe, Mittelwert und Median, Säulen- und Liniendiagramm
-- Stichprobe: Stichprobenverteilung und Standardfehler
 
 ## 2 Messfehler oder Extremereignis? *(in Arbeit)*
 
@@ -22,6 +21,7 @@ Zu jedem Kapitel stehen hier die Frage, die es beantwortet, und alle Methoden un
 - Umformen: Spalten auswählen, Gruppen bilden, Bedingungen verknüpfen
 - Beschreiben: Streuungsmaße und Quantile, Häufigkeiten und Anteile kategorialer Daten, Korrelation
 - Darstellen: die Grammatik von `ggplot2`, Histogramm, Boxplot, Linien-, Streu- und Balkendiagramm, Farbe und Facetten
+- Stichprobe: Stichprobenverteilung und Standardfehler
 
 ## 3 Sind Winterextreme bei El Niño stärker? *(in Arbeit)*
 

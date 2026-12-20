@@ -3,6 +3,14 @@
 .frage { border-left: 4px solid var(--daten); padding: .6rem 1rem; margin: 1.2rem 0; background: #f4f8fd; }
 .frage p:last-child { margin-bottom: 0; }
 
+.ueberblick { border: 1px solid #d9d9d9; border-radius: 6px; padding: .9rem 1.1rem; margin: 1rem 0 1.6rem; background: #f7f7f7; }
+.ueberblick p:last-child, .ueberblick ul:last-child { margin-bottom: 0; }
+/* Begriffe mit Glossar-Popup (viz/glossar.html) */
+a.begriff { text-decoration: underline dotted; text-underline-offset: 2px; }
+.glossar-popup p { margin: 0 0 .4rem; }
+.glossar-popup ul { margin: 0 0 .4rem; padding-left: 1.2rem; }
+.glossar-popup .mehr { font-size: .85em; }
+
 .viz { border: 1px solid #d9d9d9; border-radius: 6px; padding: 1rem; margin: 1rem 0; background: #fff; }
 .viz form { --label-width: 11rem; }
 .viz .ergebnis { min-height: 3.2rem; margin: .4rem 0; }

@@ -44,7 +44,7 @@ Nordchile mit den Orten und Stationen dieser Seite. Kartengrundlage: Natural Ear
 :::
 :::
 
-Die Atacama im Norden Chiles ist die trockenste Wüste außerhalb der Polargebiete. Trotzdem maß eine Wetterstation an ihrer Küste nördlich von Taltal vom 16. bis 18. August 2026 knapp 45 mm Regen. Eine zweite Station wenige Kilometer landeinwärts hatte in den sieben Jahren davor zusammen weniger gemessen. Der Sturm brachte Hagel und Schnee, weiter nördlich löste er in Iquique eine Schlammlawine und in Tocopilla Überschwemmungen aus [@dmc2026].
+Die Atacama im Norden Chiles ist die trockenste Wüste außerhalb der Polargebiete. Trotzdem maß eine Wetterstation an ihrer Küste nördlich von Taltal vom 16. bis 18. August 2026 knapp 45 mm Regen. Eine zweite Station wenige Kilometer landeinwärts maß in diesen drei Tagen 18 mm, mehr als in jedem der sieben Jahre davor. Der Sturm brachte Hagel und Schnee, weiter nördlich löste er in Iquique eine Schlammlawine und in Tocopilla Überschwemmungen aus [@dmc2026].
 
 Zur selben Zeit entwickelte sich im Pazifik ein sehr starker El Niño, nach einem der beiden gängigen Indizes der stärkste seit Beginn der Messreihe 1950 ([mehr dazu](weiterfuehrend.qmd#rekord)) [@cpc2026]. Im Süden der Atacama bringen El-Niño-Winter im Mittel mehr Regen [@houston2006]. Der El Niño hält noch an, und ob er diesen Sturm begünstigt hat, ist bisher nicht untersucht. Den Zusammenhang selbst könnte ohnehin kein einzelner Sturm zeigen, dafür müssen Sie viele Winter vergleichen.
 
@@ -91,7 +91,7 @@ Die Diskussionsfragen am Ende der Kapitel eignen sich auch für die Arbeit in de
 | Kapitel | Das lernen Sie |
 |---|---|
 | [1 Was misst eine Station?](kapitel-1.qmd) | RStudio und Notebook, Daten einlesen und filtern, Summe, Mittelwert und Median, erste Diagramme |
-| 2 Messfehler oder Extremereignis? *(in Arbeit)* | Daten aufbereiten und umformen, Streuung und Korrelation, Grafiken mit `ggplot2` |
+| 2 Messfehler oder Extremereignis? *(in Arbeit)* | Daten aufbereiten und umformen, Streuung und Korrelation, Stichprobe und Standardfehler, Grafiken mit `ggplot2` |
 | 3 Sind Winterextreme bei El Niño stärker? *(in Arbeit)* | Lineare Regression |
 | 4 Wie sicher ist das? *(in Arbeit)* | Konfidenzintervalle und Tests, Bootstrap und Permutationstest |
 | 5 Erkennt ein Algorithmus Ereignistypen? *(in Arbeit)* | Maschinelles Lernen: Klassifikation, Kreuzvalidierung, Random Forest |

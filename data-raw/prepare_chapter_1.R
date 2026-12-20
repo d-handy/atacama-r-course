@@ -2,7 +2,7 @@
 # Run in the project folder: Rscript data-raw/prepare_chapter_1.R
 # Sources:
 #   Hoffmeister (2018), CRC1211 Database, DOI 10.5880/CRC1211DB.1 (CC BY-NC-SA 4.0)
-#   Matus et al. (2026), DOI 10.5281/zenodo.14342935 (CC BY 4.0)
+#   Matus et al. (2026), DOI 10.5281/zenodo.22647467 (CC BY 4.0)
 # The published files were retrieved on 16 December 2026. A later run changes
 # the values for 2026, because the stations keep recording.
 
@@ -18,8 +18,11 @@ get_rain <- function(station, from, to) {
   download.file(url, zip, mode = "wb", quiet = TRUE)
   file <- grep("^station", unzip(zip, list = TRUE)$Name, value = TRUE)
   unzip(zip, files = file, exdir = folder)
-  raw <- read.csv(file.path(folder, file), fileEncoding = "latin1", check.names = FALSE)
-  unlink(c(zip, folder), recursive = TRUE)
+  path <- file.path(folder, file)
+  on.exit(unlink(c(zip, folder), recursive = TRUE))
+  # The portal returns an empty file for periods without any record
+  if (file.size(path) == 0) return(data.frame(time = character(), rain_mm = numeric()))
+  raw <- read.csv(path, fileEncoding = "latin1", check.names = FALSE)
   data.frame(
     time = as.character(raw[[1]]),
     rain_mm = suppressWarnings(as.numeric(raw[[grep("^Rain_mm", names(raw))]]))
@@ -48,6 +51,19 @@ annual <- do.call(rbind, lapply(2019:2026, function(y) {
              valid_percent = round(100 * sum(!is.na(d$rain_mm)) / possible))
 }))
 write.csv(annual, "data/annual_rain.csv", row.names = FALSE, quote = FALSE)
+
+# 2b) Annual totals, station 31, for the figure at the start of the chapter.
+#     2024 has no record at all; its total is NA, not 0.
+coast <- do.call(rbind, lapply(2019:2025, function(y) {
+  d <- get_rain(31, paste0(y, "-01-01"), paste0(y, "-12-31"))
+  d <- d[substr(d$time, 1, 4) == y, ]
+  possible <- 144 * as.integer(as.Date(paste0(y + 1, "-01-01")) - as.Date(paste0(y, "-01-01")))
+  valid <- sum(!is.na(d$rain_mm))
+  data.frame(year = y,
+             rain_mm = if (valid == 0) NA else round(sum(d$rain_mm, na.rm = TRUE), 1),
+             valid_percent = round(100 * valid / possible))
+}))
+write.csv(coast, "data/annual_rain_coast.csv", row.names = FALSE, quote = FALSE)
 
 # 3) Wettest day of each winter, band LB2 (23.5 to 27 degrees south, includes
 #    Taltal and stations 31/32), 1979 to 2019

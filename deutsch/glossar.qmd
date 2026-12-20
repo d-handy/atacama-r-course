@@ -1,0 +1,175 @@
+---
+title: "Glossar"
+subtitle: "Begriffe aus den Kapiteln"
+---
+
+Das Glossar sammelt die Definitionen aus den Kapiteln, alphabetisch geordnet. Jeder Eintrag nennt die Stelle, an der der Begriff eingeführt und an einem Beispiel erklärt wird.
+
+## Argument {#argument}
+
+::: {.def}
+Ein **Argument** ist eine Eingabe einer [Funktion](#funktion). Benannte Argumente erhalten ihren Wert mit `=`, etwa `digits = 1`.
+:::
+
+Eingeführt in [Kapitel 1, Erste Befehle](kapitel-1.qmd#erste-befehle).
+
+## Beobachtung {#beobachtung}
+
+::: {.def}
+Eine **Beobachtung** ist ein einzelner Fall, für den die Werte aller [Variablen](#variable) erfasst sind. In einer Tabelle ist jede Zeile eine Beobachtung.
+:::
+
+Eingeführt in [Kapitel 1, Ihr Notebook](kapitel-1.qmd#ihr-notebook).
+
+## Chunk {#chunk}
+
+::: {.def}
+Ein **Chunk** ist ein Codeblock in einem [Notebook](#notebook).
+:::
+
+Eingeführt in [Kapitel 1, Programm, Arbeitsumgebung, Notebook](kapitel-1.qmd#programm-arbeitsumgebung-notebook).
+
+## Funktion {#funktion}
+
+::: {.def}
+Eine **Funktion** ist ein benannter Befehl, der Eingaben entgegennimmt und ein Ergebnis zurückgibt. Aufgerufen wird sie mit ihrem Namen und runden Klammern, etwa `mean(rain)`.
+:::
+
+Eingeführt in [Kapitel 1, Erste Befehle](kapitel-1.qmd#erste-befehle).
+
+## IDE {#ide}
+
+::: {.def}
+Siehe [RStudio](#rstudio).
+:::
+
+## Kennzahl {#kennzahl}
+
+::: {.def}
+Eine **Kennzahl** fasst viele Werte in einer Zahl zusammen, etwa Summe, [Mittelwert](#mittelwert) oder [Median](#median).
+:::
+
+Eingeführt in [Kapitel 1, Zeilen verdichten](kapitel-1.qmd#zeilen-verdichten).
+
+## Kumulierte Summe {#kumulierte-summe}
+
+::: {.def}
+Die **kumulierte Summe** ordnet jedem Wert einer Folge die Summe aller Werte bis einschließlich dieses Werts zu. In R berechnet sie `cumsum()`.
+:::
+
+Eingeführt in [Kapitel 1, Der Tag im Verlauf](kapitel-1.qmd#der-tag-im-verlauf).
+
+## Median {#median}
+
+::: {.def}
+Der **Median** ist der mittlere Wert der der Größe nach geordneten Werte. Höchstens die Hälfte der Werte liegt darunter, höchstens die Hälfte darüber. Einzelne Extremwerte verschieben ihn kaum. In R: `median()`.
+:::
+
+Eingeführt in [Kapitel 1, Mehrere Kennzahlen](kapitel-1.qmd#mehrere-kennzahlen).
+
+## Mittelwert {#mittelwert}
+
+::: {.def}
+Der **Mittelwert**, genauer das arithmetische Mittel, ist die Summe aller Werte geteilt durch ihre Anzahl, geschrieben $\bar{x}$. In R: `mean()`.
+:::
+
+Eingeführt in [Kapitel 1, Mehrere Kennzahlen](kapitel-1.qmd#mehrere-kennzahlen).
+
+## Notebook {#notebook}
+
+::: {.def}
+Ein **Notebook** ist eine Datei, die Text, ausführbaren Code und dessen Ergebnisse in einem Dokument verbindet. Ein Codeblock darin heißt [Chunk](#chunk). Quarto-Notebooks haben die Endung `.qmd`.
+:::
+
+Eingeführt in [Kapitel 1, Programm, Arbeitsumgebung, Notebook](kapitel-1.qmd#programm-arbeitsumgebung-notebook).
+
+## Objekt {#objekt}
+
+::: {.def}
+Ein **Objekt** ist ein benannter Speicherplatz für einen oder mehrere Werte. Es entsteht durch eine Zuweisung mit `<-`. Weil sich sein Inhalt ändern kann, heißt es auch [Variable](#variable).
+:::
+
+Eingeführt in [Kapitel 1, Erste Befehle](kapitel-1.qmd#erste-befehle).
+
+## Paket {#paket}
+
+::: {.def}
+Ein **Paket** ist eine Sammlung zusätzlicher [Funktionen](#funktion) für R. Es wird einmal installiert und in jeder Sitzung mit `library()` geladen.
+:::
+
+Eingeführt in [Kapitel 1, Ihr Notebook](kapitel-1.qmd#ihr-notebook).
+
+## Pipe {#pipe}
+
+::: {.def}
+Die **Pipe** `|>` übergibt das Ergebnis links als erstes [Argument](#argument) an die [Funktion](#funktion) rechts. `storm |> filter(…)` bedeutet dasselbe wie `filter(storm, …)`.
+:::
+
+Eingeführt in [Kapitel 1, Zeilen auswählen](kapitel-1.qmd#zeilen-auswählen).
+
+## R {#r}
+
+::: {.def}
+**R** ist eine Programmiersprache für Statistik und zugleich das Programm, das Befehle in dieser Sprache ausführt.
+:::
+
+Eingeführt in [Kapitel 1, Programm, Arbeitsumgebung, Notebook](kapitel-1.qmd#programm-arbeitsumgebung-notebook).
+
+## Rendern {#rendern}
+
+::: {.def}
+Beim **Rendern** führt Quarto alle Chunks eines [Notebooks](#notebook) in einer frischen R-Sitzung von oben nach unten aus und setzt Text, Code und Ergebnisse zu einem Dokument zusammen.
+:::
+
+Eingeführt in [Kapitel 1, Das Notebook als Bericht](kapitel-1.qmd#rendern).
+
+## Reproduzierbarkeit {#reproduzierbarkeit}
+
+::: {.def}
+Ein Ergebnis ist **reproduzierbar**, wenn andere es mit denselben Daten und demselben Code erneut erzeugen können.
+:::
+
+Eingeführt in [Kapitel 1, Das Notebook als Bericht](kapitel-1.qmd#das-notebook-als-bericht).
+
+## RStudio {#rstudio}
+
+::: {.def}
+**RStudio** ist eine *integrierte Entwicklungsumgebung*, englisch *IDE*: ein Programm, das Editor, R-Console, Dateiverwaltung und Hilfe in einem Fenster vereint.
+:::
+
+Eingeführt in [Kapitel 1, Programm, Arbeitsumgebung, Notebook](kapitel-1.qmd#programm-arbeitsumgebung-notebook).
+
+## Variable {#variable}
+
+::: {.def}
+Das Wort hat zwei Bedeutungen.
+
+- **In R** ist eine Variable ein anderes Wort für ein [Objekt](#objekt).
+- **In der Statistik** ist eine Variable ein Merkmal, das bei verschiedenen [Beobachtungen](#beobachtung) unterschiedliche Werte annehmen kann. In einer Tabelle ist jede Spalte eine Variable.
+:::
+
+Eingeführt in [Kapitel 1, Erste Befehle](kapitel-1.qmd#erste-befehle) und [Ihr Notebook](kapitel-1.qmd#ihr-notebook).
+
+## Vektor {#vektor}
+
+::: {.def}
+Ein **Vektor** ist in R eine geordnete Folge von Werten desselben Datentyps. Gemeint ist eine Datenstruktur, kein Vektor im mathematischen Sinn: Ein Vektor in R kann auch Text oder Datumsangaben enthalten.
+:::
+
+Eingeführt in [Kapitel 1, Erste Befehle](kapitel-1.qmd#erste-befehle).
+
+## Verteilung {#verteilung}
+
+::: {.def}
+Die **Verteilung** einer [Variable](#variable) gibt an, welche Werte vorkommen und wie häufig. Sie ist **rechtsschief**, wenn die meisten Werte klein sind und wenige große Werte weit nach rechts auslaufen. Der [Mittelwert](#mittelwert) liegt dann über dem [Median](#median).
+:::
+
+Eingeführt in [Kapitel 1, Mehrere Kennzahlen](kapitel-1.qmd#mehrere-kennzahlen).
+
+## Voreinstellung {#voreinstellung}
+
+::: {.def}
+Die **Voreinstellung** eines [Arguments](#argument) ist der Wert, den R verwendet, wenn das Argument im Aufruf fehlt.
+:::
+
+Eingeführt in [Kapitel 1, Erste Befehle](kapitel-1.qmd#erste-befehle).

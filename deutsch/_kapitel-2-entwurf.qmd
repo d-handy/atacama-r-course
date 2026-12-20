@@ -1,0 +1,428 @@
+<!--
+Entwurf, am 20.12.2026 aus Kapitel 1 verschoben. Wird in Kapitel 2 eingearbeitet.
+Quarto rendert Dateien mit führendem Unterstrich nicht.
+-->
+
+## 4 Von einem Jahr zu vielen
+
+### Wie viel regnet es hier im Jahr?
+
+![Wetterstation Quebrada Matancilla, 1011 m, März 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0](../images/wetterstation-inland.jpg){fig-alt="Ein umzäuntes Messfeld mit einem Mast und Geräten steht am Fuß eines kargen, steinigen Hangs unter blauem Himmel. Im Zaun steht eine Person, rechts daneben eine Tafel auf zwei Stangen."}
+
+Für Jahressummen wechseln Sie die Station. An der Küste fehlen in mehreren Jahren viele Messwerte, landeinwärts liegen für jedes Jahr mindestens 89 % vor.
+
+Von der Station Quebrada Matancilla landeinwärts liegen acht Jahressummen vor. Lesen Sie die Datei ein und sehen Sie sich alle Zeilen an:
+
+```r
+annual <- read_csv("data/annual_rain.csv")
+annual
+```
+
+`valid_percent` gibt an, wie viel Prozent der möglichen 10-Minuten-Werte eines Jahres vorliegen. Für 2026 sind es 89 %, unter anderem weil das Jahr beim Abruf am 16. Dezember noch nicht zu Ende war.
+
+Berechnen Sie Mittelwert und Median der Jahressummen, einmal mit und einmal ohne 2026. `filter(year != 2026)` behält alle Jahre außer 2026.
+
+::: {.check data-label="Mittelwert der Jahressummen ohne 2026" data-unit="mm"}
+::: {.right data-value="5.53" data-tol="0.04"}
+Mit 2026 sind es 8,9 mm. Ein einziges Jahr hebt den Mittelwert um mehr als die Hälfte. Der Median steigt nur von 4,9 auf 5,05 mm.
+:::
+::: {.mistake data-value="8.92" data-tol="0.03"}
+Das ist der Mittelwert aller acht Jahre, 2026 ist noch enthalten.
+:::
+::: {.mistake data-value="4.9" data-tol="0.01"}
+Das ist der Median ohne 2026. Gesucht ist der Mittelwert.
+:::
+::: {.mistake data-value="5.05" data-tol="0.051"}
+Das ist der Median aller acht Jahre.
+:::
+::: {.mistake data-value="32.7" data-tol="0.01"}
+Das ist die Jahressumme 2026. Der Filter behält gerade das Jahr, das entfallen soll: != bedeutet „ungleich“.
+:::
+::: {.clue}
+Der Aufbau ist derselbe wie beim Sturm: erst `filter()`, dann `summarise()`.
+:::
+::: {.worked}
+```r
+annual |>
+  filter(year != 2026) |>
+  summarise(
+    mean_mm   = mean(rain_mm),
+    median_mm = median(rain_mm)
+  )
+```
+:::
+:::
+
+Zeichnen Sie die Jahressummen als Säulendiagramm. Den Code vom Sturm können Sie anpassen.
+
+::: {.callout-note collapse="true"}
+## Lösung
+
+```r
+ggplot(annual, aes(x = year, y = rain_mm)) +
+  geom_col() +
+  labs(x = "Year", y = "Annual precipitation (mm)",
+       title = "Quebrada Matancilla, 2019-2026")
+```
+
+![](../images/loesung-jahressummen-inland.png){.lightbox fig-alt="Säulendiagramm der Jahressummen an der Station Quebrada Matancilla von 2019 bis 2026. Die Säulen liegen zwischen 2,6 und 12,2 mm, nur 2026 ragt mit 32,7 mm weit heraus."}
+:::
+
+::: {.frage}
+**Deuten Sie:** Eine Zeitung fragt nach dem typischen Jahresniederschlag an diesem Ort. Eine Gemeinde will eine Straße durch ein trockenes Flussbett bauen. Welche Zahl nennen Sie wem, und was sagen Sie dazu?
+:::
+
+::: {.callout-note collapse="true"}
+## Eine gute Antwort enthält
+
+- **Zeitung:** Der Median beschreibt ein typisches Jahr besser, weil ihn einzelne Extremjahre kaum verschieben.
+- **Gemeinde:** Für die Straße zählt gerade das Extrem, das der Median ausblendet. Auch eine Jahressumme hilft wenig, denn gefährlich sind kurze, starke Niederschläge.
+- **Vorbehalt:** Acht Jahre an einem Standort tragen keine der beiden Aussagen sicher.
+:::
+
+### Wie sehr täuschen kurze Messreihen?
+
+Stellen Sie sich vor, Ihre Messreihe wäre nur drei Jahre lang, und der Zufall entscheidet, welche drei:
+
+```r
+annual |>
+  slice_sample(n = 3) |>
+  summarise(mean_mm = mean(rain_mm))
+```
+
+`slice_sample(n = 3)` zieht zufällig drei Zeilen der Tabelle. Jede Ausführung zieht neu. Das ist eine Vereinfachung: `slice_sample()` zieht beliebige drei der acht Jahre, auch nicht aufeinanderfolgende und das unvollständige 2026. Eine echte Messreihe besteht aus aufeinanderfolgenden Jahren, und die können zusammenhängen.
+
+Führen Sie den Chunk zehnmal aus und notieren Sie den kleinsten und den größten Wert. Möglich ist alles zwischen 2,9 und 17,5 mm.
+
+Acht Jahre reichen nicht, um dieses Verhalten genauer zu untersuchen. Wir nehmen deshalb 41 Winter (Juni bis August, 1979 bis 2019) aus einem Katalog extremer Niederschläge [@matus2026]. Jeder Wert ist die höchste Tagessumme, die in einem Winter irgendwo zwischen 23,5° und 27° Süd in einem Rasterdatensatz auftrat. In diesem Streifen liegen auch unsere beiden Stationen und Taltal. Mit den Messungen einer einzelnen Station sind diese Werte nicht vergleichbar. Übertragbar ist das Prinzip: wie stark der Mittelwert einer kleinen Stichprobe schwankt.
+
+Jeder der 41 Werte ist ein Extremwert: der nasseste Tag eines Winters in der nassesten Rasterzelle des Streifens. Ihr Mittelwert beschreibt also, wie stark der nasseste Wintertag typischerweise ausfällt, nicht den üblichen Winterregen. Für das folgende Gedankenexperiment tun wir so, als wären diese 41 Winter das Klima selbst. Sie bilden eine Urne, aus der Sie Winter ziehen und wieder zurücklegen. Derselbe Winter kann also mehrmals in einer Stichprobe vorkommen. Er steht für einen Wintertyp, der wiederkehren kann. In Wirklichkeit kennt niemand die ganze Urne. Wie man damit umgeht, zeigt Kapitel 4.
+
+Drei zufällig gezogene Winter bilden eine [Stichprobe](glossar.qmd#stichprobe). Ihr Mittelwert hängt davon ab, welche Winter gezogen wurden. Zieht man viele Stichproben, ergeben ihre Mittelwerte selbst eine Verteilung. Die Lage dieser Verteilung gibt an, wo die Mittelwerte im Schnitt liegen, ihre Breite, wie stark sie schwanken.
+
+::: {.frage}
+**Sagen Sie vorher:** Sie ziehen viele Stichproben und berechnen jeweils den Mittelwert. Wie ändern sich Lage und Breite der Verteilung, wenn Sie statt 3 Wintern 10 oder 30 ziehen? Skizzieren Sie die Verteilungen.
+:::
+
+So funktioniert die Grafik: Oben steht jeder der 41 Winter als grauer Punkt. Jeder Klick zieht eine Stichprobe mit 3, eine mit 10 und eine mit 30 Wintern. 30 Jahre sind die übliche Länge einer Klimanormalperiode. Die Winter der Stichprobe mit 3 Wintern färbt die Grafik oben blau. Unten fällt jeder Stichprobenmittelwert in das Histogramm seines n, ein Säulendiagramm, das zählt, wie viele Mittelwerte in jeden 1-mm-Bereich fallen. Der neueste Mittelwert erscheint als blaue Linie. Ab 20 Stichproben zeigt eine schwarze Klammer unter jedem Histogramm den Bereich, in dem 90 von 100 Mittelwerten liegen. *n* ist die Zahl der Winter je Stichprobe. Die Zahl der Klicks macht die Histogramme nur glatter, nicht schmaler. *Zurücksetzen* leert alle Histogramme.
+
+::: {.viz}
+```{ojs}
+//| echo: false
+t = document.documentElement.lang.startsWith("de") ? ({
+  locale: "de-DE", one: "1 Stichprobe je n", many: "100 Stichproben je n", reset: "Zurücksetzen",
+  aria1: "Punktdiagramm der 41 Winter. Die Winter der letzten Stichprobe mit n = 3 sind blau hervorgehoben.",
+  aria2: "Drei Histogramme der Stichprobenmittelwerte für Stichproben mit 3, 10 und 30 Wintern. Blaue Linie: neuester Mittelwert. Schwarze Klammer: Bereich, in dem 90 von 100 Mittelwerten liegen.",
+  x1: "Stärkster Tagesniederschlag im Winter (mm)", x2: "Mittelwert der Stichprobe (mm)", count: "Anzahl", all: "alle 41 Winter", this: "Stichprobe (n = 3)",
+  empty: "Grau: die 41 Winterwerte. Es wurde noch keine Stichprobe gezogen.",
+  last: (m, all) => `Letzte Stichprobe mit n = 3: Mittelwert ${m} mm (alle 41 Winter: ${all} mm).`,
+  range: (n, a, b) => `bei n = ${n} zwischen ${a} und ${b} mm`,
+  many_text: (k, r) => `Aus je ${k} Stichproben liegen 90 von 100 Mittelwerten ${r}.`
+}) : ({
+  locale: "en-GB", one: "1 sample per n", many: "100 samples per n", reset: "Reset",
+  aria1: "Dot plot of the 41 winters. The winters of the latest sample with n = 3 are highlighted in blue.",
+  aria2: "Three histograms of sample means for samples of 3, 10 and 30 winters. Blue line: latest mean. Black bracket: range containing 90 of 100 means.",
+  x1: "Wettest day of the winter (mm)", x2: "Sample mean (mm)", count: "Count", all: "all 41 winters", this: "sample (n = 3)",
+  empty: "Grey: the 41 winter values. No sample has been drawn yet.",
+  last: (m, all) => `Latest sample with n = 3: mean ${m} mm (all 41 winters: ${all} mm).`,
+  range: (n, a, b) => `for n = ${n} between ${a} and ${b} mm`,
+  many_text: (k, r) => `From ${k} samples each, 90 of 100 means lie ${r}.`
+})
+```
+
+```{ojs}
+//| echo: false
+viewof drawButtons = Inputs.button([
+  [t.one, () => draw(1)],
+  [t.many, () => draw(100)],
+  [t.reset, () => reset()]
+])
+```
+
+```{ojs}
+//| echo: false
+html`<div class="ergebnis" role="status" aria-live="polite">${message.a}${message.b ? html`<br>${message.b}` : ""}</div>`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: plotWidth, height: 190, marginLeft: 45, marginRight: 70, marginBottom: 46,
+  ariaLabel: t.aria1,
+  style: {fontSize: "13px", color: "#191919", background: "white"},
+  x: {domain: [0, 60], label: t.x1, labelAnchor: "center", labelArrow: false, labelOffset: 36},
+  marks: [
+    Plot.ruleX([trueMean], {stroke: "#191919", strokeDasharray: "4 3"}),
+    Plot.text([trueMean], {x: d => d, text: [t.all], frameAnchor: "top", dx: onRight ? -6 : 6, textAnchor: onRight ? "end" : "start", fill: "#191919", stroke: "white", strokeWidth: 4, paintOrder: "stroke"}),
+    Plot.dot(winters, Plot.dodgeY({
+      x: "rain_mm", r: 5, anchor: "bottom", padding: 1,
+      fill: d => drawn.has(d.year) ? "#257de0" : "#c9c9c9",
+      title: d => `${d.year}: ${fmt(d.rain_mm)} mm`
+    })),
+    latest3 ? Plot.ruleX([latest3.mean], {stroke: "#257de0", strokeWidth: 3}) : null,
+    latest3 ? Plot.text([latest3.mean], {x: d => d, text: [t.this], frameAnchor: "top", dx: labelPos.dx, dy: labelPos.dy, textAnchor: labelPos.anchor, fill: "#191919", stroke: "white", strokeWidth: 4, paintOrder: "stroke"}) : null
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: plotWidth, height: 420, marginLeft: 45, marginRight: 70, marginBottom: 46,
+  ariaLabel: t.aria2,
+  style: {fontSize: "13px", color: "#191919", background: "white"},
+  x: {domain: [0, 60], label: t.x2, labelAnchor: "center", labelArrow: false, labelOffset: 36},
+  y: {label: t.count, ticks: d3.ticks(0, yMax, 3), labelArrow: false, domain: [-0.2 * yMax, yMax]},
+  fy: {domain: NS, label: null, tickFormat: d => `n = ${d}`, padding: 0.2},
+  marks: [
+    Plot.frame({stroke: "#e5e5e5"}),
+    Plot.ruleY(NS, {y: 0, fy: d => d, stroke: "#e5e5e5"}),
+    Plot.rectY(draws, Plot.binX({y: "count"}, {x: "mean", fy: "n", thresholds: d3.range(0, 61, 1), fill: "#c9c9c9", inset: 0.5})),
+    Plot.ruleX([trueMean], {stroke: "#191919", strokeDasharray: "4 3"}),
+    Plot.ruleX(latestAll, {x: "mean", fy: "n", y1: 0, y2: yMax, stroke: "#257de0", strokeWidth: 3}),
+    k >= 20 ? Plot.ruleY(ranges, {x1: "a", x2: "b", y: -0.1 * yMax, fy: "n", stroke: "#191919", strokeWidth: 2}) : null,
+    k >= 20 ? Plot.ruleX(ranges.flatMap(r => [{n: r.n, x: r.a}, {n: r.n, x: r.b}]), {x: "x", fy: "n", y1: -0.15 * yMax, y2: -0.05 * yMax, stroke: "#191919", strokeWidth: 2}) : null
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+NS = [3, 10, 30]
+winters = FileAttachment("/data/winter_extremes.csv").csv({typed: true})
+trueMean = d3.mean(winters, d => d.rain_mm)
+fmt = d => d.toLocaleString(t.locale, {minimumFractionDigits: 1, maximumFractionDigits: 1})
+pick = d3.randomInt(winters.length)
+mutable draws = []
+draw = count => {
+  const added = [];
+  for (let i = 0; i < count; i++) {
+    for (const n of NS) {
+      // mit Zurücklegen: jeder Winter kann mehrmals gezogen werden
+      const s = Array.from({length: n}, () => winters[pick()]);
+      added.push({n, mean: d3.mean(s, d => d.rain_mm), years: s.map(d => d.year)});
+    }
+  }
+  mutable draws = mutable draws.concat(added);
+}
+reset = () => { mutable draws = []; }
+plotWidth = Math.max(300, Math.min(720, width - 40))
+latestAll = NS.map(n => draws.findLast(d => d.n === n)).filter(d => d)
+latest3 = latestAll.find(d => d.n === 3)
+onRight = latest3 ? latest3.mean >= trueMean : false
+labelPos = {
+  // Beschriftung der Stichprobenlinie: weicht eine Zeile nach unten aus, wenn sie seitlich nicht hineinpasst
+  if (!latest3) return null;
+  const x = 45 + (plotWidth - 115) * latest3.mean / 60, need = 125;
+  const roomLeft = x, roomRight = plotWidth - x;
+  if ((onRight ? roomRight : roomLeft) >= need) return {dx: onRight ? 6 : -6, dy: 0, anchor: onRight ? "start" : "end"};
+  const right = roomRight >= roomLeft;
+  return {dx: right ? 6 : -6, dy: 18, anchor: right ? "start" : "end"};
+}
+drawn = new Set(latest3 ? latest3.years : [])
+k = draws.filter(d => d.n === 3).length
+ranges = NS.map(n => {
+  const m = draws.filter(d => d.n === n).map(d => d.mean);
+  return {n, a: d3.quantile(m, 0.05), b: d3.quantile(m, 0.95)};
+})
+yMax = Math.max(10, d3.max(NS, n => d3.max(d3.bin().domain([0, 60]).thresholds(d3.range(0, 61, 1))(draws.filter(d => d.n === n).map(d => d.mean)), b => b.length)))
+message = {
+  if (!latest3) return {a: t.empty};
+  const a = t.last(fmt(latest3.mean), fmt(trueMean));
+  if (k < 20) return {a};
+  return {a, b: t.many_text(k, ranges.map(r => t.range(r.n, fmt(r.a), fmt(r.b))).join(", "))};
+}
+```
+:::
+
+1. Ziehen Sie einzelne Stichproben. Welche Winter verschieben den Mittelwert bei n = 3 besonders stark?
+2. Ziehen Sie mindestens 100 Stichproben je n. Worin weicht das Ergebnis von Ihrer Skizze ab?
+3. Ziehen Sie danach weitere 200. Werden die Histogramme schmaler?
+4. Vergleichen Sie n = 3 und n = 30. Wie viel genauer ist der Mittelwert aus zehnmal so vielen Wintern?
+
+::: {.callout-note collapse="true"}
+## Eine gute Antwort enthält
+
+- **Einzelne Winter:** Die beiden nassesten Winter mit 52,7 und 42,0 mm ziehen den Mittelwert einer kleinen Stichprobe am stärksten nach oben, die trockensten mit 6 bis 8 mm nach unten. Wird ein solcher Winter zweimal gezogen, wirkt er doppelt.
+- **Lage:** Bei jedem n liegen die Mittelwerte um 21,1 mm, den Mittelwert aller 41 Winter.
+- **Breite:** Mit wachsendem n wird die Verteilung schmaler. 90 von 100 Mittelwerten liegen bei n = 3 etwa zwischen 13 und 31 mm, bei n = 10 zwischen 16 und 26 mm, bei n = 30 zwischen 18 und 24 mm.
+- **Mehr Klicks:** Weitere Stichproben machen die Histogramme glatter, aber nicht schmaler. Die Breite hängt nur von n ab.
+- **Zehnfache Datenmenge:** Von n = 3 auf n = 30 sinkt die Streuung der Mittelwerte von etwa 5,7 auf 1,8 mm, also auf ein Drittel. Zehnmal so viele Winter machen den Mittelwert nur etwa dreimal so genau, denn $\sqrt{10} \approx 3{,}2$.
+- **Form:** Die 41 Winter sind rechtsschief. Die Mittelwerte sind es bei n = 3 noch deutlich, bei n = 30 nur noch wenig.
+:::
+
+#### Dasselbe in R
+
+```r
+winters <- read_csv("data/winter_extremes.csv")
+
+set.seed(1)
+means_10 <- replicate(1000, mean(sample(winters$rain_mm, 10, replace = TRUE)))
+sd(means_10)
+```
+
+`sample()` zieht zehn Winter, `mean()` mittelt sie, `replicate()` wiederholt beides tausendmal. `sd()` misst, wie stark die tausend Mittelwerte streuen. `set.seed()` legt den Startpunkt des Zufallsgenerators fest, damit Sie beim nächsten Mal dasselbe Ergebnis erhalten. Die [Standardabweichung](glossar.qmd#standardabweichung) beschreibt, wie weit Werte typischerweise von ihrem Mittelwert entfernt liegen. Die Standardabweichung der Mittelwerte vieler Stichproben heißt [Standardfehler](glossar.qmd#standardfehler). `replace = TRUE` legt jeden gezogenen Winter [zurück](glossar.qmd#mit-zuruecklegen), wie in der Grafik. Ohne dieses Argument zieht `sample()` jeden Wert höchstens einmal.
+
+::: {.check data-label="Streuung der Mittelwerte bei n = 10 (Standardfehler)" data-unit="mm"}
+::: {.right data-value="3.15" data-tol="0.25"}
+Mit `set.seed(1)` erhalten Sie 3,14 mm. Mit einem anderen Startwert liegt der Wert meist zwischen 3,0 und 3,3 mm. Die Formel im Kasten unten ergibt 3,17 mm: Simulation und Formel stimmen überein. Bei n = 3 ist die Streuung fast doppelt so groß.
+:::
+::: {.mistake data-value="10" data-tol="0.1"}
+Das ist die Streuung der 41 Einzelwerte. Gesucht ist die Streuung der Mittelwerte.
+:::
+::: {.mistake data-value="5.75" data-tol="0.4"}
+Das passt zu n = 3. Prüfen Sie die Zahl in sample().
+:::
+::: {.mistake data-value="1.85" data-tol="0.2"}
+Das passt zu n = 30. Prüfen Sie die Zahl in sample().
+:::
+::: {.mistake data-value="21.1" data-tol="0.7"}
+Das ist die Lage der Mittelwerte, nicht ihre Streuung. Verwenden Sie sd() statt mean().
+:::
+::: {.clue}
+`means_10` enthält tausend Mittelwerte. Welche Funktion beschreibt deren Streuung?
+:::
+::: {.worked}
+Der Code oben liefert den Wert mit `sd(means_10)`. Für n = 3 ändern Sie nur die Zahl in `sample()`.
+:::
+:::
+
+::: {.callout-note collapse="true"}
+## Mathe: der Standardfehler
+
+Sind die Werte unabhängig, streut der Mittelwert aus $n$ Werten mit
+
+$$SE = \frac{s}{\sqrt{n}}$$
+
+Dabei ist $s$ die Standardabweichung der Einzelwerte, hier 10,0 mm. Für $n = 10$ ergibt das 3,2 mm. Wegen der Wurzel braucht man die vierfache Datenmenge, um die Streuung zu halbieren.
+
+Unsere Simulation zieht mit Zurücklegen und trifft die Formel deshalb bis auf den Zufall.
+:::
+
+#### Zurück zur Station
+
+Anders als in der Grafik kennen Sie hier nicht die ganze Urne, sondern nur eine einzige Stichprobe: die acht Jahre der Station. Auch $s$ müssen Sie aus diesen acht Werten schätzen.
+
+Mit der Formel aus dem Kasten schätzen Sie, wie genau das Jahresmittel der Station Quebrada Matancilla ist. `sqrt()` zieht die Wurzel, `nrow()` zählt die Zeilen einer Tabelle.
+
+**Jetzt Sie:** Berechnen Sie den Standardfehler des Mittelwerts der acht Jahressummen in `annual`.
+
+::: {.check data-label="Standardfehler des Jahresmittels (8 Jahre)" data-unit="mm"}
+::: {.right data-value="3.575" data-tol="0.03"}
+Der Standardfehler des Jahresmittels von 8,9 mm beträgt 3,6 mm. Ohne 2026 wären es 1,3 mm: Ein einziges Jahr verdreifacht die Unsicherheit fast.
+:::
+::: {.mistake data-value="10.11" data-tol="0.05"}
+Das ist die Standardabweichung der Jahressummen. Teilen Sie noch durch die Wurzel aus n.
+:::
+::: {.mistake data-value="1.289" data-tol="0.01"}
+Das ist der Wert ohne 2026. Gesucht sind alle acht Jahre.
+:::
+::: {.mistake data-value="1.264" data-tol="0.01"}
+Sie haben durch n geteilt statt durch die Wurzel aus n.
+:::
+::: {.mistake data-value="3.822" data-tol="0.03"}
+Sie haben durch die Wurzel aus 7 geteilt. Die Tabelle hat acht Zeilen.
+:::
+::: {.mistake data-value="3.41" data-tol="0.03"}
+Das ist die Standardabweichung ohne 2026. Gesucht ist der Standardfehler aller acht Jahre.
+:::
+::: {.mistake data-value="8.925" data-tol="0.03"}
+Das ist der Mittelwert selbst, nicht seine Unsicherheit.
+:::
+::: {.clue}
+Die Formel im Kasten: Standardabweichung der Werte geteilt durch die Wurzel aus ihrer Anzahl.
+:::
+::: {.worked}
+```r
+sd(annual$rain_mm) / sqrt(nrow(annual))
+```
+:::
+:::
+
+::: {.frage}
+**Deuten Sie:** Die Formel setzt unabhängige Jahre voraus. Warum ist das für Niederschlagsjahre fraglich, und was folgt daraus für die 3,6 mm?
+:::
+
+::: {.callout-note collapse="true"}
+## Eine gute Antwort enthält
+
+- **Abhängigkeit:** Großräumige Klimaschwankungen wie El Niño wirken über mehrere Jahre. Nasse und trockene Jahre können deshalb gehäuft auftreten.
+- **Folge:** Hängen die Jahre zusammen, tragen acht Jahre weniger Information als acht unabhängige. Die Formel unterschätzt dann die Unsicherheit.
+- **Weitere Vorbehalte:** Auch die Standardabweichung ist aus nur acht Werten geschätzt und selbst unsicher. 2026 ist unvollständig gemessen.
+:::
+
+# Aus dem Abschluss von Kapitel 1
+
+Tabellenzeile in „Was wir sehen und was nicht“:
+
+| Frage | Antwort nach diesem Kapitel |
+|---|---|
+| Wie sicher ist es? | Der Standardfehler des Jahresmittels aus acht Jahren beträgt 3,6 mm, ohne 2026 nur 1,3 mm. Ob die Messwerte selbst stimmen, prüfen wir in Kapitel 2. |
+
+Aus dem Absatz zu den Standorten:
+
+Eine längere Reihe verkleinert nur den Zufallsfehler. Steht die Station an einem untypischen Ort, bleibt ihr Mittelwert für die Region verzerrt, auch nach hundert Jahren.
+
+Diskussionsfrage:
+
+3. Das Jahr 2026 ist unvollständig gemessen und hebt den Standardfehler von 1,3 auf 3,6 mm. Würden Sie es aus der Reihe streichen?
+
+# Aus der Hausaufgabe von Kapitel 1
+
+Lektüre: [R for Data Science](https://r4ds.hadley.nz/data-transform), Abschnitt 3.6, Fallstudie mit der Tabelle `Batting` aus dem Paket `Lahman` (`install.packages("Lahman")`).
+
+- Was hat die Fallstudie in Abschnitt 3.6 mit der Grafik zu den 41 Wintern gemeinsam?
+
+Lektüre: [Introduction to Modern Statistics](https://openintro-ims.netlify.app/data-design), Abschnitt 2.1.
+
+- Was ist im Gedankenexperiment mit den 41 Wintern die Grundgesamtheit, was der Parameter, was die Statistik?
+
+Musterantwort:
+
+- **Fallstudie:** Die Trefferquote von Spielern mit wenigen Versuchen streut stärker als die von Spielern mit vielen, wie die Mittelwerte von 3 Wintern stärker streuen als die von 30. Die höchsten Quoten haben deshalb oft Spieler mit sehr wenigen Versuchen, so wie ein einziges nasses Jahr das Mittel aus acht Jahren nach oben zieht.
+- **Grundgesamtheit, Parameter, Statistik:** Im Gedankenexperiment sind die 41 Winter die Grundgesamtheit, ihr Mittelwert von 21,1 mm ist der Parameter, der Mittelwert einer gezogenen Stichprobe die Statistik. In Wirklichkeit sind auch die 41 Winter nur eine Stichprobe des Klimas.
+
+Fertig, wenn:
+
+- [ ] Sie begründen können, warum acht Messjahre wenig über einen Ort verraten.
+- [ ] Sie erklären können, warum der Mittelwert von 30 Wintern weniger schwankt als der von 3 und warum zehnmal so viele Winter ihn nur etwa dreimal so genau machen.
+
+# Glossareinträge aus Kapitel 1
+
+## Mit Zurücklegen {#mit-zuruecklegen}
+
+::: {.def}
+Beim Ziehen **mit Zurücklegen** kommt jede gezogene [Beobachtung](#beobachtung) zurück in die Gesamtheit und kann erneut in dieselbe [Stichprobe](#stichprobe) gelangen. In R: `sample(x, n, replace = TRUE)`.
+:::
+
+Eingeführt in [Kapitel 1, Dasselbe in R](kapitel-1.qmd#dasselbe-in-r).
+
+## Standardabweichung {#standardabweichung}
+
+::: {.def}
+Die **Standardabweichung** misst, wie weit die Werte einer [Variable](#variable) um ihren [Mittelwert](#mittelwert) streuen:
+
+$$s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}$$
+
+Sie hat dieselbe Einheit wie die Werte. In R: `sd()`.
+:::
+
+Eingeführt in [Kapitel 1, Dasselbe in R](kapitel-1.qmd#dasselbe-in-r).
+
+## Standardfehler {#standardfehler}
+
+::: {.def}
+Der **Standardfehler** ist die [Standardabweichung](#standardabweichung) eines Mittelwerts über viele [Stichproben](#stichprobe). Er gibt an, wie stark der Mittelwert vom Zufall der Auswahl abhängt. Bei unabhängigen Werten gilt
+
+$$SE = \frac{s}{\sqrt{n}}$$
+:::
+
+Eingeführt in [Kapitel 1, Dasselbe in R](kapitel-1.qmd#dasselbe-in-r).
+
+## Stichprobe {#stichprobe}
+
+::: {.def}
+Eine **Stichprobe** ist eine Auswahl von [Beobachtungen](#beobachtung) aus einer größeren Gesamtheit. Bei einer Zufallsstichprobe entscheidet der Zufall, welche Beobachtungen ausgewählt werden.
+:::
+
+Eingeführt in [Kapitel 1, Wie sehr täuschen kurze Messreihen?](kapitel-1.qmd#wie-sehr-täuschen-kurze-messreihen).

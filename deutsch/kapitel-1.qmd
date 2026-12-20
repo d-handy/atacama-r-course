@@ -1,0 +1,839 @@
+---
+title: "Was misst eine Station?"
+subtitle: "Kapitel 1: RStudio, Kennzahlen und Diagramme"
+format:
+  live-html:
+    theme: [cosmo, ../thema.scss]
+    css: ../stil.css
+    toc: true
+    toc-depth: 3
+    toc-expand: 1
+    code-copy: false
+    include-after-body: [../viz/check.html, ../viz/glossar.html]
+engine: knitr
+webr:
+  show-startup-message: true
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.ueberblick}
+**Nach diesem Kapitel können Sie**
+
+- sich in RStudio orientieren und die Hilfe zu einer Funktion lesen,
+- ein eigenes Quarto-Notebook anlegen, gliedern und zu einem reproduzierbaren Bericht rendern,
+- Daten einlesen, Zeilen auswählen und sortieren, Spalten berechnen, Kennzahlen bilden und darstellen,
+- eine Kennzahl wählen, die zur Messgröße passt, und die Wahl begründen.
+
+**Voraussetzungen:** R, RStudio und das Paket `tidyverse` ([Einrichtung am eigenen Rechner](einrichtung.qmd); im Computerraum ist alles bereits installiert).
+
+**So ist das Kapitel aufgebaut:** Jeder neue Befehl wird zuerst an einem Beispiel gezeigt und Zeile für Zeile erklärt. Danach wenden Sie ihn selbst auf andere Daten an, und die Kursseite prüft Ihr Ergebnis. Den Code für diese Aufgaben finden Sie nicht im Text. Bei den Selbsttests erscheinen Hinweis und Lösungsweg erst nach einem eigenen Versuch.
+:::
+
+## 1 Die Station
+
+### Der Sturm vom August 2026
+
+Vom 16. bis 18. August 2026 zog ein Sturm über die Küste nördlich von Taltal. Zwei Wetterstationen zeichneten ihn auf. Die Station Quebrada Matancilla, rund 6 km landeinwärts, maß in den sieben Jahren davor höchstens 12,2 mm im Jahr, meist nur wenige Millimeter. In den drei Sturmtagen fielen dort 18,0 mm. Die Station Caleta Sur de Punta Grande direkt an der Küste maß in denselben Tagen 44,7 mm. Ihre Jahressummen seit 2019 reichen von 5 bis 40 mm, doch in mehreren Jahren fehlt ein Drittel der Messwerte, für 2024 fehlen sie ganz. Mit den Messungen der Küstenstation lernen Sie in diesem Kapitel R kennen.
+
+::: {.viz}
+```{ojs}
+//| echo: false
+ts = document.documentElement.lang.startsWith("de") ? ({
+  locale: "de-DE", coast: "Küste (Caleta Sur de Punta Grande)", inland: "Landeinwärts (Quebrada Matancilla)", coastShort: "Küste", inlandShort: "Landeinwärts",
+  storm: "Sturm", y: "Niederschlag (mm)", none: "keine Daten",
+  tip: (d, f) => d.year === "storm" ? `Sturm 16.–18.8.2026: ${f(d.rain_mm)} mm` : d.rain_mm == null ? `${d.year}: keine Messwerte` : `${d.year}: ${f(d.rain_mm)} mm, ${d.valid} % der Messwerte vorhanden`,
+  aria: "Säulendiagramm in zwei Feldern. Links die Küstenstation: Jahressummen 2019 bis 2025 zwischen 4,6 und 40,1 mm, 2024 ohne Daten, der Sturm brachte 44,7 mm. Rechts die Station landeinwärts: Jahressummen zwischen 2,6 und 12,2 mm, der Sturm brachte 18,0 mm."
+}) : ({
+  locale: "en-GB", coast: "Coast (Caleta Sur de Punta Grande)", inland: "Inland (Quebrada Matancilla)", coastShort: "Coast", inlandShort: "Inland",
+  storm: "Storm", y: "Rainfall (mm)", none: "no data",
+  tip: (d, f) => d.year === "storm" ? `Storm 16–18 Aug 2026: ${f(d.rain_mm)} mm` : d.rain_mm == null ? `${d.year}: no record` : `${d.year}: ${f(d.rain_mm)} mm, ${d.valid}% of values present`,
+  aria: "Bar chart in two panels. Left, the coastal station: annual totals 2019 to 2025 between 4.6 and 40.1 mm, no data for 2024, 44.7 mm in the storm. Right, the inland station: annual totals between 2.6 and 12.2 mm, 18.0 mm in the storm."
+})
+```
+
+```{ojs}
+//| echo: false
+stationWidth = Math.max(320, Math.min(720, width - 40))
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: stationWidth, height: 300,
+  marginLeft: 55, marginBottom: 40, marginTop: 28,
+  ariaLabel: ts.aria,
+  style: {fontSize: "13px", color: "#191919", background: "white"},
+  fx: {domain: ["coast", "inland"], label: null, padding: 0.12,
+       tickFormat: d => stationWidth < 600 ? ts[d + "Short"] : ts[d]},
+  x: {domain: [...d3.range(2019, 2026).map(String), "gap", "storm"], label: null, padding: 0.15,
+      tickSize: 0, tickFormat: d => d === "storm" ? ts.storm : d === "gap" ? "" : `’${d.slice(2)}`},
+  y: {domain: [0, 50], label: ts.y, labelAnchor: "center", labelArrow: false, labelOffset: 42, grid: true, ticks: 5},
+  marks: [
+    Plot.barY(stationBars, {
+      fx: "station", x: "year", y: "rain_mm",
+      fill: d => d.year === "storm" ? "#257de0" : d.valid < 95 ? "#e3e3e3" : "#b5b5b5",
+      stroke: d => d.year !== "storm" && d.valid < 95 ? "#8c8c8c" : "none",
+      strokeDasharray: "3 2", title: d => ts.tip(d, fmtS)
+    }),
+    Plot.text(stationBars.filter(d => d.year !== "storm" && d.rain_mm != null && d.valid < 95), {
+      fx: "station", x: "year", y: "rain_mm", text: d => `${d.valid} %`, dy: -7, fontSize: 10, fill: "#5c5c5c"
+    }),
+    Plot.text(stationBars.filter(d => d.rain_mm == null), {
+      fx: "station", x: "year", y: 0, text: () => ts.none, rotate: -90, textAnchor: "start", dx: -4, fontSize: 10, fill: "#5c5c5c"
+    }),
+    Plot.text(stationBars.filter(d => d.year === "storm"), {
+      fx: "station", x: "year", y: "rain_mm", text: d => fmtS(d.rain_mm), dy: -7, fontWeight: "bold"
+    }),
+    Plot.ruleY([0], {stroke: "#191919"})
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+fmtS = d => d.toLocaleString(ts.locale, {minimumFractionDigits: 1, maximumFractionDigits: 1})
+annualCoast = FileAttachment("/data/annual_rain_coast.csv").csv()
+annualInland = FileAttachment("/data/annual_rain.csv").csv()
+// Storm totals 16-18 Aug 2026 from the 10-minute values of both stations
+stationBars = [
+  ...annualCoast.map(d => ({station: "coast", year: d.year, rain_mm: d.rain_mm === "NA" ? null : +d.rain_mm, valid: +d.valid_percent})),
+  {station: "coast", year: "storm", rain_mm: 44.7, valid: 100},
+  ...annualInland.filter(d => +d.year < 2026).map(d => ({station: "inland", year: d.year, rain_mm: +d.rain_mm, valid: +d.valid_percent})),
+  {station: "inland", year: "storm", rain_mm: 18.0, valid: 100}
+]
+```
+:::
+
+Jede graue Säule zeigt, wie viel Niederschlag eine Station in einem ganzen Jahr gemessen hat. Die blaue Säule zeigt die Summe der drei Sturmtage vom 16. bis 18. August 2026. Fehlen in einem Jahr mehr als 5 % der Messwerte, ist die Säule heller und gestrichelt umrandet. Die Prozentzahl darüber gibt an, wie viele Messwerte für dieses Jahr vorliegen.
+
+Messreihen aus dem Gelände sind selten lückenlos, und jede Auswertung muss das berücksichtigen. Eine Jahressumme aus lückenhaften Daten ist nur eine Untergrenze, der tatsächliche Niederschlag kann höher gewesen sein. Prüfen Sie deshalb vor jeder Rechnung, wie viele Werte fehlen. In Teil 2 sehen Sie, wie R fehlende Werte behandelt.
+
+![Wetterstation Caleta Sur de Punta Grande, 160 m, März 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0](../images/wetterstation-kueste.jpg){fig-alt="Ein umzäuntes Messfeld mit einem Mast und Geräten steht auf einem Hang mit Kakteen und Sträuchern unter teils bewölktem Himmel. Im Zaun steht eine Person."}
+
+Die Küstenstation steht auf 25,1° Süd, rund 35 km nördlich von Taltal. Betrieben wird sie wie die Station landeinwärts vom Sonderforschungsbereich 1211 „Earth – Evolution at the dry limit“. Sie zeichnet den Niederschlag im Abstand von 10 Minuten auf.
+
+## 2 R und RStudio
+
+### Programm, Arbeitsumgebung, Notebook
+
+Im Kurs arbeiten Sie mit drei Werkzeugen.
+
+**[R](glossar.qmd#r)** ist ein Programm, das Befehle ausführt, die Sie als Text schreiben. Menüs und Schaltflächen wie in Excel gibt es dafür nicht. Sie schreiben einen Befehl, R rechnet und gibt das Ergebnis aus. Weil jeder Schritt als Text dasteht, können Sie und andere ihn später wiederholen.
+
+**[RStudio](glossar.qmd#rstudio)** ist eine *integrierte Entwicklungsumgebung*, englisch *[IDE](glossar.qmd#ide)*. Das Programm startet R und bündelt in einem Fenster, was Sie zum Arbeiten brauchen: Code schreiben und ausführen, Ergebnisse, Dateien und Hilfe ansehen. Sie öffnen immer RStudio, R läuft darin im Hintergrund.
+
+**Ein [Notebook](glossar.qmd#notebook)** ist eine Datei, in der sich Text und Code abwechseln. Ein Codeblock darin heißt *[Chunk](glossar.qmd#chunk)*. Führen Sie einen Chunk aus, steht das Ergebnis direkt darunter. Am Ende machen Sie aus der Datei einen lesbaren Bericht. Im Kurs verwenden Sie Quarto-Notebooks mit der Endung `.qmd`.
+
+Codeblöcke auf dieser Seite wie der folgende laufen direkt im Browser. Damit probieren Sie R aus, bevor Sie RStudio öffnen. Beim ersten Klick lädt die Seite R, das dauert einige Sekunden.
+
+### Erste Befehle
+
+Der Block enthält sechs Stundenwerte vom Vormittag des 17. August in Millimetern. Klicken Sie auf *Run Code*, ändern Sie dann einen der Werte und führen Sie den Block erneut aus:
+
+```{webr}
+rain <- c(0.0, 0.1, 0.3, 2.5, 0.5, 0.0)
+rain
+sum(rain)
+mean(rain)
+```
+
+- `c()` reiht Werte zu einem *[Vektor](glossar.qmd#vektor)* aneinander. Das Komma trennt die Werte, Dezimalstellen stehen hinter einem Punkt: `0.3`, nicht `0,3`.
+- `<-` legt ein *[Objekt](glossar.qmd#objekt)* an, einen Wert unter einem Namen. Lesen Sie die erste Zeile als „`rain` bekommt diese sechs Werte“. Den Namen wählen Sie selbst. Die Zeile erzeugt keine Ausgabe.
+- Ein solches Objekt heißt in vielen Anleitungen auch *[Variable](glossar.qmd#variable)*, weil sich sein Inhalt ändern kann. Ändern Sie die Werte und führen Sie den Block erneut aus, steht unter `rain` danach der neue Inhalt.
+- Die zweite Zeile enthält nur den Namen. R zeigt dann den Inhalt des Objekts.
+- Die `[1]` vor jeder Ausgabe gehört nicht zum Ergebnis. Sie nennt die Position des ersten Werts in dieser Zeile. Läuft ein langer Vektor über mehrere Zeilen, steht dort zum Beispiel `[13]`.
+- `sum()` und `mean()` sind *[Funktionen](glossar.qmd#funktion)*: ein Name, dahinter runde Klammern. In den Klammern steht, womit die Funktion rechnen soll. Beide geben eine Zahl zurück, die Summe und den Mittelwert.
+
+Was in den Klammern steht, heißt *[Argument](glossar.qmd#argument)*. Viele Funktionen nehmen mehrere Argumente, die meisten davon mit Namen:
+
+```{webr}
+round(2.567)
+round(2.567, digits = 1)
+```
+
+- `round()` rundet. Das erste Argument ist die Zahl.
+- `digits = 1` setzt das Argument `digits` auf 1, also eine Nachkommastelle. Mit `=` geben Sie einem Argument einen Wert.
+- Fehlt ein Argument, gilt seine *[Voreinstellung](glossar.qmd#voreinstellung)*. Bei `digits` ist das 0, deshalb ergibt die erste Zeile 3.
+
+Manche Argumente sind Schalter. Sie erwarten `TRUE` (ja) oder `FALSE` (nein). `sort()` ordnet Werte der Größe nach. Der Schalter `decreasing` legt fest, ob absteigend sortiert wird, also der größte Wert zuerst:
+
+```{webr}
+rain <- c(0.0, 0.1, 0.3, 2.5, 0.5, 0.0)
+sort(rain, decreasing = TRUE)
+```
+
+Die erste Zeile legt `rain` noch einmal an, damit der Block auch für sich läuft.
+
+::: {.frage}
+**Sagen Sie vorher:** Was gibt `sort(rain)` aus, wenn Sie das Argument `decreasing` weglassen? Prüfen Sie es im Block. Setzen Sie danach den Schalter auf `FALSE` und vergleichen Sie.
+:::
+
+::: {.callout-note collapse="true"}
+## Auflösung
+
+Ohne das Argument gilt seine Voreinstellung `decreasing = FALSE`. R sortiert dann aufsteigend, der kleinste Wert steht vorn. `sort(rain)` und `sort(rain, decreasing = FALSE)` liefern deshalb dasselbe.
+:::
+
+### RStudio und seine vier Bereiche
+
+Ab hier arbeiten Sie in RStudio. Öffnen Sie RStudio, nicht das Programm R. Das Fenster ist in vier Bereiche geteilt. Beim ersten Start sehen Sie nur drei, weil noch keine Datei geöffnet ist. Jeder Bereich hat oben Reiter, über die Sie zwischen seinen Ansichten wechseln, etwa zwischen *Files*, *Plots* und *Help*.
+
+![RStudio mit dem Notebook dieses Kapitels, nachdem der erste Chunk ausgeführt wurde. Die Nummern entsprechen den Bereichen darunter.](../images/rstudio-bereiche.png){.lightbox fig-alt="Bildschirmfoto von RStudio, in vier Bereiche geteilt und mit 1 bis 4 nummeriert. Oben links (1) das Notebook chapter-1.qmd mit einem Chunk, der tidyverse lädt, die Datei storm_hourly.csv einliest und die Tabelle anzeigt. Oben rechts (2) der Reiter Environment mit dem Objekt storm, 72 Beobachtungen und 3 Variablen. Unten links (3) die Console mit den Meldungen zum Einlesen. Unten rechts (4) der Reiter Files mit dem Projektordner."}
+
+::: {.rstudio}
+::: {.pane}
+**1 Source** (oben links)
+
+Hier liegt Ihr Notebook. Was hier steht, speichern Sie als Datei (Strg + S, Mac: Cmd + S). Solange Änderungen nicht gespeichert sind, zeigt RStudio den Dateinamen rot und mit Sternchen. Der Bereich erscheint, sobald eine Datei geöffnet ist.
+:::
+::: {.pane}
+**2 Environment** (oben rechts)
+
+Alle Objekte, die Sie seit dem Start von RStudio angelegt haben, zum Beispiel eingelesene Tabellen.
+:::
+::: {.pane}
+**3 Console** (unten links)
+
+Hier führt R Befehle aus. Was Sie hinter dem Zeichen `>` eingeben und mit Enter abschicken, berechnet R sofort, hält es aber in keiner Datei fest. Steht am Zeilenanfang `+`, wartet R auf den Rest des Befehls, meist auf eine schließende Klammer oder ein Anführungszeichen. Mit Esc brechen Sie ab.
+:::
+::: {.pane}
+**4 Files, Plots, Help** (unten rechts)
+
+Die Dateien des Projekts, Diagramme und die Hilfe.
+:::
+:::
+
+Tippen Sie die erste Zeile aus dem Block oben, `rain <- c(0.0, 0.1, 0.3, 2.5, 0.5, 0.0)`, in die Console und drücken Sie Enter. Im Bereich *Environment* erscheint `rain` mit seinen Werten.
+
+Daraus ergibt sich eine Arbeitsteilung. In der Console probieren Sie aus und schlagen nach. Alles, was zu Ihrem Ergebnis gehört, steht im Notebook.
+
+In der Grundeinstellung speichert RStudio beim Beenden alle Objekte in einer Datei `.RData` und lädt sie beim nächsten Start wieder. Dann stehen im Environment Objekte, die keiner Ihrer Chunks erzeugt hat, und Fehler fallen erst beim Rendern auf. Schalten Sie das einmalig ab, unter *Tools → Global Options → General*:
+
+- Entfernen Sie den Haken bei *Restore .RData into workspace at startup*.
+- Stellen Sie *Save workspace to .RData on exit* auf *Never*.
+
+#### Die Hilfe lesen
+
+Jede Funktion hat eine Hilfeseite, auf Englisch. Geben Sie in der Console `?round` ein. Die Seite öffnet sich unten rechts und ist bei allen Funktionen gleich aufgebaut:
+
+- *Description* sagt in wenigen Sätzen, was die Funktion tut.
+- *Usage* zeigt den Aufruf mit allen Argumenten und ihren Voreinstellungen. Bei `round` steht dort `round(x, digits = 0, ...)`: das Argument `x` für die Zahl und `digits` mit der Voreinstellung 0, wie im Beispiel oben.
+- *Arguments* erklärt jedes Argument.
+- *Value* beschreibt, was die Funktion zurückgibt.
+- *Examples* am Ende enthält lauffähige Beispiele.
+
+Die Hilfeseite zu `round` beschreibt mehrere verwandte Funktionen auf einmal. Die Zeile zu `round` finden Sie unter *Usage*.
+
+Steht der Cursor im Notebook oder in der Console auf einem Funktionsnamen, öffnet F1 dieselbe Hilfeseite.
+
+Messreihen haben Lücken. Einen fehlenden Wert schreibt R als `NA`. Geben Sie in der Console ein:
+
+```r
+mean(c(0.2, NA, 1.6))
+```
+
+Das Ergebnis ist `NA`, denn der Mittelwert aus einem unbekannten Wert ist selbst unbekannt. Öffnen Sie mit `?mean` die Hilfeseite zu `mean()` und suchen Sie dort das Argument, mit dem `mean()` fehlende Werte vor der Rechnung entfernt. Berechnen Sie den Mittelwert damit.
+
+::: {.check data-label="Mittelwert ohne den fehlenden Wert"}
+::: {.right data-value="0.9" data-tol="0.001"}
+Das Argument blendet die Lücke aus, es füllt sie nicht. Bei einem Mittelwert ist das oft vertretbar. Eine Summe aus lückenhaften Daten fällt dagegen zu klein aus.
+:::
+::: {.mistake data-value="0.6" data-tol="0.01"}
+Hier zählt der fehlende Wert als 0 und geht in den Teiler ein. Ein fehlender Wert ist aber kein Nullwert.
+:::
+::: {.mistake data-value="1.8" data-tol="0.001"}
+Das ist die Summe der beiden vorhandenen Werte, gesucht ist ihr Mittelwert.
+:::
+::: {.mistake data-value="2.25" data-tol="0.001"}
+Mit dem Komma als Dezimalzeichen liest R fünf Werte: 0, 2, `NA`, 1 und 6. In R trennt das Komma Werte, Dezimalstellen stehen hinter einem Punkt.
+:::
+::: {.clue}
+Sehen Sie im Abschnitt *Arguments* nach. Das Argument beginnt mit `na` und erwartet `TRUE` oder `FALSE`.
+:::
+::: {.worked}
+```r
+mean(c(0.2, NA, 1.6), na.rm = TRUE)
+```
+:::
+:::
+
+### Ihr Notebook
+
+Jetzt legen Sie in RStudio Ihr eigenes Notebook an. Für jedes Kapitel entsteht eines.
+
+1. **Projekt anlegen:** *File → New Project → New Directory → New Project*, Name zum Beispiel `atacama`. Wählen Sie einen Ort, den Sie wiederfinden, nicht den Ordner *Downloads*. Den Ort wählen Sie im Dialog unter *Create project as subdirectory of* mit *Browse*. Die Häkchen darunter, etwa bei *Use renv with this project*, lassen Sie frei. RStudio startet danach neu, oben rechts steht dann `atacama`. Ein Projekt ist ein Ordner, den RStudio sich merkt. Alle Dateipfade beginnen dort. Deshalb findet R die Daten später unter `data/storm_hourly.csv`.
+
+   **Wieder öffnen:** Beim nächsten Mal öffnen Sie das Projekt mit einem Doppelklick auf `atacama.Rproj` oder über das Menü oben rechts. Ohne geöffnetes Projekt findet R die Daten nicht.
+
+2. **Daten ablegen:** Erzeugen Sie im Projektordner den Ordner `data`, im Bereich *Files* über das Ordnersymbol mit dem grünen Plus (*New Folder*). Laden Sie <a href="../data/storm_hourly.csv" download>storm_hourly.csv</a> herunter. Der Browser legt die Datei meist im Ordner *Downloads* ab, verschieben Sie sie von dort nach `data`. Öffnen und speichern Sie die Dateien nicht in Excel, denn Excel kann dabei Trennzeichen und Dezimalzeichen verändern.
+3. **Leeres Notebook anlegen:** *File → New File → Quarto Document…*, dann *Create Empty Document*. Speichern Sie es als `chapter-1.qmd` im Projektordner, nicht in `data`. Stellen Sie oben links im Editor von *Visual* auf *Source* um. Der Kurs zeigt die Schreibweise der Source-Ansicht.
+4. **Kopf ausfüllen:** Ganz oben steht zwischen zwei Zeilen mit `---`, was für das ganze Dokument gilt. Den Titel in Anführungszeichen dürfen Sie ändern, die beiden Zeilen mit `---` müssen bleiben:
+
+```yaml
+---
+title: "Chapter 1: What does a station measure?"
+format: html
+---
+```
+
+`format: html` legt fest, dass beim [Rendern](glossar.qmd#rendern) eine Webseite entsteht.
+
+5. **Chunk einfügen:** Strg + Alt + I (Mac: Cmd + Option + I). Ein Chunk beginnt mit der Zeile ```` ```{r} ```` und endet mit ```` ``` ````. Tippen Sie den folgenden Code hinein und führen Sie ihn mit Strg + Umschalt + Enter aus (Mac: Cmd + Umschalt + Enter). Dasselbe bewirkt ein Klick auf das grüne Dreieck oben rechts am Chunk. Strg + Enter (Mac: Cmd + Enter) führt nur die Zeile aus, in der der Cursor steht. Speichern Sie zwischendurch mit Strg + S (Mac: Cmd + S).
+
+```r
+library(tidyverse)
+
+storm <- read_csv("data/storm_hourly.csv")
+storm
+```
+
+- `library(tidyverse)` lädt das *[Paket](glossar.qmd#paket)* `tidyverse`. Ein Paket ist eine Erweiterung mit zusätzlichen Funktionen. Installiert wird ein Paket nur einmal, laden müssen Sie es in jeder neuen Sitzung, also nach jedem Start von RStudio. Die Meldungen dazu, auch *Conflicts* und Warnungen zur R-Version, sind Hinweise und keine Fehler.
+- `read_csv()` liest die Tabelle ein, `<-` legt sie als Objekt `storm` an. Der Dateiname steht in Anführungszeichen. Für R ist das Text. Ohne Anführungszeichen würde R ein Objekt dieses Namens suchen.
+- Beim Einlesen meldet `read_csv()`, wie viele Zeilen und Spalten es gefunden hat (*Rows: 72 Columns: 3*) und welchen Datentyp es jeder Spalte zuordnet (*Column specification*). Stimmen diese Angaben mit der Beschreibung unten überein, hat das Einlesen geklappt.
+- Die letzte Zeile zeigt die Tabelle an, wie `rain` oben den Vektor.
+
+Die Tabelle hat 72 Zeilen, eine je Stunde vom 16. bis 18. August, und drei Spalten: `date`, `hour` und `rain_mm`, die Niederschlagssumme der Stunde in Millimetern.
+
+In der Statistik heißt jede Spalte einer solchen Tabelle *[Variable](glossar.qmd#variable)*: ein Merkmal, das von Zeile zu Zeile andere Werte annehmen kann, hier Datum, Stunde und Niederschlag. Jede Zeile ist eine *[Beobachtung](glossar.qmd#beobachtung)*, hier eine Stunde. Das Wort Variable hat also zwei Bedeutungen. In R bezeichnet es ein benanntes Objekt wie `rain`, in einer Tabelle ein Merkmal.
+
+Zwei Dinge sollten Sie jetzt sehen:
+
+- **Im Bereich *Environment*** steht `storm` mit 72 Beobachtungen und 3 Variablen. Ein Klick auf den Namen öffnet die Tabelle zum Durchblättern.
+- **In der Ausgabe unter dem Chunk** steht unter jedem Spaltennamen der Datentyp: `<date>` für ein Datum, `<dbl>` für eine Dezimalzahl. Erzeugt ein Chunk mehrere Ausgaben, zeigt RStudio sie als kleine Kacheln. Die Tabelle sehen Sie nach einem Klick auf die Kachel *spec_tbl_df*.
+
+::: {.callout-note collapse="true"}
+## Die wichtigsten Datentypen
+
+| Datentyp | In Tabellen | Beispiel | Wofür |
+|---|---|---|---|
+| Dezimalzahl (*numeric*) | `<dbl>` | `2.5` | Messwerte, Summen |
+| Ganze Zahl (*integer*) | `<int>` | `3L` | Zählungen; das `L` kennzeichnet eine ganze Zahl |
+| Text (*character*) | `<chr>` | `"Taltal"` | Namen und Bezeichnungen, immer in Anführungszeichen |
+| Wahrheitswert (*logical*) | `<lgl>` | `TRUE`, `FALSE` | Schalter und Ergebnisse von Vergleichen |
+| Datum (*Date*) | `<date>` | `as.Date("2026-08-17")` | Kalendertage |
+| Faktor (*factor*) | `<fct>` | `factor("Winter")` | Kategorien mit festen Stufen, etwa Jahreszeiten |
+
+Den Datentyp eines Objekts zeigt `class()`: `class(rain)` ergibt `"numeric"`. Ein Vektor enthält nur Werte eines Typs. Mischen Sie Zahlen und Text, macht R alles zu Text: `c(1, "a")` ergibt `"1" "a"`. Ein fehlender Wert `NA` kann in jedem Datentyp vorkommen.
+:::
+
+::: {.callout-tip collapse="true"}
+## Wenn eine Fehlermeldung erscheint
+
+- *'data/storm_hourly.csv' does not exist*: Das Projekt ist nicht geöffnet, oder die Datei liegt nicht im Ordner `data`. Oben rechts in RStudio muss der Projektname stehen. Lädt man eine Datei zweimal herunter, hängt der Browser eine Nummer wie `(1)` an den Namen, und der Pfad passt nicht mehr.
+- *there is no package called 'tidyverse'*: Das Paket ist nicht installiert. Wie das geht, steht unter [Einrichtung am eigenen Rechner](einrichtung.qmd#paket-installieren).
+- *could not find function "read_csv"*: `library(tidyverse)` wurde in dieser Sitzung noch nicht ausgeführt.
+- *object 'storm' not found*: Der Chunk, der `storm` erzeugt, lief noch nicht, oder der Name ist anders geschrieben. R unterscheidet Groß- und Kleinschreibung.
+- *unexpected symbol* oder *unexpected ','*: Im Code fehlt etwas oder steht etwas zu viel, meist ein Komma, eine Klammer oder ein Anführungszeichen. Die Meldung nennt die Stelle, an der R nicht weiterkam.
+:::
+
+### Das Notebook als Bericht
+
+Ein Notebook, das nur Code enthält, ist ein Skript. Zum Bericht macht es der Text zwischen den Chunks: Er nennt die Frage, die ein Chunk beantwortet, und deutet das Ergebnis. Donald Knuth hat dafür den Begriff *literate programming* geprägt. Ein Programm wird so geschrieben, dass es einem Menschen erklärt, was der Computer tun soll [@knuth1984].
+
+Für die Forschung folgt daraus [Reproduzierbarkeit](glossar.qmd#reproduzierbarkeit). Zahlen, Diagramme und Deutung entstehen aus derselben Datei. Ändern sich die Daten, wird alles neu berechnet, und wer ein Ergebnis anzweifelt, kann jeden Schritt nachvollziehen. Ein Wert, den jemand von Hand aus der Console in ein Textdokument übertragen hat, lässt sich so nicht prüfen.
+
+**Jetzt Sie:** Schreiben Sie über den Chunk in Ihrem Notebook einen Satz, welche Daten er einliest: Station, Zeitraum und zeitliche Auflösung.
+
+#### Rendern
+
+Klicken Sie über dem Notebook auf *Render* oder drücken Sie Strg + Umschalt + K (Mac: Cmd + Umschalt + K). RStudio startet eine frische R-Sitzung, führt alle Chunks von oben nach unten aus und baut aus Text, Code und Ergebnissen eine HTML-Seite. Sie liegt danach im Projektordner neben `chapter-1.qmd`. RStudio zeigt die Seite je nach Einstellung im Bereich *Viewer* oder in einem eigenen Fenster. Neben der HTML-Datei legt Quarto den Ordner `chapter-1_files` an, den die Seite braucht. Löschen Sie ihn nicht.
+
+Auf der Seite stehen oben der Titel aus dem Kopf, darunter Ihr Satz, der Code und die Tabelle.
+
+Bricht das [Rendern](glossar.qmd#rendern) ab, nennt die Meldung die Zeile. Sie steht im Reiter *Background Jobs* neben der Console. Die häufigste Ursache: Ein Objekt wurde in der Console angelegt oder in einem Chunk, der weiter unten steht. In der frischen Sitzung gibt es das Objekt an dieser Stelle noch nicht. Das Rendern ist deshalb der Test, ob Ihre Auswertung reproduzierbar ist. Rendern Sie von nun an nach jedem Abschnitt dieses Kapitels.
+
+## 3 Ein Sturmtag in Zahlen
+
+Sie arbeiten in Ihrem Notebook aus Teil 2 weiter und rechnen mit der Tabelle `storm`, die Sie dort eingelesen haben. Legen Sie für jedes Beispiel einen neuen Chunk an (Strg + Alt + I), tippen Sie den Code ab und führen Sie ihn aus.
+
+### Ein Tag, viele Zahlen
+
+Die Tabelle enthält drei Tage. Für eine Tagessumme brauchen Sie zwei Schritte: die Zeilen eines Tages auswählen und sie zu einer Zahl verdichten. Das Beispiel zeigt beides am 16. August, dem Tag vor dem Hauptereignis.
+
+#### Zeilen auswählen
+
+```r
+storm_16 <- storm |>
+  filter(date == "2026-08-16")
+```
+
+- `|>` heißt [Pipe](glossar.qmd#pipe) und liest sich als „und dann“: Nimm `storm`, und dann filtere.
+- `storm |> filter(…)` bedeutet dasselbe wie `filter(storm, …)`: Die Pipe setzt das Objekt links als erstes Argument der Funktion rechts ein.
+- Sie tippen `|>` mit Strg + Umschalt + M (Mac: Cmd + Umschalt + M). Damit RStudio dabei `|>` einsetzt und nicht die ältere Schreibweise `%>%`, aktivieren Sie einmal unter *Tools → Global Options → Code* die Option *Use native pipe operator*.
+- `filter()` behält die Zeilen, für die eine Bedingung zutrifft.
+- `date == "2026-08-16"` ist diese Bedingung. R prüft sie für jede Zeile und erhält `TRUE` oder `FALSE`. Das Datum steht in Anführungszeichen, weil es kein Objektname ist. R wandelt den Text dabei in ein Datum um und vergleicht zwei Daten.
+- `storm_16 <-` speichert das Ergebnis. Im *Environment* erscheint `storm_16` mit 24 Beobachtungen. `storm` selbst bleibt unverändert.
+
+Für Bedingungen gibt es sechs Vergleiche:
+
+| Schreibweise | Bedeutung |
+|---|---|
+| `==` | gleich |
+| `!=` | ungleich |
+| `>` und `>=` | größer, größer oder gleich |
+| `<` und `<=` | kleiner, kleiner oder gleich |
+
+#### Zeilen verdichten
+
+```r
+storm_16 |>
+  summarise(total_mm = sum(rain_mm))
+```
+
+`summarise()` berechnet aus allen Zeilen eine [Kennzahl](glossar.qmd#kennzahl) und gibt eine Tabelle mit einer Zeile zurück. Links vom Gleichheitszeichen steht der Name der neuen Spalte, den Sie frei wählen, rechts die Rechnung. Am 16. August fielen 1,9 mm.
+
+**Jetzt Sie:** Berechnen Sie den Niederschlag am 17. August. Legen Sie dafür in einem neuen Chunk `storm_17` an.
+
+::: {.check data-label="Niederschlag am 17. August 2026" data-unit="mm"}
+::: {.right data-value="25.3" data-tol="0.05"}
+In Mitteleuropa wäre das ein regenreicher Tag. Landeinwärts fielen am selben Tag 5,4 mm, an der Küste fast fünfmal so viel.
+:::
+::: {.mistake data-value="1.9" data-tol="0.01"}
+Das ist der 16. August aus dem Beispiel. Passen Sie das Datum im Filter an.
+:::
+::: {.mistake data-value="1.05" data-tol="0.01"}
+Das ist der Mittelwert der 24 Stundensummen: So viel fiel in einer durchschnittlichen Stunde.
+:::
+::: {.mistake data-value="0.18" data-tol="0.006"}
+Das ist das Mittel der 10-Minuten-Werte. Mit dieser Zahl beschäftigen wir uns weiter unten.
+:::
+::: {.mistake data-value="0.45" data-tol="0.01"}
+Das ist der Median: In der Hälfte der Stunden fiel höchstens so viel.
+:::
+::: {.mistake data-value="4.7" data-tol="0.01"}
+Das ist die niederschlagsreichste Stunde, nicht der ganze Tag.
+:::
+::: {.mistake data-value="44.7" data-tol="0.05"}
+Das ist die Summe aller drei Tage. Haben Sie mit storm statt mit storm_17 gerechnet?
+:::
+::: {.mistake data-value="17.5" data-tol="0.05"}
+Das ist die Summe des 18. August.
+:::
+::: {.clue}
+Der Aufbau ist derselbe wie am 16. August. Es ändern sich das Datum im Filter und der Name des Objekts.
+:::
+::: {.worked}
+```r
+storm_17 <- storm |>
+  filter(date == "2026-08-17")
+
+storm_17 |>
+  summarise(total_mm = sum(rain_mm))
+```
+:::
+:::
+
+Schreiben Sie unter den Chunk einen Satz, der diese Tagessumme mit einem gewöhnlichen Jahr vergleicht.
+
+#### Mehrere Kennzahlen
+
+`summarise()` nimmt mehrere Kennzahlen auf einmal, durch Kommas getrennt:
+
+```r
+storm_17 |>
+  summarise(
+    total_mm = sum(rain_mm),
+    mean_mm  = mean(rain_mm)
+  )
+```
+
+Der Mittelwert beträgt 1,05 mm je Stunde.
+
+Der [Mittelwert](glossar.qmd#mittelwert) ist die Summe aller Werte geteilt durch ihre Anzahl, hier 25,3 mm durch 24 Stunden. Der [Median](glossar.qmd#median) ist der mittlere Wert, wenn man die Werte der Größe nach ordnet: Die eine Hälfte der Werte ist höchstens so groß, die andere mindestens so groß. Bei einer geraden Anzahl wie 24 Stunden ist er das Mittel der beiden mittleren Werte.
+
+**Jetzt Sie:** Ergänzen Sie den Median (`median()`) und den größten Stundenwert (`max()`).
+
+::: {.check data-label="Median der Stundenwerte am 17. August" data-unit="mm"}
+::: {.right data-value="0.45" data-tol="0.005"}
+Die Hälfte der Stunden brachte höchstens 0,45 mm. Der Mittelwert ist mehr als doppelt so groß.
+:::
+::: {.mistake data-value="1.05" data-tol="0.01"}
+Das ist der Mittelwert. Der Median steht in der Spalte, die Sie mit median() anlegen.
+:::
+::: {.mistake data-value="4.7" data-tol="0.01"}
+Das ist der größte Stundenwert, also das Maximum.
+:::
+::: {.mistake data-value="0" data-tol="0"}
+Diesen Median erhalten Sie für storm oder storm_16. Rechnen Sie mit storm_17.
+:::
+::: {.clue}
+Fügen Sie hinter der Zeile mit `mean_mm` ein Komma an und schreiben Sie in die nächste Zeile `median_mm = …` nach demselben Muster.
+:::
+::: {.worked}
+```r
+storm_17 |>
+  summarise(
+    total_mm  = sum(rain_mm),
+    mean_mm   = mean(rain_mm),
+    median_mm = median(rain_mm),
+    max_mm    = max(rain_mm)
+  )
+```
+:::
+:::
+
+::: {.frage}
+**Deuten Sie:** Warum liegt der Median so weit unter dem Mittelwert? Welche der vier Zahlen beschreibt eine typische Stunde dieses Tages, welche den Tag als Ganzes?
+:::
+
+::: {.callout-note collapse="true"}
+## Eine gute Antwort enthält
+
+- **Die [Verteilung](glossar.qmd#verteilung):** Sie ist [rechtsschief](glossar.qmd#verteilung). In sieben Stunden fiel nichts, in wenigen sehr viel.
+- **Der Mittelwert:** Die wenigen nassen Stunden ziehen ihn nach oben. Der Median reagiert darauf kaum.
+- **Die Zuordnung:** Für eine typische Stunde steht der Median, für den Tag die Summe.
+:::
+
+#### Einen Fehler provozieren
+
+Ersetzen Sie im `filter()` das doppelte Gleichheitszeichen durch ein einfaches und führen Sie den Chunk aus:
+
+```r
+storm |> filter(date = "2026-08-17")
+```
+
+Lesen Sie die Meldung bis zum Ende. R benennt die Ursache und schlägt die Korrektur vor: `==` vergleicht zwei Werte, `=` weist einem Argument einen Wert zu. Stellen Sie den Code danach wieder her.
+
+### Text formatieren
+
+Text außerhalb der Chunks schreiben Sie in Markdown. Wenige Zeichen genügen:
+
+| Sie schreiben | Es entsteht |
+|---|---|
+| `## Der 17. August` | eine Überschrift, mit `###` eine Unterüberschrift |
+| `*typisch*` | kursiver Text |
+| `**25,3 mm**` | fetter Text |
+| `- erster Punkt` | ein Listenpunkt, je Zeile einer |
+| `$\bar{x} = 1{,}05$` | eine Formel |
+
+Formeln stehen zwischen zwei Dollarzeichen und folgen der Schreibweise von LaTeX. `\bar{x}` erzeugt ein x mit Strich, das übliche Zeichen für den Mittelwert. Die geschweiften Klammern um das Komma verhindern, dass nach dem Dezimalkomma eine Lücke entsteht.
+
+**Jetzt Sie:** Gliedern Sie Ihr Notebook. Setzen Sie über jeden Abschnitt eine Überschrift, etwa „Daten“ und „Der 17. August“, und heben Sie in Ihrem Satz zum 17. August die Tagessumme hervor.
+
+Schreiben Sie in einen eigenen Chunk ganz am Ende Ihres Notebooks `sessionInfo()`. Neue Chunks fügen Sie ab jetzt darüber ein. Die Ausgabe hält fest, mit welcher R-Version und welchen Paketversionen Ihre Ergebnisse entstanden sind.
+
+### Der Tag als Diagramm
+
+Ein Diagramm in `ggplot2` besteht aus drei Angaben: den Daten, der Zuordnung von Spalten zu Achsen (`aes()`, kurz für *aesthetics*) und der geometrischen Form (`geom_…`). Bauen Sie es in drei Schritten auf und führen Sie den Chunk nach jedem Schritt aus. Das Paket `ggplot2` gehört zum tidyverse und ist mit `library(tidyverse)` bereits geladen.
+
+**Schritt 1: Daten und Zuordnung.**
+
+```r
+ggplot(storm_17, aes(x = hour, y = rain_mm))
+```
+
+Es erscheint ein leeres Koordinatensystem. Die Achsen sind bereits auf die Wertebereiche von `hour` und `rain_mm` eingestellt, aber R weiß noch nicht, wie die Daten gezeichnet werden sollen.
+
+**Schritt 2: die Form.** Jede weitere Ebene wird mit `+` am Zeilenende angehängt. `geom_col()` zeichnet für jede Zeile eine Säule:
+
+```r
+ggplot(storm_17, aes(x = hour, y = rain_mm)) +
+  geom_col()
+```
+
+In `ggplot2` verbindet `+` die Ebenen, nicht `|>`. Diese Verwechslung ist der häufigste Fehler beim Zeichnen.
+
+**Schritt 3: die Beschriftung.** `labs()` ist eine weitere Ebene:
+
+```r
+ggplot(storm_17, aes(x = hour, y = rain_mm)) +
+  geom_col() +
+  labs(x = "Hour of day")
+```
+
+**Jetzt Sie:** Ergänzen Sie in `labs()` eine Beschriftung der y-Achse mit Einheit (`y = …`) und einen Titel (`title = …`), der Station und Datum nennt. Die Argumente werden durch Kommas getrennt.
+
+::: {.callout-note collapse="true"}
+## Lösung
+
+```r
+ggplot(storm_17, aes(x = hour, y = rain_mm)) +
+  geom_col() +
+  labs(
+    x = "Hour of day",
+    y = "Precipitation (mm)",
+    title = "Caleta Sur de Punta Grande, 17 August 2026"
+  )
+```
+
+![](../images/loesung-saeulen-17-august.png){.lightbox fig-alt="Säulendiagramm des stündlichen Niederschlags am 17. August 2026 an der Küstenstation, mit Achsenbeschriftungen und Titel. Die höchste Säule liegt bei 18 Uhr mit 4,7 mm."}
+
+Ihr Titel darf anders lauten. Er sollte Station und Datum nennen.
+:::
+
+Ändern Sie danach in der ersten Zeile `storm_17` zu `storm`. Was zeigt das Diagramm jetzt, und warum ist es irreführend?
+
+::: {.callout-note collapse="true"}
+## Auflösung
+
+Die Säulen der drei Tage werden je Uhrzeit aufeinandergestapelt. Das Diagramm sieht aus wie ein einziger, sehr nasser Tag. R meldet keinen Fehler, denn der Code ist gültig. Nur die Aussage stimmt nicht.
+:::
+
+### Wie konzentriert fiel der Regen?
+
+Das Diagramm zeigt, dass der Regen nicht gleichmäßig fiel. Wie stark er sich auf wenige Stunden konzentrierte, lässt sich als Anteil ausdrücken: die Summe der nassesten Stunden geteilt durch die Tagessumme. Dafür brauchen Sie drei neue Werkzeuge. Das Beispiel rechnet mit der nassesten einzelnen Stunde.
+
+**Sortieren.** `arrange()` sortiert die Zeilen nach einer Spalte, aufsteigend. `desc()` kehrt die Reihenfolge um:
+
+```r
+storm_17 |>
+  arrange(desc(rain_mm))
+```
+
+Oben stehen jetzt die nassesten Stunden: 18 Uhr mit 4,7 mm, danach 17 Uhr und 15 Uhr.
+
+**Die obersten Zeilen behalten.** `slice_max()` sortiert und behält nur die `n` Zeilen mit den größten Werten:
+
+```r
+wettest_1 <- storm_17 |>
+  slice_max(rain_mm, n = 1)
+```
+
+`wettest_1` ist eine Tabelle mit einer einzigen Zeile.
+
+**Eine Spalte herausgreifen.** Für die Division brauchen Sie zwei einzelne Zahlen, keine Tabellen. Das Dollarzeichen greift eine Spalte als Vektor heraus: `storm_17$rain_mm` enthält die 24 Stundenwerte, so wie `rain` im ersten Beispiel dieses Kapitels sechs enthielt. Auf einen Vektor lässt sich `sum()` direkt anwenden:
+
+```r
+sum(wettest_1$rain_mm) / sum(storm_17$rain_mm)
+```
+
+Das Ergebnis ist 0,186. Die nasseste Stunde brachte 18,6 % des Tagesniederschlags.
+
+**Jetzt Sie:** Welcher Anteil der Tagessumme fiel in den drei nassesten Stunden?
+
+::: {.check data-label="Anteil der drei nassesten Stunden am 17. August" data-unit="%"}
+::: {.right data-value="40.3" data-tol="0.5"}
+Rund 40 % des Tagesniederschlags fielen in drei Stunden. Für Abfluss und Erosion kann diese Konzentration wichtiger sein als die Tagessumme.
+:::
+::: {.right data-value="0.403" data-tol="0.005"}
+Als Anteil sind das 0,40, also rund 40 %.
+:::
+::: {.mistake data-value="10.2" data-tol="0.05"}
+Das ist die Summe der drei Stunden in mm. Teilen Sie sie noch durch die Tagessumme.
+:::
+::: {.mistake data-value="18.6" data-tol="0.3"}
+Das ist der Wert aus dem Beispiel, der Anteil der nassesten einzelnen Stunde. Gesucht sind drei.
+:::
+::: {.mistake data-value="22.8" data-tol="0.3"}
+Hier steht die Summe aller drei Tage im Nenner. Gefragt ist nach dem 17. August.
+:::
+::: {.clue}
+Legen Sie `wettest_3` nach dem Muster von `wettest_1` an. Es ändert sich nur der Wert von `n`. Danach teilen Sie wie im Beispiel.
+:::
+::: {.worked}
+```r
+wettest_3 <- storm_17 |>
+  slice_max(rain_mm, n = 3)
+
+sum(wettest_3$rain_mm) / sum(storm_17$rain_mm)
+```
+:::
+:::
+
+### Der Tag im Verlauf
+
+Die Säulen zeigen jede Stunde für sich. Wie sich der Niederschlag über den Tag aufsummiert, zeigt eine [kumulierte Summe](glossar.qmd#kumulierte-summe). Sie liefert für jede Stunde einen eigenen Wert und ist deshalb eine neue Spalte, während `summarise()` den ganzen Tag zu einer Zahl verdichtet.
+
+`mutate()` fügt einer Tabelle Spalten hinzu. Die Zahl der Zeilen bleibt gleich:
+
+```r
+storm_17 <- storm_17 |>
+  mutate(cum_mm = cumsum(rain_mm))
+
+storm_17
+```
+
+- `cumsum()` addiert die Werte fortlaufend: In jeder Zeile steht die Summe aller Stunden bis einschließlich dieser.
+- `cum_mm =` benennt die neue Spalte, wie bei `summarise()`.
+- `storm_17 <-` überschreibt die alte Tabelle mit der erweiterten. Ohne diese Zuweisung würde R die neue Spalte anzeigen, aber nicht behalten.
+
+In der letzten Zeile muss `cum_mm` die Tagessumme ergeben. Prüfen Sie das an Ihrer Ausgabe.
+
+**Jetzt Sie:** Zeichnen Sie `cum_mm` gegen `hour` als Linie. Gegenüber dem Säulendiagramm ändern sich zwei Stellen: die Spalte in `aes()` und die Form, hier `geom_line()`. Beschriften Sie die Achsen.
+
+::: {.callout-note collapse="true"}
+## Lösung
+
+```r
+ggplot(storm_17, aes(x = hour, y = cum_mm)) +
+  geom_line() +
+  labs(x = "Hour of day", y = "Cumulative precipitation (mm)")
+```
+
+![](../images/loesung-kumuliert-17-august.png){.lightbox fig-alt="Liniendiagramm der kumulierten Niederschlagssumme am 17. August 2026. Die Linie steigt bis 5 Uhr auf gut 6 mm, bleibt bis 10 Uhr fast flach, steigt um 11 Uhr und von 15 bis 19 Uhr steil an und endet bei 25,3 mm."}
+:::
+
+Bestimmen Sie danach, in welcher Stunde die Hälfte der Tagessumme erreicht war. Dafür haben Sie alle Werkzeuge: Die Tagessumme berechnen Sie mit `sum()` und `$`, und `filter()` behält die Zeilen, in denen `cum_mm` mindestens so groß ist wie die Hälfte davon.
+
+::: {.check data-label="In welcher Stunde war die Hälfte der Tagessumme erreicht?" data-unit="Uhr"}
+::: {.right data-value="15" data-tol="0"}
+In der Stunde ab 15 Uhr überschreitet die kumulierte Summe 12,65 mm. Die erste Hälfte verteilte sich auf fast 16 Stunden, die zweite fiel im Wesentlichen bis 20 Uhr.
+:::
+::: {.mistake data-value="14" data-tol="0"}
+Bis einschließlich 14 Uhr sind 10,4 mm gefallen. Das liegt noch unter der Hälfte von 12,65 mm.
+:::
+::: {.mistake data-value="16" data-tol="0"}
+Das ist die Nummer der Zeile. Die Stunden zählen ab 0, lesen Sie den Wert in der Spalte hour ab.
+:::
+::: {.mistake data-value="18" data-tol="0"}
+Das ist die nasseste Stunde. Gesucht ist die Stunde, in der die kumulierte Summe die Hälfte erreicht.
+:::
+::: {.mistake data-value="12" data-tol="0"}
+Das ist die Hälfte des Tages in Stunden. Gesucht ist die Hälfte der Niederschlagssumme.
+:::
+::: {.mistake data-value="12.65" data-tol="0.01"}
+Das ist die Schwelle in mm. Gesucht ist die Stunde, in der sie erreicht wird.
+:::
+::: {.clue}
+Speichern Sie die Schwelle als Objekt, etwa `half`. Im Filter vergleichen Sie `cum_mm` mit `>=` gegen dieses Objekt. Die erste Zeile des Ergebnisses ist die gesuchte Stunde.
+:::
+::: {.worked}
+```r
+half <- sum(storm_17$rain_mm) / 2
+
+storm_17 |>
+  filter(cum_mm >= half)
+```
+:::
+:::
+
+::: {.frage}
+**Deuten Sie:** Beschreiben Sie den Verlauf der Linie in zwei Sätzen. Was verraten die steilen und die flachen Abschnitte, das die Tagessumme verschweigt?
+:::
+
+::: {.callout-note collapse="true"}
+## Eine gute Antwort enthält
+
+- **Die Regenphasen:** Bis 5 Uhr fielen 6,1 mm, um 11 Uhr in einer Stunde 2,5 mm, von 15 bis 19 Uhr 14,7 mm in fünf Stunden.
+- **Die Pausen:** Von 6 bis 10 Uhr kamen nur 0,4 mm hinzu. Nach 20 Uhr fiel nichts mehr.
+- **Was die Summe verschweigt:** Die Summe von 25,3 mm sagt nicht, dass mehr als die Hälfte am Nachmittag in wenigen Stunden fiel. Für den Abfluss zählt diese Intensität.
+:::
+
+## 4 Abschluss
+
+### Was wir sehen und was nicht
+
+| Frage | Antwort nach diesem Kapitel |
+|---|---|
+| Was sehen wir? | An einem Tag fielen 25,3 mm. An der zweiten Station brachte 2026 mehr als jedes der sieben Vorjahre. |
+| Wie sicher ist es? | Die 25,3 mm gelten für einen Punkt an der Küste, 6 km landeinwärts fielen am selben Tag 5,4 mm. Ob die Messwerte selbst stimmen, prüfen wir in Kapitel 2. |
+| Was dürfen wir nicht schließen? | Dass es „in der Atacama“ so viel regnet, dass Extreme zunehmen oder dass El Niño die Ursache war. |
+
+Wo Stationen stehen, ist selten Zufall: Sie stehen dort, wo jemand eine Frage, Geld und Zugang hatte. Was wir über „die Atacama“ wissen, beruht auf solchen Standorten.
+
+### Zur Diskussion
+
+1. Am 17. und 18. August fielen an der Küste 42,8 mm, 6 km landeinwärts 17,5 mm. Welche Erklärungen kommen infrage, und wie ließen sie sich prüfen?
+2. Wer entscheidet, wo Stationen stehen? Welche Orte und wessen Risiken bleiben dadurch unsichtbar?
+
+## 5 Hausaufgabe
+
+Die Hausaufgabe setzt Ihr Notebook fort. Legen Sie für jede Aufgabe einen eigenen Abschnitt mit Überschrift an.
+
+### Übertragen
+
+Wiederholen Sie die Auswertung für den **18. August**, diesmal ohne Vorlage und in einem eigenen Abschnitt Ihres Notebooks: Tagessumme, Anteil der drei nassesten Stunden, Säulendiagramm, kumulierte Summe als Linie und zwei Sätze zum Vergleich mit dem 17. August.
+
+::: {.check data-label="Anteil der drei nassesten Stunden am 18. August" data-unit="%"}
+::: {.right data-value="55.4" data-tol="0.6"}
+Es fiel weniger Regen als am Vortag, 17,5 statt 25,3 mm, aber stärker auf wenige Stunden konzentriert.
+:::
+::: {.right data-value="0.554" data-tol="0.006"}
+Als Anteil sind das 0,55, also rund 55 %. Es fiel weniger Regen als am Vortag, 17,5 statt 25,3 mm, aber stärker konzentriert.
+:::
+::: {.mistake data-value="9.7" data-tol="0.05"}
+Das ist die Summe der drei Stunden in mm. Teilen Sie sie noch durch die Tagessumme.
+:::
+::: {.mistake data-value="38.3" data-tol="0.4"}
+Im Nenner steht noch die Summe des 17. August.
+:::
+::: {.mistake data-value="40.3" data-tol="0.5"}
+Das ist der Wert für den 17. August. Prüfen Sie das Datum im Filter.
+:::
+::: {.clue}
+Legen Sie zuerst `storm_18` an. Danach steht in jedem Schritt `storm_18` statt `storm_17`.
+:::
+::: {.worked}
+```r
+storm_18 <- storm |>
+  filter(date == "2026-08-18")
+
+wettest_18 <- storm_18 |>
+  slice_max(rain_mm, n = 3)
+
+sum(wettest_18$rain_mm) / sum(storm_18$rain_mm)
+```
+:::
+:::
+
+### Das Portal sagt 0,18 mm
+
+Das Datenportal der Station gibt für den 17. August bei der Auflösung „24 h“ den Wert **0,18 mm** aus. Das ist kein Tippfehler. Finden Sie heraus, wie er zustande kommt.
+
+::: {.check data-label="Durch welche Zahl wurde die Tagessumme geteilt?"}
+::: {.right data-value="144" data-tol="0"}
+Die Station speichert 6 Werte je Stunde, also 144 am Tag. 25,3 geteilt durch 144 ergibt 0,18.
+:::
+::: {.mistake data-value="140" data-tol="4"}
+Die Größenordnung stimmt. Leiten Sie den genauen Teiler aus dem Messabstand der Station her.
+:::
+::: {.mistake data-value="24" data-tol="0"}
+Das ergäbe 1,05 mm, das Mittel je Stunde. Wie oft speichert die Station?
+:::
+::: {.mistake data-value="6" data-tol="0"}
+So viele Werte speichert die Station je Stunde. Gesucht ist die Zahl für den ganzen Tag.
+:::
+::: {.clue}
+Die Station speichert alle 10 Minuten einen Wert.
+:::
+::: {.worked}
+```r
+sum(storm_17$rain_mm) / (24 * 6)
+```
+:::
+:::
+
+::: {.frage}
+**Deuten Sie:** Ist der Portalwert falsch? Schreiben Sie drei bis vier Sätze in Ihr Notebook, bevor Sie weiterlesen.
+:::
+
+::: {.callout-note collapse="true"}
+## Eine gute Antwort enthält
+
+- **Die Rechnung:** Der Wert ist korrekt gebildet, als Mittel über 144 Werte.
+- **Die Messgröße:** Niederschlag sammelt sich an, deshalb gehört zum Tag eine Summe. Bei der Temperatur wäre das Mittel sinnvoll.
+- **Das Fehlende:** Mit der Angabe „mm je 10 Minuten, Tagesmittel“ wäre der Wert eindeutig.
+- **Die Folge:** Wer 0,18 mm als Tagesniederschlag liest, hält einen Extremtag für belanglos.
+:::
+
+### Lektüre
+
+Lesen Sie Ausschnitte aus zwei frei verfügbaren, englischsprachigen Lehrbüchern. Beantworten Sie die Fragen in einem Abschnitt *Lektüre* Ihres Notebooks, jeweils in wenigen Sätzen.
+
+1. **[R for Data Science](https://r4ds.hadley.nz/data-transform), Kapitel 3 „Data transformation“, Abschnitte 3.2, 3.4 und 3.5.** Die Beispiele verwenden die Tabelle `flights` aus dem Paket `nycflights13`. Installieren Sie es einmal mit `install.packages("nycflights13")` und tippen Sie einige Beispiele in einem Chunk mit.
+    - Abschnitt 3.2.2 zeigt zwei häufige Fehler mit `filter()`. Den ersten haben Sie in Teil 3 schon provoziert. Erklären Sie, warum `month == 1 | 2` keine Fehlermeldung, aber ein falsches Ergebnis liefert, und schreiben Sie einen Filter, der in `storm` den 17. und den 18. August behält.
+    - Welche Funktionen aus Abschnitt 3.5.3 haben Sie in diesem Kapitel schon benutzt, und wofür?
+2. **[Introduction to Modern Statistics](https://openintro-ims.netlify.app/data-design), Kapitel 2 „Study design“, Abschnitt 2.1.**
+    - Ein Netz von Wetterstationen: Welcher der vier Stichprobenarten aus Abschnitt 2.1.5 entspricht es, oder ist es eher eine Gelegenheitsstichprobe (Abschnitt 2.1.4)? Begründen Sie mit dem Absatz über die Standorte in Teil 4.
+
+::: {.callout-note collapse="true"}
+## Eine gute Antwort enthält
+
+- **Fehler mit `filter()`:** `|` verknüpft zwei vollständige Bedingungen. In `month == 1 | 2` steht rechts nur die Zahl 2, und die gilt für sich genommen als wahr. Die Bedingung trifft deshalb auf jede Zeile zu, und der Filter behält alles. Richtig ist `filter(date == "2026-08-17" | date == "2026-08-18")` oder kürzer `filter(date %in% c("2026-08-17", "2026-08-18"))`. Mit Text statt einer Zahl, also `date == "2026-08-17" | "2026-08-18"`, bricht R mit einer Fehlermeldung ab.
+- **`slice_`-Funktionen:** `slice_max()` hat die nassesten Stunden des 17. August geliefert.
+- **Stationsnetz:** Keine der vier Zufallsauswahlen passt, denn die Standorte wurden nicht zufällig gewählt. Am nächsten kommt die Gelegenheitsstichprobe: Stationen stehen, wo Zugang, Geld und eine Fragestellung zusammenkamen. Schwer erreichbare Orte sind deshalb unterrepräsentiert, und die Stichprobe kann verzerrt sein.
+:::
+
+### Fertig, wenn …
+
+- [ ] Ihr Notebook mit *Render* ohne Fehler zu einer HTML-Seite wird. Dabei läuft der gesamte Code in einer frischen Sitzung von oben nach unten, und am Ende steht `sessionInfo()`.
+- [ ] Ihr Notebook durch Überschriften gegliedert ist und unter jedem Ergebnis mindestens ein Satz Deutung steht.
+- [ ] Sie für `filter()`, `summarise()`, `mutate()` und `arrange()` je in einem Satz sagen können, was die Funktion mit einer Tabelle macht.
+- [ ] Sie ohne Nachsehen erklären können, warum 25,3 mm, 1,05 mm und 0,18 mm denselben Tag beschreiben.
+- [ ] Ihr Notebook die Abschnitte zum 18. August, zum Portalwert und zur Lektüre enthält.
+
+## Literatur
+
+::: {#refs}
+:::
