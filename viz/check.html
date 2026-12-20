@@ -1,0 +1,50 @@
+<script>
+// Self-check: compares a typed result with the expected value and with typical mistakes.
+(() => {
+  const de = document.documentElement.lang.startsWith("de");
+  const t = de ? {
+    check: "Prüfen", hint: "Hinweis anzeigen", solution: "Lösungsweg anzeigen", right: "Richtig. ", wrong: "Noch nicht. ",
+    nan: "Bitte eine Zahl eingeben, zum Beispiel 12,3.",
+    other: "Dieser Wert passt zu keinem der üblichen Fehler. Prüfen Sie, welche Zeilen und welche Spalte in die Rechnung eingehen."
+  } : {
+    check: "Check", hint: "Show hint", solution: "Show solution", right: "Correct. ", wrong: "Not yet. ",
+    nan: "Please enter a number, for example 12.3.",
+    other: "This value matches none of the common mistakes. Check which rows and which column enter the calculation."
+  };
+  document.querySelectorAll(".check").forEach((box, i) => {
+    const d = box.dataset, id = "check-" + i;
+    const part = c => box.querySelector(":scope > " + c);
+    const near = (x, e) => Math.abs(x - +e.dataset.value) <= +(e.dataset.tol || 0.01) + 1e-9;
+    const form = document.createElement("form");
+    form.innerHTML = `<label for="${id}"></label><div class="check-row"><input id="${id}" type="text" inputmode="decimal" autocomplete="off" aria-describedby="${id}-out"><span class="check-unit"></span><button type="submit">${t.check}</button></div><p id="${id}-out" class="check-out" role="status" aria-live="polite"></p><div class="check-more"></div>`;
+    form.querySelector("label").textContent = d.label;
+    form.querySelector(".check-unit").textContent = d.unit || "";
+    box.prepend(form);
+    const out = form.querySelector(".check-out"), more = form.querySelector(".check-more");
+    const offer = (cls, text) => {
+      const el = part(cls);
+      if (!el || el.dataset.offered) return;
+      el.dataset.offered = "1";
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = text;
+      b.onclick = () => { el.classList.add("shown"); b.remove(); };
+      more.append(b);
+    };
+    let tries = 0;
+    form.onsubmit = ev => {
+      ev.preventDefault();
+      const raw = form.querySelector("input").value.trim().replace(",", ".").replace(/\s*(mm|%)$/, "");
+      const x = raw === "" ? NaN : Number(raw);
+      if (!Number.isFinite(x)) { out.className = "check-out"; out.textContent = t.nan; return; }
+      const ok = [...box.querySelectorAll(":scope > .right")].find(e => near(x, e));
+      const typical = [...box.querySelectorAll(":scope > .mistake")].find(e => near(x, e));
+      out.className = "check-out " + (ok ? "ok" : "no");
+      out.textContent = ok ? t.right + ok.textContent.trim() : t.wrong + (typical ? typical.textContent.trim() : t.other);
+      if (ok) { offer(".worked", t.solution); return; }
+      tries++;
+      offer(".clue", t.hint);
+      if (tries > 1) offer(".worked", t.solution);
+    };
+  });
+})();
+</script>

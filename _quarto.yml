@@ -1,0 +1,18 @@
+project:
+  type: website
+  resources:
+    - data/*
+
+profile:
+  default: de
+  group: [[de, en]]
+
+format:
+  html:
+    theme: [cosmo, thema.scss]
+    css: stil.css
+    toc: true
+    code-copy: true
+
+bibliography: references.bib
+link-citations: true

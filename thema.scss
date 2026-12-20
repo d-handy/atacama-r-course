@@ -1,0 +1,4 @@
+/*-- scss:defaults --*/
+// Keine Schriften von Google laden (Datenschutz); stattdessen Systemschrift
+$web-font-path: false;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;

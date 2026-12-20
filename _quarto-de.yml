@@ -1,0 +1,10 @@
+project:
+  output-dir: docs/de
+  render:
+    - deutsch/*.qmd
+
+lang: de
+
+website:
+  title: "Methoden der Datenerhebung und Datenanalyse"
+  page-footer: "Wetterdaten: Hoffmeister (2018), CRC1211DB, CC BY-NC-SA 4.0. Ereigniskatalog: Matus et al. (2026), CC BY 4.0. Karte: Natural Earth."
