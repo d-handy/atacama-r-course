@@ -1,6 +1,111 @@
 ---
 title: "Methoden der Datenerhebung und Datenanalyse"
+subtitle: "Statistik mit R am Beispiel von El Niño und Niederschlag in der Atacama"
 toc: false
 ---
 
-Diese Seite ist im Aufbau.
+::: {.column-margin}
+::: {#fig-karte}
+```{ojs}
+//| echo: false
+{
+  const land = await FileAttachment("/data/countries.geojson").json();
+  const places = [
+    ["Iquique", -20.21, -70.15], ["Tocopilla", -22.09, -70.20], ["Antofagasta", -23.65, -70.40], ["Taltal", -25.41, -70.48], ["Copiapó", -27.37, -70.33]
+  ].map(([name, lat, lon]) => ({name, lat, lon}));
+  // CRC1211 stations 31 and 32, coordinates from the CRC1211DB weather data portal
+  const stations = [{lat: -25.1151, lon: -70.458}, {lat: -25.101, lon: -70.401}];
+  const ring = [[-74, -23.5], [-66, -23.5], [-66, -27], [-74, -27], [-74, -23.5]];
+  const band = {type: "Polygon", coordinates: [ring]};
+  if (d3.geoArea(band) > 2 * Math.PI) ring.reverse();
+  const countries = [["BOLIVIEN", -20.6, -67.2], ["ARGENTINIEN", -26.0, -66.9], ["CHILE", -27.9, -70.0]];
+  return Plot.plot({
+    width: 300, height: 470,
+    ariaLabel: "Karte Nordchiles mit Iquique, Tocopilla, Antofagasta, Taltal und Copiapó, den beiden Wetterstationen nördlich von Taltal und dem Streifen zwischen 23,5° und 27° Süd.",
+    style: {fontSize: "12px", color: "#191919", background: "white"},
+    projection: {type: "mercator", domain: {type: "MultiPoint", coordinates: [[-74, -28.3], [-66, -19.6]]}},
+    marks: [
+      Plot.frame({fill: "#dfe9f2", stroke: null}),
+      Plot.geo(land, {fill: d => d.properties.name === "Chile" ? "#ffffff" : "#f3f1ec", stroke: "#8a8a8a", strokeWidth: 0.8}),
+      Plot.geo(band, {fill: "#e8a33d", fillOpacity: 0.22, stroke: "#c07d16", strokeDasharray: "4,3"}),
+      Plot.text([["Untersuchungsgebiet", -26.75, -67.0]], {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#8a5a10", fontSize: 11, textAnchor: "middle"}),
+      Plot.text(countries, {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#666666", fontSize: 10}),
+      Plot.text([["Pazifik", -22.0, -72.6]], {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#4a6178", fontStyle: "italic"}),
+      Plot.dot(places, {x: "lon", y: "lat", r: 4, fill: "#1b62b5", stroke: "white", strokeWidth: 1.5}),
+      Plot.text(places, {x: "lon", y: "lat", text: "name", dx: -8, textAnchor: "end", fontWeight: 600, stroke: "#dfe9f2", strokeWidth: 4, fill: "#191919"}),
+      Plot.dot(stations, {x: "lon", y: "lat", symbol: "triangle", r: 4.5, fill: "#b8321f", stroke: "white", strokeWidth: 1}),
+      Plot.text([["Stationen", -25.1, -70.33]], {x: d => d[2], y: d => d[1], text: d => d[0], dx: 6, textAnchor: "start", fontWeight: 600, fill: "#b8321f", stroke: "white", strokeWidth: 3})
+    ]
+  });
+}
+```
+
+Nordchile mit den Orten und Stationen dieser Seite. Kartengrundlage: Natural Earth.
+:::
+:::
+
+Die Atacama im Norden Chiles ist die trockenste Wüste außerhalb der Polargebiete. Trotzdem maß eine Wetterstation an ihrer Küste nördlich von Taltal vom 16. bis 18. August 2026 knapp 45 mm Regen. Eine zweite Station wenige Kilometer landeinwärts hatte in den sieben Jahren davor zusammen weniger gemessen. Der Sturm brachte Hagel und Schnee, weiter nördlich löste er in Iquique eine Schlammlawine und in Tocopilla Überschwemmungen aus [@dmc2026].
+
+Zur selben Zeit entwickelte sich im Pazifik ein sehr starker El Niño, nach einem der beiden gängigen Indizes der stärkste seit Beginn der Messreihe 1950 ([mehr dazu](weiterfuehrend.qmd#rekord)) [@cpc2026]. Im Süden der Atacama bringen El-Niño-Winter im Mittel mehr Regen [@houston2006]. Der El Niño hält noch an, und ob er diesen Sturm begünstigt hat, ist bisher nicht untersucht. Den Zusammenhang selbst könnte ohnehin kein einzelner Sturm zeigen, dafür müssen Sie viele Winter vergleichen.
+
+Regen kann in der Atacama zerstören und ein Naturwunder hervorbringen, manchmal am selben Küstenabschnitt. An der Ruta 1, der Küstenstraße zwischen Paposo und El Cobre nördlich der beiden Wetterstationen, wurden Schwemmfächer reaktiviert, vermutlich beim Sturm vom August. Sie spülten die Straße an vielen Stellen weg.
+
+![Ruta 1 zwischen Paposo und El Cobre, Oktober 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0](../images/kuestenstrasse.jpg){fig-alt="Eine Küstenstraße in der Wüste ist auf breiter Fläche von Geröll und großen Felsblöcken bedeckt und ausgewaschen, im Hintergrund der Pazifik und ein intaktes Straßenstück."}
+
+Am selben Küstenabschnitt blühte die Wüste. Sonst überleben dort nur vereinzelte, hoch spezialisierte Arten, die ihre Feuchtigkeit aus dem Küstennebel beziehen. Das desierto florido reicht normalerweise nach Norden nur bis Copiapó im Norte Chico, dem „Kleinen Norden“ Chiles, also bis in den Süden der Atacama. 2026 erstreckte es sich dagegen weit nach Norden bis zur Küstenstadt Iquique.
+
+![Desierto florido an der Ruta 1, Oktober 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0](../images/desierto-florido.jpg){fig-alt="Eine Person mit Messstange geht im Nebel über eine weite Fläche, die dicht mit kleinen blauvioletten Blüten bedeckt ist."}
+
+::: {.frage}
+**Forschungsfrage:** Macht El Niño die Extremregen in der Atacama stärker, und hätte man von einem Sturm wie 2026 überrascht sein dürfen?
+:::
+
+Halten Sie vorab in ein oder zwei Sätzen fest, welche Antwort Sie erwarten. Am Ende des Kurses können Sie sie mit dem Ergebnis vergleichen.
+
+Um die Frage mit Daten zu beantworten, muss sie messbar werden. Sie müssen festlegen, was als Extremregen zählt, wo gemessen wird und welche Jahre als El-Niño-Jahre gelten. Im Kurs lautet die Frage deshalb:
+
+::: {.frage}
+**Operationalisiert:** Fällt der stärkste Tagesniederschlag eines Winters im Streifen zwischen 23,5° und 27° Süd, in dem Taltal liegt, in El-Niño-Wintern höher aus als in anderen Wintern? Und welchen Wert hätte man danach für einen El-Niño-Winter wie 2026 erwarten können?
+:::
+
+Jede dieser Festlegungen kann das Ergebnis verändern. Welche Winter als El-Niño-Winter gelten, hängt zum Beispiel davon ab, welchen Index man verwendet ([mehr dazu](weiterfuehrend.qmd#rekord)).
+
+Die Daten dafür sind 41 Winter von 1979 bis 2019 aus einem veröffentlichten Ereigniskatalog. Bei so wenigen Wintern kann ein Unterschied zwischen El-Niño-Wintern und den übrigen auch zufällig entstehen. Wie groß er ist und wie deutlich er sich vom Zufall abhebt, prüfen Sie mit statistischen Verfahren. Der Kurs führt dafür von den ersten Codezeilen in R bis zu Regression und maschinellem Lernen.
+
+Der Kurs begleitet die Masterveranstaltung „Methoden der Datenerhebung und Datenanalyse“ in der Geographie an der Universität zu Köln. Die Daten stammen direkt aus der Forschung. Die beiden Wetterstationen nördlich von Taltal betreibt der Kölner [Sonderforschungsbereich 1211 „Earth – Evolution at the dry limit“](https://sfb1211.uni-koeln.de/), und mit ihren Messungen arbeiten Sie in Kapitel 1.
+
+Programmierkenntnisse brauchen Sie nicht. Der Kurs steht außerdem allen offen, die Statistik mit R im Selbststudium lernen möchten.
+
+## So arbeiten Sie mit dem Kurs
+
+- Sie arbeiten mit R und RStudio. Im Computerraum sind beide und das Paket `tidyverse` installiert, am eigenen Rechner folgen Sie der [Anleitung zur Einrichtung](einrichtung.qmd).
+- Zu jedem Kapitel legen Sie in RStudio ein leeres Quarto-Notebook an. Am Ende enthält es Ihren Code, Ihre Ergebnisse und Ihre Deutung.
+- Tippen Sie den Code selbst, denn beim Tippen machen Sie die Fehler, an denen Sie R lernen.
+- Auf der Kursseite sehen Sie, wie der Code arbeitet, und prüfen Ihre Ergebnisse. Grafiken veranschaulichen die statistischen Konzepte. Der Code auf der Kursseite läuft in Ihrem Browser.
+- Versuchen Sie jede Aufgabe erst selbst und vergleichen Sie danach. Das gilt auch für KI-Werkzeuge. Wie Sie sie im Kurs einsetzen, steht in den [KI-Regeln](ki-regeln.qmd).
+
+Die Diskussionsfragen am Ende der Kapitel eignen sich auch für die Arbeit in der Gruppe.
+
+## Kapitel
+
+| Kapitel | Das lernen Sie |
+|---|---|
+| [1 Was misst eine Station?](kapitel-1.qmd) | RStudio und Notebook, Daten einlesen und filtern, Summe, Mittelwert und Median, erste Diagramme |
+| 2 Messfehler oder Extremereignis? *(in Arbeit)* | Daten aufbereiten und umformen, Streuung und Korrelation, Grafiken mit `ggplot2` |
+| 3 Sind Winterextreme bei El Niño stärker? *(in Arbeit)* | Lineare Regression |
+| 4 Wie sicher ist das? *(in Arbeit)* | Konfidenzintervalle und Tests, Bootstrap und Permutationstest |
+| 5 Erkennt ein Algorithmus Ereignistypen? *(in Arbeit)* | Maschinelles Lernen: Klassifikation, Kreuzvalidierung, Random Forest |
+
+Alle Methoden und Werkzeuge der einzelnen Kapitel stehen in der [Kursübersicht](uebersicht.qmd). Mehr zur Atacama und zu El Niño lesen Sie unter [Hintergrund](weiterfuehrend.qmd).
+
+## Daten
+
+- **Wetterstationen:** Hoffmeister, D. (2018): Meteorological and soil measurements of the permanent weather stations in the Atacama desert, Chile. CRC1211 Database. [doi:10.5880/CRC1211DB.1](https://doi.org/10.5880/CRC1211DB.1), CC BY-NC-SA 4.0. Werte der Stationen 31 und 32 aus dem [Datenportal](https://www.crc1211db.uni-koeln.de/), abgerufen am 16.12.2026 und für den Kurs zu Stunden- und Jahressummen zusammengefasst.
+- **Ereigniskatalog:** Matus, F. et al. (2026): Extreme precipitation events: a comprehensive catalog for northern Chile (17.5°S to 30.0°S). Earth System Science Data 18, 7861–7881. [doi:10.5194/essd-18-7861-2026](https://doi.org/10.5194/essd-18-7861-2026). Daten: Zenodo, Version vom 7.9.2026, [doi:10.5281/zenodo.22647467](https://doi.org/10.5281/zenodo.22647467), CC BY 4.0. Für den Kurs: der stärkste Tagesniederschlag jedes Winters (Juni bis August) von 1979 bis 2019 im Streifen 23,5° bis 27° Süd.
+
+## Literatur
+
+::: {#refs}
+:::
+
+Dennis Handy, Universität zu Köln. Kursmaterial unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), Daten unter den oben genannten Lizenzen.

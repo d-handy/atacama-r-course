@@ -26,7 +26,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -73,25 +127,29 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Suchen"
   }
 }</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../stil.css">
 </head>
 
-<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Zum Hauptinhalt springen</a>
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Zum Hauptinhalt springen</a>
 
 <div id="quarto-search-results"></div>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Methoden der Datenerhebung und Datenanalyse</h1>
+<p class="subtitle lead">Statistik mit R am Beispiel von El Niño und Niederschlag in der Atacama</p>
 </div>
 
 
@@ -108,11 +166,164 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Diese Seite ist im Aufbau.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<div id="fig-karte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-karte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="10" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 9;"><span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> land <span class="op">=</span> <span class="cf">await</span> <span class="fu">FileAttachment</span>(<span class="st">"/data/countries.geojson"</span>)<span class="op">.</span><span class="fu">json</span>()<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> places <span class="op">=</span> [</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Iquique"</span><span class="op">,</span> <span class="op">-</span><span class="fl">20.21</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.15</span>]<span class="op">,</span> [<span class="st">"Tocopilla"</span><span class="op">,</span> <span class="op">-</span><span class="fl">22.09</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.20</span>]<span class="op">,</span> [<span class="st">"Antofagasta"</span><span class="op">,</span> <span class="op">-</span><span class="fl">23.65</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.40</span>]<span class="op">,</span> [<span class="st">"Taltal"</span><span class="op">,</span> <span class="op">-</span><span class="fl">25.41</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.48</span>]<span class="op">,</span> [<span class="st">"Copiapó"</span><span class="op">,</span> <span class="op">-</span><span class="fl">27.37</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.33</span>]</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  ]<span class="op">.</span><span class="fu">map</span>(([name<span class="op">,</span> lat<span class="op">,</span> lon]) <span class="kw">=&gt;</span> ({name<span class="op">,</span> lat<span class="op">,</span> lon}))<span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="co">// CRC1211 stations 31 and 32, coordinates from the CRC1211DB weather data portal</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> stations <span class="op">=</span> [{<span class="dt">lat</span><span class="op">:</span> <span class="op">-</span><span class="fl">25.1151</span><span class="op">,</span> <span class="dt">lon</span><span class="op">:</span> <span class="op">-</span><span class="fl">70.458</span>}<span class="op">,</span> {<span class="dt">lat</span><span class="op">:</span> <span class="op">-</span><span class="fl">25.101</span><span class="op">,</span> <span class="dt">lon</span><span class="op">:</span> <span class="op">-</span><span class="fl">70.401</span>}]<span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ring <span class="op">=</span> [[<span class="op">-</span><span class="dv">74</span><span class="op">,</span> <span class="op">-</span><span class="fl">23.5</span>]<span class="op">,</span> [<span class="op">-</span><span class="dv">66</span><span class="op">,</span> <span class="op">-</span><span class="fl">23.5</span>]<span class="op">,</span> [<span class="op">-</span><span class="dv">66</span><span class="op">,</span> <span class="op">-</span><span class="dv">27</span>]<span class="op">,</span> [<span class="op">-</span><span class="dv">74</span><span class="op">,</span> <span class="op">-</span><span class="dv">27</span>]<span class="op">,</span> [<span class="op">-</span><span class="dv">74</span><span class="op">,</span> <span class="op">-</span><span class="fl">23.5</span>]]<span class="op">;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> band <span class="op">=</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"Polygon"</span><span class="op">,</span> <span class="dt">coordinates</span><span class="op">:</span> [ring]}<span class="op">;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (d3<span class="op">.</span><span class="fu">geoArea</span>(band) <span class="op">&gt;</span> <span class="dv">2</span> <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="cn">PI</span>) ring<span class="op">.</span><span class="fu">reverse</span>()<span class="op">;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> countries <span class="op">=</span> [[<span class="st">"BOLIVIEN"</span><span class="op">,</span> <span class="op">-</span><span class="fl">20.6</span><span class="op">,</span> <span class="op">-</span><span class="fl">67.2</span>]<span class="op">,</span> [<span class="st">"ARGENTINIEN"</span><span class="op">,</span> <span class="op">-</span><span class="fl">26.0</span><span class="op">,</span> <span class="op">-</span><span class="fl">66.9</span>]<span class="op">,</span> [<span class="st">"CHILE"</span><span class="op">,</span> <span class="op">-</span><span class="fl">27.9</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.0</span>]]<span class="op">;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="dt">width</span><span class="op">:</span> <span class="dv">300</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">470</span><span class="op">,</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ariaLabel</span><span class="op">:</span> <span class="st">"Karte Nordchiles mit Iquique, Tocopilla, Antofagasta, Taltal und Copiapó, den beiden Wetterstationen nördlich von Taltal und dem Streifen zwischen 23,5° und 27° Süd."</span><span class="op">,</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"12px"</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">background</span><span class="op">:</span> <span class="st">"white"</span>}<span class="op">,</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="dt">projection</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"mercator"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"MultiPoint"</span><span class="op">,</span> <span class="dt">coordinates</span><span class="op">:</span> [[<span class="op">-</span><span class="dv">74</span><span class="op">,</span> <span class="op">-</span><span class="fl">28.3</span>]<span class="op">,</span> [<span class="op">-</span><span class="dv">66</span><span class="op">,</span> <span class="op">-</span><span class="fl">19.6</span>]]}}<span class="op">,</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">frame</span>({<span class="dt">fill</span><span class="op">:</span> <span class="st">"#dfe9f2"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="kw">null</span>})<span class="op">,</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">geo</span>(land<span class="op">,</span> {<span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">properties</span><span class="op">.</span><span class="at">name</span> <span class="op">===</span> <span class="st">"Chile"</span> <span class="op">?</span> <span class="st">"#ffffff"</span> <span class="op">:</span> <span class="st">"#f3f1ec"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#8a8a8a"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">0.8</span>})<span class="op">,</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">geo</span>(band<span class="op">,</span> {<span class="dt">fill</span><span class="op">:</span> <span class="st">"#e8a33d"</span><span class="op">,</span> <span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.22</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#c07d16"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"4,3"</span>})<span class="op">,</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>([[<span class="st">"Untersuchungsgebiet"</span><span class="op">,</span> <span class="op">-</span><span class="fl">26.75</span><span class="op">,</span> <span class="op">-</span><span class="fl">67.0</span>]]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">2</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">1</span>]<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#8a5a10"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">11</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"middle"</span>})<span class="op">,</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>(countries<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">2</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">1</span>]<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#666666"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">10</span>})<span class="op">,</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>([[<span class="st">"Pazifik"</span><span class="op">,</span> <span class="op">-</span><span class="fl">22.0</span><span class="op">,</span> <span class="op">-</span><span class="fl">72.6</span>]]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">2</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">1</span>]<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#4a6178"</span><span class="op">,</span> <span class="dt">fontStyle</span><span class="op">:</span> <span class="st">"italic"</span>})<span class="op">,</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(places<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"lon"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"lat"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#1b62b5"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.5</span>})<span class="op">,</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>(places<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"lon"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"lat"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">"name"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="op">-</span><span class="dv">8</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="dv">600</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#dfe9f2"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#191919"</span>})<span class="op">,</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(stations<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"lon"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"lat"</span><span class="op">,</span> <span class="dt">symbol</span><span class="op">:</span> <span class="st">"triangle"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="fl">4.5</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#b8321f"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">1</span>})<span class="op">,</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>([[<span class="st">"Stationen"</span><span class="op">,</span> <span class="op">-</span><span class="fl">25.1</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.33</span>]]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">2</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">1</span>]<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="dv">600</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#b8321f"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span>})</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-karte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;1: Nordchile mit den Orten und Stationen dieser Seite. Kartengrundlage: Natural Earth.
+</figcaption>
+</figure>
+</div>
+</div></div><p>Die Atacama im Norden Chiles ist die trockenste Wüste außerhalb der Polargebiete. Trotzdem maß eine Wetterstation an ihrer Küste nördlich von Taltal vom 16. bis 18. August 2026 knapp 45 mm Regen. Eine zweite Station wenige Kilometer landeinwärts hatte in den sieben Jahren davor zusammen weniger gemessen. Der Sturm brachte Hagel und Schnee, weiter nördlich löste er in Iquique eine Schlammlawine und in Tocopilla Überschwemmungen aus <span class="citation" data-cites="dmc2026">(<a href="#ref-dmc2026" role="doc-biblioref">Dirección Meteorológica de Chile 2026</a>)</span>.</p>
+<p>Zur selben Zeit entwickelte sich im Pazifik ein sehr starker El Niño, nach einem der beiden gängigen Indizes der stärkste seit Beginn der Messreihe 1950 (<a href="../deutsch/weiterfuehrend.html#rekord">mehr dazu</a>) <span class="citation" data-cites="cpc2026">(<a href="#ref-cpc2026" role="doc-biblioref">NOAA Climate Prediction Center 2026</a>)</span>. Im Süden der Atacama bringen El-Niño-Winter im Mittel mehr Regen <span class="citation" data-cites="houston2006">(<a href="#ref-houston2006" role="doc-biblioref">Houston 2006</a>)</span>. Der El Niño hält noch an, und ob er diesen Sturm begünstigt hat, ist bisher nicht untersucht. Den Zusammenhang selbst könnte ohnehin kein einzelner Sturm zeigen, dafür müssen Sie viele Winter vergleichen.</p>
+<p>Regen kann in der Atacama zerstören und ein Naturwunder hervorbringen, manchmal am selben Küstenabschnitt. An der Ruta 1, der Küstenstraße zwischen Paposo und El Cobre nördlich der beiden Wetterstationen, wurden Schwemmfächer reaktiviert, vermutlich beim Sturm vom August. Sie spülten die Straße an vielen Stellen weg.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/kuestenstrasse.jpg" class="img-fluid figure-img" alt="Eine Küstenstraße in der Wüste ist auf breiter Fläche von Geröll und großen Felsblöcken bedeckt und ausgewaschen, im Hintergrund der Pazifik und ein intaktes Straßenstück."></p>
+<figcaption>Ruta 1 zwischen Paposo und El Cobre, Oktober 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0</figcaption>
+</figure>
+</div>
+<p>Am selben Küstenabschnitt blühte die Wüste. Sonst überleben dort nur vereinzelte, hoch spezialisierte Arten, die ihre Feuchtigkeit aus dem Küstennebel beziehen. Das desierto florido reicht normalerweise nach Norden nur bis Copiapó im Norte Chico, dem „Kleinen Norden“ Chiles, also bis in den Süden der Atacama. 2026 erstreckte es sich dagegen weit nach Norden bis zur Küstenstadt Iquique.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/desierto-florido.jpg" class="img-fluid figure-img" alt="Eine Person mit Messstange geht im Nebel über eine weite Fläche, die dicht mit kleinen blauvioletten Blüten bedeckt ist."></p>
+<figcaption>Desierto florido an der Ruta 1, Oktober 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0</figcaption>
+</figure>
+</div>
+<div class="frage">
+<p><strong>Forschungsfrage:</strong> Macht El Niño die Extremregen in der Atacama stärker, und hätte man von einem Sturm wie 2026 überrascht sein dürfen?</p>
+</div>
+<p>Halten Sie vorab in ein oder zwei Sätzen fest, welche Antwort Sie erwarten. Am Ende des Kurses können Sie sie mit dem Ergebnis vergleichen.</p>
+<p>Um die Frage mit Daten zu beantworten, muss sie messbar werden. Sie müssen festlegen, was als Extremregen zählt, wo gemessen wird und welche Jahre als El-Niño-Jahre gelten. Im Kurs lautet die Frage deshalb:</p>
+<div class="frage">
+<p><strong>Operationalisiert:</strong> Fällt der stärkste Tagesniederschlag eines Winters im Streifen zwischen 23,5° und 27° Süd, in dem Taltal liegt, in El-Niño-Wintern höher aus als in anderen Wintern? Und welchen Wert hätte man danach für einen El-Niño-Winter wie 2026 erwarten können?</p>
+</div>
+<p>Jede dieser Festlegungen kann das Ergebnis verändern. Welche Winter als El-Niño-Winter gelten, hängt zum Beispiel davon ab, welchen Index man verwendet (<a href="../deutsch/weiterfuehrend.html#rekord">mehr dazu</a>).</p>
+<p>Die Daten dafür sind 41 Winter von 1979 bis 2019 aus einem veröffentlichten Ereigniskatalog. Bei so wenigen Wintern kann ein Unterschied zwischen El-Niño-Wintern und den übrigen auch zufällig entstehen. Wie groß er ist und wie deutlich er sich vom Zufall abhebt, prüfen Sie mit statistischen Verfahren. Der Kurs führt dafür von den ersten Codezeilen in R bis zu Regression und maschinellem Lernen.</p>
+<p>Der Kurs begleitet die Masterveranstaltung „Methoden der Datenerhebung und Datenanalyse“ in der Geographie an der Universität zu Köln. Die Daten stammen direkt aus der Forschung. Die beiden Wetterstationen nördlich von Taltal betreibt der Kölner <a href="https://sfb1211.uni-koeln.de/">Sonderforschungsbereich 1211 „Earth – Evolution at the dry limit“</a>, und mit ihren Messungen arbeiten Sie in Kapitel 1.</p>
+<p>Programmierkenntnisse brauchen Sie nicht. Der Kurs steht außerdem allen offen, die Statistik mit R im Selbststudium lernen möchten.</p>
+<section id="so-arbeiten-sie-mit-dem-kurs" class="level2">
+<h2 class="anchored" data-anchor-id="so-arbeiten-sie-mit-dem-kurs">So arbeiten Sie mit dem Kurs</h2>
+<ul>
+<li>Sie arbeiten mit R und RStudio. Im Computerraum sind beide und das Paket <code>tidyverse</code> installiert, am eigenen Rechner folgen Sie der <a href="einrichtung.qmd">Anleitung zur Einrichtung</a>.</li>
+<li>Zu jedem Kapitel legen Sie in RStudio ein leeres Quarto-Notebook an. Am Ende enthält es Ihren Code, Ihre Ergebnisse und Ihre Deutung.</li>
+<li>Tippen Sie den Code selbst, denn beim Tippen machen Sie die Fehler, an denen Sie R lernen.</li>
+<li>Auf der Kursseite sehen Sie, wie der Code arbeitet, und prüfen Ihre Ergebnisse. Grafiken veranschaulichen die statistischen Konzepte. Der Code auf der Kursseite läuft in Ihrem Browser.</li>
+<li>Versuchen Sie jede Aufgabe erst selbst und vergleichen Sie danach. Das gilt auch für KI-Werkzeuge. Wie Sie sie im Kurs einsetzen, steht in den <a href="ki-regeln.qmd">KI-Regeln</a>.</li>
+</ul>
+<p>Die Diskussionsfragen am Ende der Kapitel eignen sich auch für die Arbeit in der Gruppe.</p>
+</section>
+<section id="kapitel" class="level2">
+<h2 class="anchored" data-anchor-id="kapitel">Kapitel</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Kapitel</th>
+<th>Das lernen Sie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="kapitel-1.qmd">1 Was misst eine Station?</a></td>
+<td>RStudio und Notebook, Daten einlesen und filtern, Summe, Mittelwert und Median, erste Diagramme</td>
+</tr>
+<tr class="even">
+<td>2 Messfehler oder Extremereignis? <em>(in Arbeit)</em></td>
+<td>Daten aufbereiten und umformen, Streuung und Korrelation, Grafiken mit <code>ggplot2</code></td>
+</tr>
+<tr class="odd">
+<td>3 Sind Winterextreme bei El Niño stärker? <em>(in Arbeit)</em></td>
+<td>Lineare Regression</td>
+</tr>
+<tr class="even">
+<td>4 Wie sicher ist das? <em>(in Arbeit)</em></td>
+<td>Konfidenzintervalle und Tests, Bootstrap und Permutationstest</td>
+</tr>
+<tr class="odd">
+<td>5 Erkennt ein Algorithmus Ereignistypen? <em>(in Arbeit)</em></td>
+<td>Maschinelles Lernen: Klassifikation, Kreuzvalidierung, Random Forest</td>
+</tr>
+</tbody>
+</table>
+<p>Alle Methoden und Werkzeuge der einzelnen Kapitel stehen in der <a href="../deutsch/uebersicht.html">Kursübersicht</a>. Mehr zur Atacama und zu El Niño lesen Sie unter <a href="../deutsch/weiterfuehrend.html">Hintergrund</a>.</p>
+</section>
+<section id="daten" class="level2">
+<h2 class="anchored" data-anchor-id="daten">Daten</h2>
+<ul>
+<li><strong>Wetterstationen:</strong> Hoffmeister, D. (2018): Meteorological and soil measurements of the permanent weather stations in the Atacama desert, Chile. CRC1211 Database. <a href="https://doi.org/10.5880/CRC1211DB.1">doi:10.5880/CRC1211DB.1</a>, CC BY-NC-SA 4.0. Werte der Stationen 31 und 32 aus dem <a href="https://www.crc1211db.uni-koeln.de/">Datenportal</a>, abgerufen am 16.12.2026 und für den Kurs zu Stunden- und Jahressummen zusammengefasst.</li>
+<li><strong>Ereigniskatalog:</strong> Matus, F. et al.&nbsp;(2026): Extreme precipitation events: a comprehensive catalog for northern Chile (17.5°S to 30.0°S). Earth System Science Data 18, 7861–7881. <a href="https://doi.org/10.5194/essd-18-7861-2026">doi:10.5194/essd-18-7861-2026</a>. Daten: Zenodo, Version vom 7.9.2026, <a href="https://doi.org/10.5281/zenodo.22647467">doi:10.5281/zenodo.22647467</a>, CC BY 4.0. Für den Kurs: der stärkste Tagesniederschlag jedes Winters (Juni bis August) von 1979 bis 2019 im Streifen 23,5° bis 27° Süd.</li>
+</ul>
+</section>
+<section id="literatur" class="level2">
+<h2 class="anchored" data-anchor-id="literatur">Literatur</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-dmc2026" class="csl-entry" role="listitem">
+Dirección Meteorológica de Chile. 2026. <em>Lluvias históricas en el Norte Grande de Chile. El Clima Hoy, 21 de agosto de 2026</em>. <a href="https://climatologia.meteochile.gob.cl">https://climatologia.meteochile.gob.cl</a>.
+</div>
+<div id="ref-houston2006" class="csl-entry" role="listitem">
+Houston, John. 2006. <span>„Variability of precipitation in the Atacama Desert: its causes and hydrological impact“</span>. <em>International Journal of Climatology</em> 26 (15): 2181–98. <a href="https://doi.org/10.1002/joc.1359">https://doi.org/10.1002/joc.1359</a>.
+</div>
+<div id="ref-cpc2026" class="csl-entry" role="listitem">
+NOAA Climate Prediction Center. 2026. <em>ONI and RONI index tables</em>. <a href="https://www.cpc.ncep.noaa.gov/data/indices/">https://www.cpc.ncep.noaa.gov/data/indices/</a>.
+</div>
+</div>
+<p>Dennis Handy, Universität zu Köln. Kursmaterial unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, Daten unter den oben genannten Lizenzen.</p>
 
 
+</section>
 
 </main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgY29uc3QgbGFuZCA9IGF3YWl0IEZpbGVBdHRhY2htZW50KFwiL2RhdGEvY291bnRyaWVzLmdlb2pzb25cIikuanNvbigpO1xuICBjb25zdCBwbGFjZXMgPSBbXG4gICAgW1wiSXF1aXF1ZVwiLCAtMjAuMjEsIC03MC4xNV0sIFtcIlRvY29waWxsYVwiLCAtMjIuMDksIC03MC4yMF0sIFtcIkFudG9mYWdhc3RhXCIsIC0yMy42NSwgLTcwLjQwXSwgW1wiVGFsdGFsXCIsIC0yNS40MSwgLTcwLjQ4XSwgW1wiQ29waWFww7NcIiwgLTI3LjM3LCAtNzAuMzNdXG4gIF0ubWFwKChbbmFtZSwgbGF0LCBsb25dKSA9PiAoe25hbWUsIGxhdCwgbG9ufSkpO1xuICAvLyBDUkMxMjExIHN0YXRpb25zIDMxIGFuZCAzMiwgY29vcmRpbmF0ZXMgZnJvbSB0aGUgQ1JDMTIxMURCIHdlYXRoZXIgZGF0YSBwb3J0YWxcbiAgY29uc3Qgc3RhdGlvbnMgPSBbe2xhdDogLTI1LjExNTEsIGxvbjogLTcwLjQ1OH0sIHtsYXQ6IC0yNS4xMDEsIGxvbjogLTcwLjQwMX1dO1xuICBjb25zdCByaW5nID0gW1stNzQsIC0yMy41XSwgWy02NiwgLTIzLjVdLCBbLTY2LCAtMjddLCBbLTc0LCAtMjddLCBbLTc0LCAtMjMuNV1dO1xuICBjb25zdCBiYW5kID0ge3R5cGU6IFwiUG9seWdvblwiLCBjb29yZGluYXRlczogW3JpbmddfTtcbiAgaWYgKGQzLmdlb0FyZWEoYmFuZCkgPiAyICogTWF0aC5QSSkgcmluZy5yZXZlcnNlKCk7XG4gIGNvbnN0IGNvdW50cmllcyA9IFtbXCJCT0xJVklFTlwiLCAtMjAuNiwgLTY3LjJdLCBbXCJBUkdFTlRJTklFTlwiLCAtMjYuMCwgLTY2LjldLCBbXCJDSElMRVwiLCAtMjcuOSwgLTcwLjBdXTtcbiAgcmV0dXJuIFBsb3QucGxvdCh7XG4gICAgd2lkdGg6IDMwMCwgaGVpZ2h0OiA0NzAsXG4gICAgYXJpYUxhYmVsOiBcIkthcnRlIE5vcmRjaGlsZXMgbWl0IElxdWlxdWUsIFRvY29waWxsYSwgQW50b2ZhZ2FzdGEsIFRhbHRhbCB1bmQgQ29waWFww7MsIGRlbiBiZWlkZW4gV2V0dGVyc3RhdGlvbmVuIG7DtnJkbGljaCB2b24gVGFsdGFsIHVuZCBkZW0gU3RyZWlmZW4gendpc2NoZW4gMjMsNcKwIHVuZCAyN8KwIFPDvGQuXCIsXG4gICAgc3R5bGU6IHtmb250U2l6ZTogXCIxMnB4XCIsIGNvbG9yOiBcIiMxOTE5MTlcIiwgYmFja2dyb3VuZDogXCJ3aGl0ZVwifSxcbiAgICBwcm9qZWN0aW9uOiB7dHlwZTogXCJtZXJjYXRvclwiLCBkb21haW46IHt0eXBlOiBcIk11bHRpUG9pbnRcIiwgY29vcmRpbmF0ZXM6IFtbLTc0LCAtMjguM10sIFstNjYsIC0xOS42XV19fSxcbiAgICBtYXJrczogW1xuICAgICAgUGxvdC5mcmFtZSh7ZmlsbDogXCIjZGZlOWYyXCIsIHN0cm9rZTogbnVsbH0pLFxuICAgICAgUGxvdC5nZW8obGFuZCwge2ZpbGw6IGQgPT4gZC5wcm9wZXJ0aWVzLm5hbWUgPT09IFwiQ2hpbGVcIiA/IFwiI2ZmZmZmZlwiIDogXCIjZjNmMWVjXCIsIHN0cm9rZTogXCIjOGE4YThhXCIsIHN0cm9rZVdpZHRoOiAwLjh9KSxcbiAgICAgIFBsb3QuZ2VvKGJhbmQsIHtmaWxsOiBcIiNlOGEzM2RcIiwgZmlsbE9wYWNpdHk6IDAuMjIsIHN0cm9rZTogXCIjYzA3ZDE2XCIsIHN0cm9rZURhc2hhcnJheTogXCI0LDNcIn0pLFxuICAgICAgUGxvdC50ZXh0KFtbXCJVbnRlcnN1Y2h1bmdzZ2ViaWV0XCIsIC0yNi43NSwgLTY3LjBdXSwge3g6IGQgPT4gZFsyXSwgeTogZCA9PiBkWzFdLCB0ZXh0OiBkID0+IGRbMF0sIGZpbGw6IFwiIzhhNWExMFwiLCBmb250U2l6ZTogMTEsIHRleHRBbmNob3I6IFwibWlkZGxlXCJ9KSxcbiAgICAgIFBsb3QudGV4dChjb3VudHJpZXMsIHt4OiBkID0+IGRbMl0sIHk6IGQgPT4gZFsxXSwgdGV4dDogZCA9PiBkWzBdLCBmaWxsOiBcIiM2NjY2NjZcIiwgZm9udFNpemU6IDEwfSksXG4gICAgICBQbG90LnRleHQoW1tcIlBhemlmaWtcIiwgLTIyLjAsIC03Mi42XV0sIHt4OiBkID0+IGRbMl0sIHk6IGQgPT4gZFsxXSwgdGV4dDogZCA9PiBkWzBdLCBmaWxsOiBcIiM0YTYxNzhcIiwgZm9udFN0eWxlOiBcIml0YWxpY1wifSksXG4gICAgICBQbG90LmRvdChwbGFjZXMsIHt4OiBcImxvblwiLCB5OiBcImxhdFwiLCByOiA0LCBmaWxsOiBcIiMxYjYyYjVcIiwgc3Ryb2tlOiBcIndoaXRlXCIsIHN0cm9rZVdpZHRoOiAxLjV9KSxcbiAgICAgIFBsb3QudGV4dChwbGFjZXMsIHt4OiBcImxvblwiLCB5OiBcImxhdFwiLCB0ZXh0OiBcIm5hbWVcIiwgZHg6IC04LCB0ZXh0QW5jaG9yOiBcImVuZFwiLCBmb250V2VpZ2h0OiA2MDAsIHN0cm9rZTogXCIjZGZlOWYyXCIsIHN0cm9rZVdpZHRoOiA0LCBmaWxsOiBcIiMxOTE5MTlcIn0pLFxuICAgICAgUGxvdC5kb3Qoc3RhdGlvbnMsIHt4OiBcImxvblwiLCB5OiBcImxhdFwiLCBzeW1ib2w6IFwidHJpYW5nbGVcIiwgcjogNC41LCBmaWxsOiBcIiNiODMyMWZcIiwgc3Ryb2tlOiBcIndoaXRlXCIsIHN0cm9rZVdpZHRoOiAxfSksXG4gICAgICBQbG90LnRleHQoW1tcIlN0YXRpb25lblwiLCAtMjUuMSwgLTcwLjMzXV0sIHt4OiBkID0+IGRbMl0sIHk6IGQgPT4gZFsxXSwgdGV4dDogZCA9PiBkWzBdLCBkeDogNiwgdGV4dEFuY2hvcjogXCJzdGFydFwiLCBmb250V2VpZ2h0OiA2MDAsIGZpbGw6IFwiI2I4MzIxZlwiLCBzdHJva2U6IFwid2hpdGVcIiwgc3Ryb2tlV2lkdGg6IDN9KVxuICAgIF1cbiAgfSk7XG59XG4ifV19
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../deutsch";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

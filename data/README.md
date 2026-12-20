@@ -1,8 +1,8 @@
 # Data
 
-The files in this folder are derived from two public data sets. Neither source file is redistributed unchanged. Each entry below names the source, its licence and the changes made.
+The files in this folder are derived from three public data sets. Neither source file is redistributed unchanged. Each entry below names the source, its licence and the changes made.
 
-All source data were retrieved on 16 December 2026.
+The station data and the event catalogue were retrieved on 16 December 2026, the map data on 20 December 2026.
 
 ## Weather station data
 
@@ -50,3 +50,15 @@ One catalogue event per austral winter (June to August) from 1979 to 2019 for la
 | `rain_mm` | Precipitation of the event, in mm, as given in the catalogue |
 
 Changes: the catalogue was filtered to band LB2 and season JJA. The year was extracted from the event date, and the precipitation column was renamed. All other columns were dropped.
+
+## Map
+
+**Source:** Natural Earth, Admin 0 – Countries, scale 1:50m, release v5.1.2. [naturalearthdata.com](https://www.naturalearthdata.com/)
+
+**Licence:** public domain
+
+### `countries.geojson`
+
+Outlines of Chile, Peru, Bolivia and Argentina for the map on the course start page.
+
+Changes: all other countries were dropped, only the English and German country names were kept as attributes, and coordinates were rounded to three decimal places. The script `data-raw/prepare_map.R` builds the file.

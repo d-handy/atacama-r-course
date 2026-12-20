@@ -1,6 +1,7 @@
 project:
   output-dir: docs/de
   render:
+    - deutsch/index.qmd
     - deutsch/*.qmd
 
 lang: de
