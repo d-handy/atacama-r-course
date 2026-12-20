@@ -1,0 +1,46 @@
+---
+title: "Uso de la IA"
+subtitle: "Recomendaciones para aprender con herramientas de IA"
+toc: false
+---
+
+Las herramientas de IA como ChatGPT, Copilot, Claude o Gemini escriben código R utilizable. Sin embargo, si el código calcula lo correcto solo podrá reconocerlo si usted mismo ha escrito y leído código. Esta página recomienda cómo usar la IA al trabajar los capítulos. Si cursa el curso en el marco de una asignatura, para las evaluaciones rigen las disposiciones de esa asignatura.
+
+::: {.frage}
+**Intente primero resolver cada tarea por su cuenta. Adopte solo código que pueda explicar línea por línea.**
+:::
+
+## Primero usted, después con IA
+
+Escriba primero usted mismo el código de una tarea, aunque no funcione a la primera. Si se queda atascado, pida que le expliquen el mensaje de error o la función y corrija después el código usted mismo. Si una IA le propone código, ejecútelo y revíselo línea por línea antes de adoptarlo. Necesitará esta práctica en cuanto, en sus propios análisis, tenga que revisar código escrito por una IA.
+
+## Lo que ayuda a aprender
+
+- pedir que le expliquen un mensaje de error y corregir después el código usted mismo
+- pedir que le expliquen una función de R, una sección de código o un concepto estadístico, de preferencia con un ejemplo que no tenga nada que ver con la tarea
+- pedir que critiquen o simplifiquen su propia solución, que ya funciona
+- preguntar por métodos o representaciones adecuados y decidir y justificar usted mismo cuáles utiliza
+- pedir que revisen la ortografía y la gramática de oraciones individuales
+
+## Lo que cuesta aprendizaje
+
+- pegar la tarea y adoptar la respuesta
+- repetir «No funciona, arréglalo» hasta que algo funcione. A menudo queda código que calcula mal sin mostrar ningún mensaje de error.
+- pedir que formulen la interpretación de los resultados. Las oraciones debajo de sus resultados las escribe usted mismo, aunque antes una IA le haya explicado el código.
+- subir los datos a una herramienta de IA y adoptar números o gráficos de allí. Cada resultado debe provenir del código de su notebook; de lo contrario, nadie puede volver a calcularlo.
+
+## A qué debe prestar atención
+
+Las herramientas de IA suelen responder de manera convincente y, aun así, equivocada. Inventan funciones y argumentos, proponen algunos obsoletos o hacen afirmaciones estadísticas falsas. Por eso, ejecute el código propuesto y compruebe si el número de filas es correcto y si algunos valores concretos coinciden con los datos. Si algo no cuadra, ejecute el código paso a paso. En caso de duda, prevalecen los capítulos y la ayuda de R, por ejemplo `?read_csv`.
+
+Limítese a los paquetes del curso, es decir, al tidyverse. La IA suele proponer otros paquetes, y el código de esos paquetes no puede contrastarlo con los capítulos.
+
+No introduzca datos personales en herramientas de IA, por ejemplo nombres o números de matrícula.
+
+## Declarar el uso de IA
+
+Deje constancia en el notebook de dónde ha utilizado IA. Así, usted y otras personas podrán reconstruir más adelante de dónde proviene cada parte del código.
+
+- Al comienzo del notebook, indique en un breve párrafo las herramientas de IA, con su versión o modelo, en la medida en que los conozca.
+- Marque los chunks cuyo código proviene en lo esencial de una IA con un comentario, por ejemplo `# asistido por IA`, y anote además cómo comprobó el resultado.
+- Agregue al final un chunk con `sessionInfo()`. Este deja constancia de con qué versión de R y con qué versiones de los paquetes se obtuvieron sus resultados.

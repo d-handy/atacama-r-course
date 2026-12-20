@@ -164,6 +164,10 @@ div.csl-indent {
     <a class="nav-link active" href="../deutsch/kapitel-1.html" aria-current="page"> 
 <span class="menu-text">Kapitel 1</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../deutsch/kapitel-2.html"> 
+<span class="menu-text">Kapitel 2</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-weiterführendes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Weiterführendes</span>
@@ -285,17 +289,26 @@ div.csl-indent {
 <p>Vom 16. bis 18. August 2026 zog ein Sturm über die Küste nördlich von Taltal. Zwei Wetterstationen zeichneten ihn auf. Die Station Quebrada Matancilla, rund 6 km landeinwärts, maß in den sieben Jahren davor höchstens 12,2 mm im Jahr, meist nur wenige Millimeter. In den drei Sturmtagen fielen dort 18,0 mm. Die Station Caleta Sur de Punta Grande direkt an der Küste maß in denselben Tagen 44,7 mm. Ihre Jahressummen seit 2019 reichen von 5 bis 40 mm, doch in mehreren Jahren fehlt ein Drittel der Messwerte, für 2024 fehlen sie ganz. Mit den Messungen der Küstenstation lernen Sie in diesem Kapitel R kennen.</p>
 <div class="viz">
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="41" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 40;"><span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>ts <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="at">documentElement</span><span class="op">.</span><span class="at">lang</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"de"</span>) <span class="op">?</span> ({</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="dt">locale</span><span class="op">:</span> <span class="st">"de-DE"</span><span class="op">,</span> <span class="dt">coast</span><span class="op">:</span> <span class="st">"Küste (Caleta Sur de Punta Grande)"</span><span class="op">,</span> <span class="dt">inland</span><span class="op">:</span> <span class="st">"Landeinwärts (Quebrada Matancilla)"</span><span class="op">,</span> <span class="dt">coastShort</span><span class="op">:</span> <span class="st">"Küste"</span><span class="op">,</span> <span class="dt">inlandShort</span><span class="op">:</span> <span class="st">"Landeinwärts"</span><span class="op">,</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="dt">storm</span><span class="op">:</span> <span class="st">"Sturm"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"Niederschlag (mm)"</span><span class="op">,</span> <span class="dt">none</span><span class="op">:</span> <span class="st">"keine Daten"</span><span class="op">,</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="dt">tip</span><span class="op">:</span> (d<span class="op">,</span> f) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> <span class="vs">`Sturm 16.–18.8.2026: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm`</span> <span class="op">:</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: keine Messwerte`</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm, </span><span class="sc">${</span>d<span class="op">.</span><span class="at">valid</span><span class="sc">}</span><span class="vs"> % der Messwerte vorhanden`</span><span class="op">,</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria</span><span class="op">:</span> <span class="st">"Säulendiagramm in zwei Feldern. Links die Küstenstation: Jahressummen 2019 bis 2025 zwischen 4,6 und 40,1 mm, 2024 ohne Daten, der Sturm brachte 44,7 mm. Rechts die Station landeinwärts: Jahressummen zwischen 2,6 und 12,2 mm, der Sturm brachte 18,0 mm."</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>}) <span class="op">:</span> ({</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="dt">locale</span><span class="op">:</span> <span class="st">"en-GB"</span><span class="op">,</span> <span class="dt">coast</span><span class="op">:</span> <span class="st">"Coast (Caleta Sur de Punta Grande)"</span><span class="op">,</span> <span class="dt">inland</span><span class="op">:</span> <span class="st">"Inland (Quebrada Matancilla)"</span><span class="op">,</span> <span class="dt">coastShort</span><span class="op">:</span> <span class="st">"Coast"</span><span class="op">,</span> <span class="dt">inlandShort</span><span class="op">:</span> <span class="st">"Inland"</span><span class="op">,</span></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  <span class="dt">storm</span><span class="op">:</span> <span class="st">"Storm"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"Rainfall (mm)"</span><span class="op">,</span> <span class="dt">none</span><span class="op">:</span> <span class="st">"no data"</span><span class="op">,</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="dt">tip</span><span class="op">:</span> (d<span class="op">,</span> f) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> <span class="vs">`Storm 16–18 Aug 2026: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm`</span> <span class="op">:</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: no record`</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm, </span><span class="sc">${</span>d<span class="op">.</span><span class="at">valid</span><span class="sc">}</span><span class="vs">% of values present`</span><span class="op">,</span></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria</span><span class="op">:</span> <span class="st">"Bar chart in two panels. Left, the coastal station: annual totals 2019 to 2025 between 4.6 and 40.1 mm, no data for 2024, 44.7 mm in the storm. Right, the inland station: annual totals between 2.6 and 12.2 mm, 18.0 mm in the storm."</span></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
+<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="41" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 40;"><span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>ts <span class="op">=</span> ({</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a> <span class="dt">de</span><span class="op">:</span> {</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="dt">locale</span><span class="op">:</span> <span class="st">"de-DE"</span><span class="op">,</span> <span class="dt">coast</span><span class="op">:</span> <span class="st">"Küste (Caleta Sur de Punta Grande)"</span><span class="op">,</span> <span class="dt">inland</span><span class="op">:</span> <span class="st">"Landeinwärts (Quebrada Matancilla)"</span><span class="op">,</span> <span class="dt">coastShort</span><span class="op">:</span> <span class="st">"Küste"</span><span class="op">,</span> <span class="dt">inlandShort</span><span class="op">:</span> <span class="st">"Landeinwärts"</span><span class="op">,</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="dt">storm</span><span class="op">:</span> <span class="st">"Sturm"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"Niederschlag (mm)"</span><span class="op">,</span> <span class="dt">none</span><span class="op">:</span> <span class="st">"keine Daten"</span><span class="op">,</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="dt">tip</span><span class="op">:</span> (d<span class="op">,</span> f) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> <span class="vs">`Sturm 16.–18.8.2026: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm`</span> <span class="op">:</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: keine Messwerte`</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm, </span><span class="sc">${</span>d<span class="op">.</span><span class="at">valid</span><span class="sc">}</span><span class="vs"> % der Messwerte vorhanden`</span><span class="op">,</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria</span><span class="op">:</span> <span class="st">"Säulendiagramm in zwei Feldern. Links die Küstenstation: Jahressummen 2019 bis 2025 zwischen 4,6 und 40,1 mm, 2024 ohne Daten, der Sturm brachte 44,7 mm. Rechts die Station landeinwärts: Jahressummen zwischen 2,6 und 12,2 mm, der Sturm brachte 18,0 mm."</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a> }<span class="op">,</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a> <span class="dt">en</span><span class="op">:</span> {</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="dt">locale</span><span class="op">:</span> <span class="st">"en-GB"</span><span class="op">,</span> <span class="dt">coast</span><span class="op">:</span> <span class="st">"Coast (Caleta Sur de Punta Grande)"</span><span class="op">,</span> <span class="dt">inland</span><span class="op">:</span> <span class="st">"Inland (Quebrada Matancilla)"</span><span class="op">,</span> <span class="dt">coastShort</span><span class="op">:</span> <span class="st">"Coast"</span><span class="op">,</span> <span class="dt">inlandShort</span><span class="op">:</span> <span class="st">"Inland"</span><span class="op">,</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  <span class="dt">storm</span><span class="op">:</span> <span class="st">"Storm"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"Rainfall (mm)"</span><span class="op">,</span> <span class="dt">none</span><span class="op">:</span> <span class="st">"no data"</span><span class="op">,</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>  <span class="dt">tip</span><span class="op">:</span> (d<span class="op">,</span> f) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> <span class="vs">`Storm 16–18 Aug 2026: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm`</span> <span class="op">:</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: no record`</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm, </span><span class="sc">${</span>d<span class="op">.</span><span class="at">valid</span><span class="sc">}</span><span class="vs">% of values present`</span><span class="op">,</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria</span><span class="op">:</span> <span class="st">"Bar chart in two panels. Left, the coastal station: annual totals 2019 to 2025 between 4.6 and 40.1 mm, no data for 2024, 44.7 mm in the storm. Right, the inland station: annual totals between 2.6 and 12.2 mm, 18.0 mm in the storm."</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a> }<span class="op">,</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a> <span class="dt">es</span><span class="op">:</span> {</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  <span class="dt">locale</span><span class="op">:</span> <span class="st">"es-CL"</span><span class="op">,</span> <span class="dt">coast</span><span class="op">:</span> <span class="st">"Costa (Caleta Sur de Punta Grande)"</span><span class="op">,</span> <span class="dt">inland</span><span class="op">:</span> <span class="st">"Interior (Quebrada Matancilla)"</span><span class="op">,</span> <span class="dt">coastShort</span><span class="op">:</span> <span class="st">"Costa"</span><span class="op">,</span> <span class="dt">inlandShort</span><span class="op">:</span> <span class="st">"Interior"</span><span class="op">,</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>  <span class="dt">storm</span><span class="op">:</span> <span class="st">"Tormenta"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"Precipitación (mm)"</span><span class="op">,</span> <span class="dt">none</span><span class="op">:</span> <span class="st">"sin datos"</span><span class="op">,</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>  <span class="dt">tip</span><span class="op">:</span> (d<span class="op">,</span> f) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> <span class="vs">`Tormenta del 16 al 18 de agosto de 2026: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm`</span> <span class="op">:</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: sin registros`</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span><span class="fu">f</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm, </span><span class="sc">${</span>d<span class="op">.</span><span class="at">valid</span><span class="sc">}</span><span class="vs"> % de los valores disponibles`</span><span class="op">,</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria</span><span class="op">:</span> <span class="st">"Gráfico de barras en dos paneles. A la izquierda, la estación costera: totales anuales de 2019 a 2025 entre 4,6 y 40,1 mm, sin datos para 2024; la tormenta aportó 44,7 mm. A la derecha, la estación del interior: totales anuales entre 2,6 y 12,2 mm; la tormenta aportó 18,0 mm."</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a> }</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>})[<span class="bu">document</span><span class="op">.</span><span class="at">documentElement</span><span class="op">.</span><span class="at">lang</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">2</span>)]</span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-1" data-nodetype="declaration">
 
@@ -303,7 +316,7 @@ div.csl-indent {
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="56" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 55;"><span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>stationWidth <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">320</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">720</span><span class="op">,</span> width <span class="op">-</span> <span class="dv">40</span>))</span></code></pre></div>
+<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="65" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 64;"><span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>stationWidth <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">320</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">720</span><span class="op">,</span> width <span class="op">-</span> <span class="dv">40</span>))</span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="declaration">
 
@@ -311,35 +324,35 @@ div.csl-indent {
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="61" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 60;"><span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> stationWidth<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">300</span><span class="op">,</span></span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">55</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">40</span><span class="op">,</span> <span class="dt">marginTop</span><span class="op">:</span> <span class="dv">28</span><span class="op">,</span></span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>  <span class="dt">ariaLabel</span><span class="op">:</span> ts<span class="op">.</span><span class="at">aria</span><span class="op">,</span></span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>  <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"13px"</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">background</span><span class="op">:</span> <span class="st">"white"</span>}<span class="op">,</span></span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>  <span class="dt">fx</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="st">"coast"</span><span class="op">,</span> <span class="st">"inland"</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">padding</span><span class="op">:</span> <span class="fl">0.12</span><span class="op">,</span></span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>       <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> stationWidth <span class="op">&lt;</span> <span class="dv">600</span> <span class="op">?</span> ts[d <span class="op">+</span> <span class="st">"Short"</span>] <span class="op">:</span> ts[d]}<span class="op">,</span></span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">...</span>d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">2019</span><span class="op">,</span> <span class="dv">2026</span>)<span class="op">.</span><span class="fu">map</span>(<span class="bu">String</span>)<span class="op">,</span> <span class="st">"gap"</span><span class="op">,</span> <span class="st">"storm"</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">padding</span><span class="op">:</span> <span class="fl">0.15</span><span class="op">,</span></span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>      <span class="dt">tickSize</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> d <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> ts<span class="op">.</span><span class="at">storm</span> <span class="op">:</span> d <span class="op">===</span> <span class="st">"gap"</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="vs">`’</span><span class="sc">${</span>d<span class="op">.</span><span class="fu">slice</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">`</span>}<span class="op">,</span></span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">50</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> ts<span class="op">.</span><span class="at">y</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">labelOffset</span><span class="op">:</span> <span class="dv">42</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">5</span>}<span class="op">,</span></span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">barY</span>(stationBars<span class="op">,</span> {</span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fx</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"rain_mm"</span><span class="op">,</span></span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> <span class="st">"#257de0"</span> <span class="op">:</span> d<span class="op">.</span><span class="at">valid</span> <span class="op">&lt;</span> <span class="dv">95</span> <span class="op">?</span> <span class="st">"#e3e3e3"</span> <span class="op">:</span> <span class="st">"#b5b5b5"</span><span class="op">,</span></span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>      <span class="dt">stroke</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">!==</span> <span class="st">"storm"</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">valid</span> <span class="op">&lt;</span> <span class="dv">95</span> <span class="op">?</span> <span class="st">"#8c8c8c"</span> <span class="op">:</span> <span class="st">"none"</span><span class="op">,</span></span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>      <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"3 2"</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> ts<span class="op">.</span><span class="fu">tip</span>(d<span class="op">,</span> fmtS)</span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(stationBars<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">!==</span> <span class="st">"storm"</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">!=</span> <span class="kw">null</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">valid</span> <span class="op">&lt;</span> <span class="dv">95</span>)<span class="op">,</span> {</span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fx</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"rain_mm"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">valid</span><span class="sc">}</span><span class="vs"> %`</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">7</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#5c5c5c"</span></span>
-<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(stationBars<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">==</span> <span class="kw">null</span>)<span class="op">,</span> {</span>
-<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fx</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> () <span class="kw">=&gt;</span> ts<span class="op">.</span><span class="at">none</span><span class="op">,</span> <span class="dt">rotate</span><span class="op">:</span> <span class="op">-</span><span class="dv">90</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="op">-</span><span class="dv">4</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#5c5c5c"</span></span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
-<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(stationBars<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span>)<span class="op">,</span> {</span>
-<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fx</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"rain_mm"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="fu">fmtS</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">7</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="st">"bold"</span></span>
+<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="70" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 69;"><span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> stationWidth<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">300</span><span class="op">,</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">55</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">40</span><span class="op">,</span> <span class="dt">marginTop</span><span class="op">:</span> <span class="dv">28</span><span class="op">,</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>  <span class="dt">ariaLabel</span><span class="op">:</span> ts<span class="op">.</span><span class="at">aria</span><span class="op">,</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>  <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"13px"</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">background</span><span class="op">:</span> <span class="st">"white"</span>}<span class="op">,</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>  <span class="dt">fx</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="st">"coast"</span><span class="op">,</span> <span class="st">"inland"</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">padding</span><span class="op">:</span> <span class="fl">0.12</span><span class="op">,</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>       <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> stationWidth <span class="op">&lt;</span> <span class="dv">600</span> <span class="op">?</span> ts[d <span class="op">+</span> <span class="st">"Short"</span>] <span class="op">:</span> ts[d]}<span class="op">,</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">...</span>d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">2019</span><span class="op">,</span> <span class="dv">2026</span>)<span class="op">.</span><span class="fu">map</span>(<span class="bu">String</span>)<span class="op">,</span> <span class="st">"gap"</span><span class="op">,</span> <span class="st">"storm"</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">padding</span><span class="op">:</span> <span class="fl">0.15</span><span class="op">,</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>      <span class="dt">tickSize</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> d <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> ts<span class="op">.</span><span class="at">storm</span> <span class="op">:</span> d <span class="op">===</span> <span class="st">"gap"</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="vs">`’</span><span class="sc">${</span>d<span class="op">.</span><span class="fu">slice</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">`</span>}<span class="op">,</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">50</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> ts<span class="op">.</span><span class="at">y</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">labelOffset</span><span class="op">:</span> <span class="dv">42</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">5</span>}<span class="op">,</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">barY</span>(stationBars<span class="op">,</span> {</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fx</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"rain_mm"</span><span class="op">,</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span> <span class="op">?</span> <span class="st">"#257de0"</span> <span class="op">:</span> d<span class="op">.</span><span class="at">valid</span> <span class="op">&lt;</span> <span class="dv">95</span> <span class="op">?</span> <span class="st">"#e3e3e3"</span> <span class="op">:</span> <span class="st">"#b5b5b5"</span><span class="op">,</span></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>      <span class="dt">stroke</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">!==</span> <span class="st">"storm"</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">valid</span> <span class="op">&lt;</span> <span class="dv">95</span> <span class="op">?</span> <span class="st">"#8c8c8c"</span> <span class="op">:</span> <span class="st">"none"</span><span class="op">,</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>      <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"3 2"</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> ts<span class="op">.</span><span class="fu">tip</span>(d<span class="op">,</span> fmtS)</span>
 <span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#191919"</span>})</span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>  ]</span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(stationBars<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">!==</span> <span class="st">"storm"</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">!=</span> <span class="kw">null</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">valid</span> <span class="op">&lt;</span> <span class="dv">95</span>)<span class="op">,</span> {</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fx</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"rain_mm"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">valid</span><span class="sc">}</span><span class="vs"> %`</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">7</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#5c5c5c"</span></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(stationBars<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">==</span> <span class="kw">null</span>)<span class="op">,</span> {</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fx</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> () <span class="kw">=&gt;</span> ts<span class="op">.</span><span class="at">none</span><span class="op">,</span> <span class="dt">rotate</span><span class="op">:</span> <span class="op">-</span><span class="dv">90</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="op">-</span><span class="dv">4</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#5c5c5c"</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(stationBars<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span> <span class="op">===</span> <span class="st">"storm"</span>)<span class="op">,</span> {</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fx</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"rain_mm"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="fu">fmtS</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">7</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="st">"bold"</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>    })<span class="op">,</span></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#191919"</span>})</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-3" data-nodetype="expression">
 
@@ -347,16 +360,16 @@ div.csl-indent {
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="95" data-source-offset="-0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 94;"><span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>fmtS <span class="op">=</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="fu">toLocaleString</span>(ts<span class="op">.</span><span class="at">locale</span><span class="op">,</span> {<span class="dt">minimumFractionDigits</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">maximumFractionDigits</span><span class="op">:</span> <span class="dv">1</span>})</span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>annualCoast <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"/data/annual_rain_coast.csv"</span>)<span class="op">.</span><span class="fu">csv</span>()</span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>annualInland <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"/data/annual_rain.csv"</span>)<span class="op">.</span><span class="fu">csv</span>()</span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="co">// Storm totals 16-18 Aug 2026 from the 10-minute values of both stations</span></span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>stationBars <span class="op">=</span> [</span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span>annualCoast<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="dt">station</span><span class="op">:</span> <span class="st">"coast"</span><span class="op">,</span> <span class="dt">year</span><span class="op">:</span> d<span class="op">.</span><span class="at">year</span><span class="op">,</span> <span class="dt">rain_mm</span><span class="op">:</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">===</span> <span class="st">"NA"</span> <span class="op">?</span> <span class="kw">null</span> <span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">rain_mm</span><span class="op">,</span> <span class="dt">valid</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">valid_percent</span>}))<span class="op">,</span></span>
-<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">station</span><span class="op">:</span> <span class="st">"coast"</span><span class="op">,</span> <span class="dt">year</span><span class="op">:</span> <span class="st">"storm"</span><span class="op">,</span> <span class="dt">rain_mm</span><span class="op">:</span> <span class="fl">44.7</span><span class="op">,</span> <span class="dt">valid</span><span class="op">:</span> <span class="dv">100</span>}<span class="op">,</span></span>
-<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span>annualInland<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> <span class="op">+</span>d<span class="op">.</span><span class="at">year</span> <span class="op">&lt;</span> <span class="dv">2026</span>)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="dt">station</span><span class="op">:</span> <span class="st">"inland"</span><span class="op">,</span> <span class="dt">year</span><span class="op">:</span> d<span class="op">.</span><span class="at">year</span><span class="op">,</span> <span class="dt">rain_mm</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">rain_mm</span><span class="op">,</span> <span class="dt">valid</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">valid_percent</span>}))<span class="op">,</span></span>
-<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">station</span><span class="op">:</span> <span class="st">"inland"</span><span class="op">,</span> <span class="dt">year</span><span class="op">:</span> <span class="st">"storm"</span><span class="op">,</span> <span class="dt">rain_mm</span><span class="op">:</span> <span class="fl">18.0</span><span class="op">,</span> <span class="dt">valid</span><span class="op">:</span> <span class="dv">100</span>}</span>
-<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div>
+<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="104" data-source-offset="-0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 103;"><span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>fmtS <span class="op">=</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="fu">toLocaleString</span>(ts<span class="op">.</span><span class="at">locale</span><span class="op">,</span> {<span class="dt">minimumFractionDigits</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">maximumFractionDigits</span><span class="op">:</span> <span class="dv">1</span>})</span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>annualCoast <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"/data/annual_rain_coast.csv"</span>)<span class="op">.</span><span class="fu">csv</span>()</span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>annualInland <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"/data/annual_rain.csv"</span>)<span class="op">.</span><span class="fu">csv</span>()</span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a><span class="co">// Storm totals 16-18 Aug 2026 from the 10-minute values of both stations</span></span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>stationBars <span class="op">=</span> [</span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span>annualCoast<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="dt">station</span><span class="op">:</span> <span class="st">"coast"</span><span class="op">,</span> <span class="dt">year</span><span class="op">:</span> d<span class="op">.</span><span class="at">year</span><span class="op">,</span> <span class="dt">rain_mm</span><span class="op">:</span> d<span class="op">.</span><span class="at">rain_mm</span> <span class="op">===</span> <span class="st">"NA"</span> <span class="op">?</span> <span class="kw">null</span> <span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">rain_mm</span><span class="op">,</span> <span class="dt">valid</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">valid_percent</span>}))<span class="op">,</span></span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">station</span><span class="op">:</span> <span class="st">"coast"</span><span class="op">,</span> <span class="dt">year</span><span class="op">:</span> <span class="st">"storm"</span><span class="op">,</span> <span class="dt">rain_mm</span><span class="op">:</span> <span class="fl">44.7</span><span class="op">,</span> <span class="dt">valid</span><span class="op">:</span> <span class="dv">100</span>}<span class="op">,</span></span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span>annualInland<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> <span class="op">+</span>d<span class="op">.</span><span class="at">year</span> <span class="op">&lt;</span> <span class="dv">2026</span>)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="dt">station</span><span class="op">:</span> <span class="st">"inland"</span><span class="op">,</span> <span class="dt">year</span><span class="op">:</span> d<span class="op">.</span><span class="at">year</span><span class="op">,</span> <span class="dt">rain_mm</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">rain_mm</span><span class="op">,</span> <span class="dt">valid</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">valid_percent</span>}))<span class="op">,</span></span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">station</span><span class="op">:</span> <span class="st">"inland"</span><span class="op">,</span> <span class="dt">year</span><span class="op">:</span> <span class="st">"storm"</span><span class="op">,</span> <span class="dt">rain_mm</span><span class="op">:</span> <span class="fl">18.0</span><span class="op">,</span> <span class="dt">valid</span><span class="op">:</span> <span class="dv">100</span>}</span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-4-1" data-nodetype="declaration">
@@ -1154,7 +1167,13 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicmFpbiA8LSBjKDAuMCwgMC4x
 </section>
 <section id="das-portal-sagt-018-mm" class="level3">
 <h3 class="anchored" data-anchor-id="das-portal-sagt-018-mm">Das Portal sagt 0,18 mm</h3>
-<p>Das Datenportal der Station gibt für den 17. August bei der Auflösung „24 h“ den Wert <strong>0,18 mm</strong> aus. Das ist kein Tippfehler. Finden Sie heraus, wie er zustande kommt.</p>
+<p>Das <a href="https://www.crc1211db.uni-koeln.de/wd/wdVisualisationStationary.php">Datenportal</a> der Station gibt für den 17. August bei der Auflösung „24 h“ den Wert <strong>0,18 mm</strong> aus. Das ist kein Tippfehler. Finden Sie heraus, wie er zustande kommt.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../images/portal-station-31.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Ansicht im Datenportal: Station 31, Tageswerte vom 15. bis 20. August 2026 [@hoffmeister2018s31]."><img src="../images/portal-station-31.png" class="img-fluid figure-img" alt="Liniendiagramm aus dem Datenportal mit dem Niederschlag in mm an der Station 31 vom 15. bis 20. August 2026. Die y-Achse reicht bis 0,2 mm. Der höchste Punkt liegt am 17. August bei 0,18, am 18. August folgt 0,12, am 19. und 20. August 0."></a></p>
+<figcaption>Ansicht im Datenportal: Station 31, Tageswerte vom 15. bis 20. August 2026 <span class="citation" data-cites="hoffmeister2018s31">(<a href="#ref-hoffmeister2018s31" role="doc-biblioref">Hoffmeister 2018</a>)</span>.</figcaption>
+</figure>
+</div>
 <div class="check" data-label="Durch welche Zahl wurde die Tagessumme geteilt?">
 <div class="right" data-value="144" data-tol="0">
 <p>Die Station speichert 6 Werte je Stunde, also 144 am Tag. 25,3 geteilt durch 144 ergibt 0,18.</p>
@@ -1249,6 +1268,9 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicmFpbiA8LSBjKDAuMCwgMC4x
 <section id="literatur" class="level2">
 <h2 class="anchored" data-anchor-id="literatur">Literatur</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-hoffmeister2018s31" class="csl-entry" role="listitem">
+Hoffmeister, Dirk. 2018. <em>Meteorological and soil measurements of the permanent basis weather station 31 – Caleta Sur de Punta Grande, Chile</em>. CRC1211 Database (CRC1211DB). <a href="https://doi.org/10.5880/CRC1211DB.13">https://doi.org/10.5880/CRC1211DB.13</a>.
+</div>
 <div id="ref-knuth1984" class="csl-entry" role="listitem">
 Knuth, Donald E. 1984. <span>„Literate Programming“</span>. <em>The Computer Journal</em> 27 (2): 97–111. <a href="https://doi.org/10.1093/comjnl/27.2.97">https://doi.org/10.1093/comjnl/27.2.97</a>.
 </div>
@@ -1276,128 +1298,328 @@ W10=
 
 </main> <!-- /main -->
 <script>
-// Self-check: compares a typed result with the expected value and with typical mistakes.
-(() => {
-  const de = document.documentElement.lang.startsWith("de");
-  const t = de ? {
-    check: "Prüfen", hint: "Hinweis anzeigen", solution: "Lösungsweg anzeigen", right: "Richtig. ", wrong: "Noch nicht. ",
-    nan: "Bitte eine Zahl eingeben, zum Beispiel 12,3.",
-    other: "Dieser Wert passt zu keinem der üblichen Fehler. Prüfen Sie, welche Zeilen und welche Spalte in die Rechnung eingehen."
-  } : {
-    check: "Check", hint: "Show hint", solution: "Show solution", right: "Correct. ", wrong: "Not yet. ",
-    nan: "Please enter a number, for example 12.3.",
-    other: "This value matches none of the common mistakes. Check which rows and which column enter the calculation."
-  };
-  document.querySelectorAll(".check").forEach((box, i) => {
-    const d = box.dataset, id = "check-" + i;
-    const part = c => box.querySelector(":scope > " + c);
-    const near = (x, e) => Math.abs(x - +e.dataset.value) <= +(e.dataset.tol || 0.01) + 1e-9;
-    const form = document.createElement("form");
-    form.innerHTML = `<label for="${id}"></label><div class="check-row"><input id="${id}" type="text" inputmode="decimal" autocomplete="off" aria-describedby="${id}-out"><span class="check-unit"></span><button type="submit">${t.check}</button></div><p id="${id}-out" class="check-out" role="status" aria-live="polite"></p><div class="check-more"></div>`;
-    form.querySelector("label").textContent = d.label;
-    form.querySelector(".check-unit").textContent = d.unit || "";
-    box.prepend(form);
-    const out = form.querySelector(".check-out"), more = form.querySelector(".check-more");
-    const offer = (cls, text) => {
-      const el = part(cls);
-      if (!el || el.dataset.offered) return;
-      el.dataset.offered = "1";
-      const b = document.createElement("button");
-      b.type = "button"; b.textContent = text;
-      b.onclick = () => { el.classList.add("shown"); b.remove(); };
-      more.append(b);
-    };
-    let tries = 0;
-    form.onsubmit = ev => {
-      ev.preventDefault();
-      const raw = form.querySelector("input").value.trim().replace(",", ".").replace(/\s*(mm|%)$/, "");
-      const x = raw === "" ? NaN : Number(raw);
-      if (!Number.isFinite(x)) { out.className = "check-out"; out.textContent = t.nan; return; }
-      const ok = [...box.querySelectorAll(":scope > .right")].find(e => near(x, e));
-      const typical = [...box.querySelectorAll(":scope > .mistake")].find(e => near(x, e));
-      out.className = "check-out " + (ok ? "ok" : "no");
-      out.textContent = ok ? t.right + ok.textContent.trim() : t.wrong + (typical ? typical.textContent.trim() : t.other);
-      if (ok) { offer(".worked", t.solution); return; }
-      tries++;
-      offer(".clue", t.hint);
-      if (tries > 1) offer(".worked", t.solution);
-    };
-  });
-})();
-</script>
-<!-- Glossar-Popups: Links ins Glossar zeigen beim Darüberfahren oder Ansteuern
-     per Tastatur die Definition aus glossar.html. Nutzt das von Quarto geladene tippy.
-     Schlägt das Laden fehl, bleibt der Link ein normaler Link. -->
-<script>
-(function () {
-  function start() {
-    if (typeof tippy !== "function") return;
-    var links = document.querySelectorAll('main a[href*="glossar.html#"]');
-    if (!links.length) return;
-    var cache = {};
 
-    function loadPage(url) {
-      if (!cache[url]) {
-        cache[url] = fetch(url)
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-          .then(function (html) { return new DOMParser().parseFromString(html, "text/html"); });
-      }
-      return cache[url];
+// Self-check: compares a typed result with the expected value and with typical mistakes.
+
+(() => {
+
+  const t = ({
+
+    de: {
+
+      check: "Prüfen", hint: "Hinweis anzeigen", solution: "Lösungsweg anzeigen", right: "Richtig. ", wrong: "Noch nicht. ",
+
+      nan: "Bitte eine Zahl eingeben, zum Beispiel 12,3.",
+
+      other: "Dieser Wert passt zu keinem der üblichen Fehler. Prüfen Sie, welche Zeilen und welche Spalte in die Rechnung eingehen."
+
+    },
+
+    en: {
+
+      check: "Check", hint: "Show hint", solution: "Show solution", right: "Correct. ", wrong: "Not yet. ",
+
+      nan: "Please enter a number, for example 12.3.",
+
+      other: "This value matches none of the common mistakes. Check which rows and which column enter the calculation."
+
+    },
+
+    es: {
+
+      check: "Comprobar", hint: "Mostrar pista", solution: "Mostrar solución", right: "Correcto. ", wrong: "Todavía no. ",
+
+      nan: "Introduzca un número, por ejemplo 12,3.",
+
+      other: "Este valor no corresponde a ninguno de los errores habituales. Revise qué filas y qué columna entran en el cálculo."
+
     }
 
+  })[document.documentElement.lang.slice(0, 2)];
+
+  document.querySelectorAll(".check").forEach((box, i) => {
+
+    const d = box.dataset, id = "check-" + i;
+
+    const part = c => box.querySelector(":scope > " + c);
+
+    const near = (x, e) => Math.abs(x - +e.dataset.value) <= +(e.dataset.tol || 0.01) + 1e-9;
+
+    const form = document.createElement("form");
+
+    form.innerHTML = `<label for="${id}"></label><div class="check-row"><input id="${id}" type="text" inputmode="decimal" autocomplete="off" aria-describedby="${id}-out"><span class="check-unit"></span><button type="submit">${t.check}</button></div><p id="${id}-out" class="check-out" role="status" aria-live="polite"></p><div class="check-more"></div>`;
+
+    form.querySelector("label").textContent = d.label;
+
+    form.querySelector(".check-unit").textContent = d.unit || "";
+
+    box.prepend(form);
+
+    const out = form.querySelector(".check-out"), more = form.querySelector(".check-more");
+
+    const offer = (cls, text) => {
+
+      const el = part(cls);
+
+      if (!el || el.dataset.offered) return;
+
+      el.dataset.offered = "1";
+
+      const b = document.createElement("button");
+
+      b.type = "button"; b.textContent = text;
+
+      b.onclick = () => { el.classList.add("shown"); b.remove(); };
+
+      more.append(b);
+
+    };
+
+    let tries = 0;
+
+    form.onsubmit = ev => {
+
+      ev.preventDefault();
+
+      const raw = form.querySelector("input").value.trim().replace(",", ".").replace(/\s*(mm|%|h|Uhr)$/, "");
+
+      const x = raw === "" ? NaN : Number(raw);
+
+      if (!Number.isFinite(x)) { out.className = "check-out"; out.textContent = t.nan; return; }
+
+      const ok = [...box.querySelectorAll(":scope > .right")].find(e => near(x, e));
+
+      const typical = [...box.querySelectorAll(":scope > .mistake")].find(e => near(x, e));
+
+      out.className = "check-out " + (ok ? "ok" : "no");
+
+      out.textContent = ok ? t.right + ok.textContent.trim() : t.wrong + (typical ? typical.textContent.trim() : t.other);
+
+      if (ok) { offer(".worked", t.solution); return; }
+
+      tries++;
+
+      offer(".clue", t.hint);
+
+      if (tries > 1) offer(".worked", t.solution);
+
+    };
+
+  });
+
+})();
+
+</script>
+
+<!-- Glossar-Popups: Links ins Glossar zeigen beim Darüberfahren oder Ansteuern
+
+     per Tastatur die Definition aus glossar.html. Nutzt das von Quarto geladene tippy.
+
+     Schlägt das Laden fehl, bleibt der Link ein normaler Link. -->
+
+<script>
+
+(function () {
+
+  function start() {
+
+    if (typeof tippy !== "function") return;
+
+    var links = document.querySelectorAll('main a[href*="glossar.html#"], main a[href*="glossary.html#"], main a[href*="glosario.html#"]');
+
+    var txt = ({
+
+      de: { loading: "Lädt …", more: "Im Glossar" },
+
+      en: { loading: "Loading …", more: "In the glossary" },
+
+      es: { loading: "Cargando …", more: "En el glosario" }
+
+    })[document.documentElement.lang.slice(0, 2)];
+
+    if (!links.length) return;
+
+    var cache = {};
+
+
+
+    function loadPage(url) {
+
+      if (!cache[url]) {
+
+        cache[url] = fetch(url)
+
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+
+          .then(function (html) { return new DOMParser().parseFromString(html, "text/html"); });
+
+      }
+
+      return cache[url];
+
+    }
+
+
+
     links.forEach(function (link) {
+
       var url = link.href.split("#")[0];
+
       var id = decodeURIComponent(link.hash.slice(1));
+
       link.classList.add("begriff");
+
       var loaded = false;
+
       tippy(link, {
-        content: "Lädt …",
+
+        content: txt.loading,
+
         theme: "quarto",
+
         allowHTML: true,
+
         interactive: true,
+
         trigger: "mouseenter focus",
+
         touch: false,
+
         maxWidth: 360,
+
         appendTo: document.body,
+
         aria: { content: "describedby" },
+
         onShow: function (instance) {
+
           if (loaded) return;
+
           loadPage(url).then(function (doc) {
+
             var sec = doc.getElementById(id);
+
             var def = sec && sec.querySelector(".def");
+
             if (!def) throw new Error("not found");
+
             var box = document.createElement("div");
+
             box.className = "glossar-popup";
+
             box.innerHTML = def.innerHTML;
+
             // Links im Popup relativ zur Glossarseite auflösen
+
             box.querySelectorAll("a[href]").forEach(function (a) {
+
               a.href = new URL(a.getAttribute("href"), url).href;
+
             });
+
             var more = document.createElement("p");
+
             more.className = "mehr";
+
             var a = document.createElement("a");
+
             a.href = link.href;
-            a.textContent = "Im Glossar";
+
+            a.textContent = txt.more;
+
             more.appendChild(a);
+
             box.appendChild(more);
+
             instance.setContent(box);
+
             // Formeln setzen, wie Quarto es für Fußnoten-Popups tut
+
             if (window.Quarto && window.Quarto.typesetMath) window.Quarto.typesetMath(box);
+
             if (instance.popperInstance) instance.popperInstance.update();
+
             loaded = true;
+
           }).catch(function () {
+
             instance.destroy();
+
           });
+
         }
+
       });
+
     });
+
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+
+  else start();
+
+})();
+
+</script>
+
+<!-- Sprachwahl: fügt in der Kopfleiste „DE · EN · ES“ ein und verlinkt auf
+     dieselbe Seite in der anderen Sprache. Abschnittsanker fallen dabei weg. -->
+<script>
+(function () {
+  var langs = [
+    { code: "de", dir: "deutsch", name: "Deutsch" },
+    { code: "en", dir: "english", name: "English" },
+    { code: "es", dir: "espanol", name: "Español" }
+  ];
+  // Seiten in der Reihenfolge de, en, es
+  var pages = [
+    ["index", "index", "index"],
+    ["kapitel-1", "chapter-1", "capitulo-1"],
+    ["kapitel-2", "chapter-2", "capitulo-2"],
+    ["uebersicht", "overview", "resumen"],
+    ["weiterfuehrend", "background", "contexto"],
+    ["einrichtung", "setup", "instalacion"],
+    ["glossar", "glossary", "glosario"],
+    ["umgang-mit-ki", "using-ai", "uso-de-ia"]
+  ];
+  function start() {
+    var m = location.pathname.match(/\/(de|en|es)\/(deutsch|english|espanol)\/([^\/]*?)(?:\.html)?$/);
+    var nav = document.getElementById("navbarCollapse");
+    if (!m || !nav) return;
+    var cur = langs.findIndex(function (l) { return l.code === m[1]; });
+    var name = m[3] || "index";
+    var row = pages.find(function (p) { return p[cur] === name; }) || pages[0];
+    var ul = document.createElement("ul");
+    ul.className = "navbar-nav sprachwahl";
+    ul.setAttribute("aria-label", ["Sprache", "Language", "Idioma"][cur]);
+    langs.forEach(function (l, i) {
+      var li = document.createElement("li");
+      li.className = "nav-item";
+      var a = document.createElement("a");
+      a.className = "nav-link" + (i === cur ? " active" : "");
+      a.textContent = l.code.toUpperCase();
+      a.title = l.name;
+      a.lang = l.code;
+      a.hreflang = l.code;
+      a.href = "../../" + l.code + "/" + l.dir + "/" + row[i] + ".html";
+      if (i === cur) a.setAttribute("aria-current", "page");
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    nav.appendChild(ul);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
 </script>
+<style>
+.sprachwahl { flex-direction: row; gap: 0.1rem; }
+.sprachwahl .nav-link { padding-left: 0.4rem; padding-right: 0.4rem; }
+.sprachwahl .nav-link.active { font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+</style>
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRzID0gZG9jdW1lbnQuZG9jdW1lbnRFbGVtZW50Lmxhbmcuc3RhcnRzV2l0aChcImRlXCIpID8gKHtcbiAgbG9jYWxlOiBcImRlLURFXCIsIGNvYXN0OiBcIkvDvHN0ZSAoQ2FsZXRhIFN1ciBkZSBQdW50YSBHcmFuZGUpXCIsIGlubGFuZDogXCJMYW5kZWlud8OkcnRzIChRdWVicmFkYSBNYXRhbmNpbGxhKVwiLCBjb2FzdFNob3J0OiBcIkvDvHN0ZVwiLCBpbmxhbmRTaG9ydDogXCJMYW5kZWlud8OkcnRzXCIsXG4gIHN0b3JtOiBcIlN0dXJtXCIsIHk6IFwiTmllZGVyc2NobGFnIChtbSlcIiwgbm9uZTogXCJrZWluZSBEYXRlblwiLFxuICB0aXA6IChkLCBmKSA9PiBkLnllYXIgPT09IFwic3Rvcm1cIiA/IGBTdHVybSAxNi7igJMxOC44LjIwMjY6ICR7ZihkLnJhaW5fbW0pfSBtbWAgOiBkLnJhaW5fbW0gPT0gbnVsbCA/IGAke2QueWVhcn06IGtlaW5lIE1lc3N3ZXJ0ZWAgOiBgJHtkLnllYXJ9OiAke2YoZC5yYWluX21tKX0gbW0sICR7ZC52YWxpZH0gJSBkZXIgTWVzc3dlcnRlIHZvcmhhbmRlbmAsXG4gIGFyaWE6IFwiU8OkdWxlbmRpYWdyYW1tIGluIHp3ZWkgRmVsZGVybi4gTGlua3MgZGllIEvDvHN0ZW5zdGF0aW9uOiBKYWhyZXNzdW1tZW4gMjAxOSBiaXMgMjAyNSB6d2lzY2hlbiA0LDYgdW5kIDQwLDEgbW0sIDIwMjQgb2huZSBEYXRlbiwgZGVyIFN0dXJtIGJyYWNodGUgNDQsNyBtbS4gUmVjaHRzIGRpZSBTdGF0aW9uIGxhbmRlaW53w6RydHM6IEphaHJlc3N1bW1lbiB6d2lzY2hlbiAyLDYgdW5kIDEyLDIgbW0sIGRlciBTdHVybSBicmFjaHRlIDE4LDAgbW0uXCJcbn0pIDogKHtcbiAgbG9jYWxlOiBcImVuLUdCXCIsIGNvYXN0OiBcIkNvYXN0IChDYWxldGEgU3VyIGRlIFB1bnRhIEdyYW5kZSlcIiwgaW5sYW5kOiBcIklubGFuZCAoUXVlYnJhZGEgTWF0YW5jaWxsYSlcIiwgY29hc3RTaG9ydDogXCJDb2FzdFwiLCBpbmxhbmRTaG9ydDogXCJJbmxhbmRcIixcbiAgc3Rvcm06IFwiU3Rvcm1cIiwgeTogXCJSYWluZmFsbCAobW0pXCIsIG5vbmU6IFwibm8gZGF0YVwiLFxuICB0aXA6IChkLCBmKSA9PiBkLnllYXIgPT09IFwic3Rvcm1cIiA/IGBTdG9ybSAxNuKAkzE4IEF1ZyAyMDI2OiAke2YoZC5yYWluX21tKX0gbW1gIDogZC5yYWluX21tID09IG51bGwgPyBgJHtkLnllYXJ9OiBubyByZWNvcmRgIDogYCR7ZC55ZWFyfTogJHtmKGQucmFpbl9tbSl9IG1tLCAke2QudmFsaWR9JSBvZiB2YWx1ZXMgcHJlc2VudGAsXG4gIGFyaWE6IFwiQmFyIGNoYXJ0IGluIHR3byBwYW5lbHMuIExlZnQsIHRoZSBjb2FzdGFsIHN0YXRpb246IGFubnVhbCB0b3RhbHMgMjAxOSB0byAyMDI1IGJldHdlZW4gNC42IGFuZCA0MC4xIG1tLCBubyBkYXRhIGZvciAyMDI0LCA0NC43IG1tIGluIHRoZSBzdG9ybS4gUmlnaHQsIHRoZSBpbmxhbmQgc3RhdGlvbjogYW5udWFsIHRvdGFscyBiZXR3ZWVuIDIuNiBhbmQgMTIuMiBtbSwgMTguMCBtbSBpbiB0aGUgc3Rvcm0uXCJcbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJzdGF0aW9uV2lkdGggPSBNYXRoLm1heCgzMjAsIE1hdGgubWluKDcyMCwgd2lkdGggLSA0MCkpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJQbG90LnBsb3Qoe1xuICB3aWR0aDogc3RhdGlvbldpZHRoLCBoZWlnaHQ6IDMwMCxcbiAgbWFyZ2luTGVmdDogNTUsIG1hcmdpbkJvdHRvbTogNDAsIG1hcmdpblRvcDogMjgsXG4gIGFyaWFMYWJlbDogdHMuYXJpYSxcbiAgc3R5bGU6IHtmb250U2l6ZTogXCIxM3B4XCIsIGNvbG9yOiBcIiMxOTE5MTlcIiwgYmFja2dyb3VuZDogXCJ3aGl0ZVwifSxcbiAgZng6IHtkb21haW46IFtcImNvYXN0XCIsIFwiaW5sYW5kXCJdLCBsYWJlbDogbnVsbCwgcGFkZGluZzogMC4xMixcbiAgICAgICB0aWNrRm9ybWF0OiBkID0+IHN0YXRpb25XaWR0aCA8IDYwMCA/IHRzW2QgKyBcIlNob3J0XCJdIDogdHNbZF19LFxuICB4OiB7ZG9tYWluOiBbLi4uZDMucmFuZ2UoMjAxOSwgMjAyNikubWFwKFN0cmluZyksIFwiZ2FwXCIsIFwic3Rvcm1cIl0sIGxhYmVsOiBudWxsLCBwYWRkaW5nOiAwLjE1LFxuICAgICAgdGlja1NpemU6IDAsIHRpY2tGb3JtYXQ6IGQgPT4gZCA9PT0gXCJzdG9ybVwiID8gdHMuc3Rvcm0gOiBkID09PSBcImdhcFwiID8gXCJcIiA6IGDigJkke2Quc2xpY2UoMil9YH0sXG4gIHk6IHtkb21haW46IFswLCA1MF0sIGxhYmVsOiB0cy55LCBsYWJlbEFuY2hvcjogXCJjZW50ZXJcIiwgbGFiZWxBcnJvdzogZmFsc2UsIGxhYmVsT2Zmc2V0OiA0MiwgZ3JpZDogdHJ1ZSwgdGlja3M6IDV9LFxuICBtYXJrczogW1xuICAgIFBsb3QuYmFyWShzdGF0aW9uQmFycywge1xuICAgICAgZng6IFwic3RhdGlvblwiLCB4OiBcInllYXJcIiwgeTogXCJyYWluX21tXCIsXG4gICAgICBmaWxsOiBkID0+IGQueWVhciA9PT0gXCJzdG9ybVwiID8gXCIjMjU3ZGUwXCIgOiBkLnZhbGlkIDwgOTUgPyBcIiNlM2UzZTNcIiA6IFwiI2I1YjViNVwiLFxuICAgICAgc3Ryb2tlOiBkID0+IGQueWVhciAhPT0gXCJzdG9ybVwiICYmIGQudmFsaWQgPCA5NSA/IFwiIzhjOGM4Y1wiIDogXCJub25lXCIsXG4gICAgICBzdHJva2VEYXNoYXJyYXk6IFwiMyAyXCIsIHRpdGxlOiBkID0+IHRzLnRpcChkLCBmbXRTKVxuICAgIH0pLFxuICAgIFBsb3QudGV4dChzdGF0aW9uQmFycy5maWx0ZXIoZCA9PiBkLnllYXIgIT09IFwic3Rvcm1cIiAmJiBkLnJhaW5fbW0gIT0gbnVsbCAmJiBkLnZhbGlkIDwgOTUpLCB7XG4gICAgICBmeDogXCJzdGF0aW9uXCIsIHg6IFwieWVhclwiLCB5OiBcInJhaW5fbW1cIiwgdGV4dDogZCA9PiBgJHtkLnZhbGlkfSAlYCwgZHk6IC03LCBmb250U2l6ZTogMTAsIGZpbGw6IFwiIzVjNWM1Y1wiXG4gICAgfSksXG4gICAgUGxvdC50ZXh0KHN0YXRpb25CYXJzLmZpbHRlcihkID0+IGQucmFpbl9tbSA9PSBudWxsKSwge1xuICAgICAgZng6IFwic3RhdGlvblwiLCB4OiBcInllYXJcIiwgeTogMCwgdGV4dDogKCkgPT4gdHMubm9uZSwgcm90YXRlOiAtOTAsIHRleHRBbmNob3I6IFwic3RhcnRcIiwgZHg6IC00LCBmb250U2l6ZTogMTAsIGZpbGw6IFwiIzVjNWM1Y1wiXG4gICAgfSksXG4gICAgUGxvdC50ZXh0KHN0YXRpb25CYXJzLmZpbHRlcihkID0+IGQueWVhciA9PT0gXCJzdG9ybVwiKSwge1xuICAgICAgZng6IFwic3RhdGlvblwiLCB4OiBcInllYXJcIiwgeTogXCJyYWluX21tXCIsIHRleHQ6IGQgPT4gZm10UyhkLnJhaW5fbW0pLCBkeTogLTcsIGZvbnRXZWlnaHQ6IFwiYm9sZFwiXG4gICAgfSksXG4gICAgUGxvdC5ydWxlWShbMF0sIHtzdHJva2U6IFwiIzE5MTkxOVwifSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImZtdFMgPSBkID0+IGQudG9Mb2NhbGVTdHJpbmcodHMubG9jYWxlLCB7bWluaW11bUZyYWN0aW9uRGlnaXRzOiAxLCBtYXhpbXVtRnJhY3Rpb25EaWdpdHM6IDF9KVxuYW5udWFsQ29hc3QgPSBGaWxlQXR0YWNobWVudChcIi9kYXRhL2FubnVhbF9yYWluX2NvYXN0LmNzdlwiKS5jc3YoKVxuYW5udWFsSW5sYW5kID0gRmlsZUF0dGFjaG1lbnQoXCIvZGF0YS9hbm51YWxfcmFpbi5jc3ZcIikuY3N2KClcbi8vIFN0b3JtIHRvdGFscyAxNi0xOCBBdWcgMjAyNiBmcm9tIHRoZSAxMC1taW51dGUgdmFsdWVzIG9mIGJvdGggc3RhdGlvbnNcbnN0YXRpb25CYXJzID0gW1xuICAuLi5hbm51YWxDb2FzdC5tYXAoZCA9PiAoe3N0YXRpb246IFwiY29hc3RcIiwgeWVhcjogZC55ZWFyLCByYWluX21tOiBkLnJhaW5fbW0gPT09IFwiTkFcIiA/IG51bGwgOiArZC5yYWluX21tLCB2YWxpZDogK2QudmFsaWRfcGVyY2VudH0pKSxcbiAge3N0YXRpb246IFwiY29hc3RcIiwgeWVhcjogXCJzdG9ybVwiLCByYWluX21tOiA0NC43LCB2YWxpZDogMTAwfSxcbiAgLi4uYW5udWFsSW5sYW5kLmZpbHRlcihkID0+ICtkLnllYXIgPCAyMDI2KS5tYXAoZCA9PiAoe3N0YXRpb246IFwiaW5sYW5kXCIsIHllYXI6IGQueWVhciwgcmFpbl9tbTogK2QucmFpbl9tbSwgdmFsaWQ6ICtkLnZhbGlkX3BlcmNlbnR9KSksXG4gIHtzdGF0aW9uOiBcImlubGFuZFwiLCB5ZWFyOiBcInN0b3JtXCIsIHJhaW5fbW06IDE4LjAsIHZhbGlkOiAxMDB9XG5dXG4ifV19
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRzID0gKHtcbiBkZToge1xuICBsb2NhbGU6IFwiZGUtREVcIiwgY29hc3Q6IFwiS8O8c3RlIChDYWxldGEgU3VyIGRlIFB1bnRhIEdyYW5kZSlcIiwgaW5sYW5kOiBcIkxhbmRlaW53w6RydHMgKFF1ZWJyYWRhIE1hdGFuY2lsbGEpXCIsIGNvYXN0U2hvcnQ6IFwiS8O8c3RlXCIsIGlubGFuZFNob3J0OiBcIkxhbmRlaW53w6RydHNcIixcbiAgc3Rvcm06IFwiU3R1cm1cIiwgeTogXCJOaWVkZXJzY2hsYWcgKG1tKVwiLCBub25lOiBcImtlaW5lIERhdGVuXCIsXG4gIHRpcDogKGQsIGYpID0+IGQueWVhciA9PT0gXCJzdG9ybVwiID8gYFN0dXJtIDE2LuKAkzE4LjguMjAyNjogJHtmKGQucmFpbl9tbSl9IG1tYCA6IGQucmFpbl9tbSA9PSBudWxsID8gYCR7ZC55ZWFyfToga2VpbmUgTWVzc3dlcnRlYCA6IGAke2QueWVhcn06ICR7ZihkLnJhaW5fbW0pfSBtbSwgJHtkLnZhbGlkfSAlIGRlciBNZXNzd2VydGUgdm9yaGFuZGVuYCxcbiAgYXJpYTogXCJTw6R1bGVuZGlhZ3JhbW0gaW4gendlaSBGZWxkZXJuLiBMaW5rcyBkaWUgS8O8c3RlbnN0YXRpb246IEphaHJlc3N1bW1lbiAyMDE5IGJpcyAyMDI1IHp3aXNjaGVuIDQsNiB1bmQgNDAsMSBtbSwgMjAyNCBvaG5lIERhdGVuLCBkZXIgU3R1cm0gYnJhY2h0ZSA0NCw3IG1tLiBSZWNodHMgZGllIFN0YXRpb24gbGFuZGVpbnfDpHJ0czogSmFocmVzc3VtbWVuIHp3aXNjaGVuIDIsNiB1bmQgMTIsMiBtbSwgZGVyIFN0dXJtIGJyYWNodGUgMTgsMCBtbS5cIlxuIH0sXG4gZW46IHtcbiAgbG9jYWxlOiBcImVuLUdCXCIsIGNvYXN0OiBcIkNvYXN0IChDYWxldGEgU3VyIGRlIFB1bnRhIEdyYW5kZSlcIiwgaW5sYW5kOiBcIklubGFuZCAoUXVlYnJhZGEgTWF0YW5jaWxsYSlcIiwgY29hc3RTaG9ydDogXCJDb2FzdFwiLCBpbmxhbmRTaG9ydDogXCJJbmxhbmRcIixcbiAgc3Rvcm06IFwiU3Rvcm1cIiwgeTogXCJSYWluZmFsbCAobW0pXCIsIG5vbmU6IFwibm8gZGF0YVwiLFxuICB0aXA6IChkLCBmKSA9PiBkLnllYXIgPT09IFwic3Rvcm1cIiA/IGBTdG9ybSAxNuKAkzE4IEF1ZyAyMDI2OiAke2YoZC5yYWluX21tKX0gbW1gIDogZC5yYWluX21tID09IG51bGwgPyBgJHtkLnllYXJ9OiBubyByZWNvcmRgIDogYCR7ZC55ZWFyfTogJHtmKGQucmFpbl9tbSl9IG1tLCAke2QudmFsaWR9JSBvZiB2YWx1ZXMgcHJlc2VudGAsXG4gIGFyaWE6IFwiQmFyIGNoYXJ0IGluIHR3byBwYW5lbHMuIExlZnQsIHRoZSBjb2FzdGFsIHN0YXRpb246IGFubnVhbCB0b3RhbHMgMjAxOSB0byAyMDI1IGJldHdlZW4gNC42IGFuZCA0MC4xIG1tLCBubyBkYXRhIGZvciAyMDI0LCA0NC43IG1tIGluIHRoZSBzdG9ybS4gUmlnaHQsIHRoZSBpbmxhbmQgc3RhdGlvbjogYW5udWFsIHRvdGFscyBiZXR3ZWVuIDIuNiBhbmQgMTIuMiBtbSwgMTguMCBtbSBpbiB0aGUgc3Rvcm0uXCJcbiB9LFxuIGVzOiB7XG4gIGxvY2FsZTogXCJlcy1DTFwiLCBjb2FzdDogXCJDb3N0YSAoQ2FsZXRhIFN1ciBkZSBQdW50YSBHcmFuZGUpXCIsIGlubGFuZDogXCJJbnRlcmlvciAoUXVlYnJhZGEgTWF0YW5jaWxsYSlcIiwgY29hc3RTaG9ydDogXCJDb3N0YVwiLCBpbmxhbmRTaG9ydDogXCJJbnRlcmlvclwiLFxuICBzdG9ybTogXCJUb3JtZW50YVwiLCB5OiBcIlByZWNpcGl0YWNpw7NuIChtbSlcIiwgbm9uZTogXCJzaW4gZGF0b3NcIixcbiAgdGlwOiAoZCwgZikgPT4gZC55ZWFyID09PSBcInN0b3JtXCIgPyBgVG9ybWVudGEgZGVsIDE2IGFsIDE4IGRlIGFnb3N0byBkZSAyMDI2OiAke2YoZC5yYWluX21tKX0gbW1gIDogZC5yYWluX21tID09IG51bGwgPyBgJHtkLnllYXJ9OiBzaW4gcmVnaXN0cm9zYCA6IGAke2QueWVhcn06ICR7ZihkLnJhaW5fbW0pfSBtbSwgJHtkLnZhbGlkfSAlIGRlIGxvcyB2YWxvcmVzIGRpc3BvbmlibGVzYCxcbiAgYXJpYTogXCJHcsOhZmljbyBkZSBiYXJyYXMgZW4gZG9zIHBhbmVsZXMuIEEgbGEgaXpxdWllcmRhLCBsYSBlc3RhY2nDs24gY29zdGVyYTogdG90YWxlcyBhbnVhbGVzIGRlIDIwMTkgYSAyMDI1IGVudHJlIDQsNiB5IDQwLDEgbW0sIHNpbiBkYXRvcyBwYXJhIDIwMjQ7IGxhIHRvcm1lbnRhIGFwb3J0w7MgNDQsNyBtbS4gQSBsYSBkZXJlY2hhLCBsYSBlc3RhY2nDs24gZGVsIGludGVyaW9yOiB0b3RhbGVzIGFudWFsZXMgZW50cmUgMiw2IHkgMTIsMiBtbTsgbGEgdG9ybWVudGEgYXBvcnTDsyAxOCwwIG1tLlwiXG4gfVxufSlbZG9jdW1lbnQuZG9jdW1lbnRFbGVtZW50Lmxhbmcuc2xpY2UoMCwgMildXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJzdGF0aW9uV2lkdGggPSBNYXRoLm1heCgzMjAsIE1hdGgubWluKDcyMCwgd2lkdGggLSA0MCkpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJQbG90LnBsb3Qoe1xuICB3aWR0aDogc3RhdGlvbldpZHRoLCBoZWlnaHQ6IDMwMCxcbiAgbWFyZ2luTGVmdDogNTUsIG1hcmdpbkJvdHRvbTogNDAsIG1hcmdpblRvcDogMjgsXG4gIGFyaWFMYWJlbDogdHMuYXJpYSxcbiAgc3R5bGU6IHtmb250U2l6ZTogXCIxM3B4XCIsIGNvbG9yOiBcIiMxOTE5MTlcIiwgYmFja2dyb3VuZDogXCJ3aGl0ZVwifSxcbiAgZng6IHtkb21haW46IFtcImNvYXN0XCIsIFwiaW5sYW5kXCJdLCBsYWJlbDogbnVsbCwgcGFkZGluZzogMC4xMixcbiAgICAgICB0aWNrRm9ybWF0OiBkID0+IHN0YXRpb25XaWR0aCA8IDYwMCA/IHRzW2QgKyBcIlNob3J0XCJdIDogdHNbZF19LFxuICB4OiB7ZG9tYWluOiBbLi4uZDMucmFuZ2UoMjAxOSwgMjAyNikubWFwKFN0cmluZyksIFwiZ2FwXCIsIFwic3Rvcm1cIl0sIGxhYmVsOiBudWxsLCBwYWRkaW5nOiAwLjE1LFxuICAgICAgdGlja1NpemU6IDAsIHRpY2tGb3JtYXQ6IGQgPT4gZCA9PT0gXCJzdG9ybVwiID8gdHMuc3Rvcm0gOiBkID09PSBcImdhcFwiID8gXCJcIiA6IGDigJkke2Quc2xpY2UoMil9YH0sXG4gIHk6IHtkb21haW46IFswLCA1MF0sIGxhYmVsOiB0cy55LCBsYWJlbEFuY2hvcjogXCJjZW50ZXJcIiwgbGFiZWxBcnJvdzogZmFsc2UsIGxhYmVsT2Zmc2V0OiA0MiwgZ3JpZDogdHJ1ZSwgdGlja3M6IDV9LFxuICBtYXJrczogW1xuICAgIFBsb3QuYmFyWShzdGF0aW9uQmFycywge1xuICAgICAgZng6IFwic3RhdGlvblwiLCB4OiBcInllYXJcIiwgeTogXCJyYWluX21tXCIsXG4gICAgICBmaWxsOiBkID0+IGQueWVhciA9PT0gXCJzdG9ybVwiID8gXCIjMjU3ZGUwXCIgOiBkLnZhbGlkIDwgOTUgPyBcIiNlM2UzZTNcIiA6IFwiI2I1YjViNVwiLFxuICAgICAgc3Ryb2tlOiBkID0+IGQueWVhciAhPT0gXCJzdG9ybVwiICYmIGQudmFsaWQgPCA5NSA/IFwiIzhjOGM4Y1wiIDogXCJub25lXCIsXG4gICAgICBzdHJva2VEYXNoYXJyYXk6IFwiMyAyXCIsIHRpdGxlOiBkID0+IHRzLnRpcChkLCBmbXRTKVxuICAgIH0pLFxuICAgIFBsb3QudGV4dChzdGF0aW9uQmFycy5maWx0ZXIoZCA9PiBkLnllYXIgIT09IFwic3Rvcm1cIiAmJiBkLnJhaW5fbW0gIT0gbnVsbCAmJiBkLnZhbGlkIDwgOTUpLCB7XG4gICAgICBmeDogXCJzdGF0aW9uXCIsIHg6IFwieWVhclwiLCB5OiBcInJhaW5fbW1cIiwgdGV4dDogZCA9PiBgJHtkLnZhbGlkfSAlYCwgZHk6IC03LCBmb250U2l6ZTogMTAsIGZpbGw6IFwiIzVjNWM1Y1wiXG4gICAgfSksXG4gICAgUGxvdC50ZXh0KHN0YXRpb25CYXJzLmZpbHRlcihkID0+IGQucmFpbl9tbSA9PSBudWxsKSwge1xuICAgICAgZng6IFwic3RhdGlvblwiLCB4OiBcInllYXJcIiwgeTogMCwgdGV4dDogKCkgPT4gdHMubm9uZSwgcm90YXRlOiAtOTAsIHRleHRBbmNob3I6IFwic3RhcnRcIiwgZHg6IC00LCBmb250U2l6ZTogMTAsIGZpbGw6IFwiIzVjNWM1Y1wiXG4gICAgfSksXG4gICAgUGxvdC50ZXh0KHN0YXRpb25CYXJzLmZpbHRlcihkID0+IGQueWVhciA9PT0gXCJzdG9ybVwiKSwge1xuICAgICAgZng6IFwic3RhdGlvblwiLCB4OiBcInllYXJcIiwgeTogXCJyYWluX21tXCIsIHRleHQ6IGQgPT4gZm10UyhkLnJhaW5fbW0pLCBkeTogLTcsIGZvbnRXZWlnaHQ6IFwiYm9sZFwiXG4gICAgfSksXG4gICAgUGxvdC5ydWxlWShbMF0sIHtzdHJva2U6IFwiIzE5MTkxOVwifSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImZtdFMgPSBkID0+IGQudG9Mb2NhbGVTdHJpbmcodHMubG9jYWxlLCB7bWluaW11bUZyYWN0aW9uRGlnaXRzOiAxLCBtYXhpbXVtRnJhY3Rpb25EaWdpdHM6IDF9KVxuYW5udWFsQ29hc3QgPSBGaWxlQXR0YWNobWVudChcIi9kYXRhL2FubnVhbF9yYWluX2NvYXN0LmNzdlwiKS5jc3YoKVxuYW5udWFsSW5sYW5kID0gRmlsZUF0dGFjaG1lbnQoXCIvZGF0YS9hbm51YWxfcmFpbi5jc3ZcIikuY3N2KClcbi8vIFN0b3JtIHRvdGFscyAxNi0xOCBBdWcgMjAyNiBmcm9tIHRoZSAxMC1taW51dGUgdmFsdWVzIG9mIGJvdGggc3RhdGlvbnNcbnN0YXRpb25CYXJzID0gW1xuICAuLi5hbm51YWxDb2FzdC5tYXAoZCA9PiAoe3N0YXRpb246IFwiY29hc3RcIiwgeWVhcjogZC55ZWFyLCByYWluX21tOiBkLnJhaW5fbW0gPT09IFwiTkFcIiA/IG51bGwgOiArZC5yYWluX21tLCB2YWxpZDogK2QudmFsaWRfcGVyY2VudH0pKSxcbiAge3N0YXRpb246IFwiY29hc3RcIiwgeWVhcjogXCJzdG9ybVwiLCByYWluX21tOiA0NC43LCB2YWxpZDogMTAwfSxcbiAgLi4uYW5udWFsSW5sYW5kLmZpbHRlcihkID0+ICtkLnllYXIgPCAyMDI2KS5tYXAoZCA9PiAoe3N0YXRpb246IFwiaW5sYW5kXCIsIHllYXI6IGQueWVhciwgcmFpbl9tbTogK2QucmFpbl9tbSwgdmFsaWQ6ICtkLnZhbGlkX3BlcmNlbnR9KSksXG4gIHtzdGF0aW9uOiBcImlubGFuZFwiLCB5ZWFyOiBcInN0b3JtXCIsIHJhaW5fbW06IDE4LjAsIHZhbGlkOiAxMDB9XG5dXG4ifV19
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }

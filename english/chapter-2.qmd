@@ -1,0 +1,436 @@
+---
+title: "Measurement error or extreme event?"
+subtitle: "Chapter 2: Samples and standard errors (in progress)"
+format:
+  live-html:
+    theme: [cosmo, ../thema.scss]
+    css: ../stil.css
+    toc: true
+    toc-depth: 3
+    toc-expand: 1
+    code-copy: false
+    include-after-body: [../viz/check.html, ../viz/glossar.html, ../viz/sprache.html]
+engine: knitr
+webr:
+  show-startup-message: true
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-warning}
+## Work in progress
+
+This chapter is intended for the session on 11 January 2027. Until then, content and exercises may still change.
+:::
+
+## Preparation
+
+In your project `atacama`, create a new notebook `chapter-2.qmd` as described in [Chapter 1](chapter-1.qmd#your-notebook). Download <a href="../data/annual_rain.csv" download>annual_rain.csv</a> and <a href="../data/winter_extremes.csv" download>winter_extremes.csv</a> and move both files into the folder `data`. The first chunk of the notebook loads the tidyverse:
+
+```r
+library(tidyverse)
+```
+
+## 1 From one year to many
+
+### How much rain falls here in a year?
+
+![Quebrada Matancilla weather station, 1011 m, March 2026. Photo: Dennis Handy, CC BY-NC-SA 4.0](../images/wetterstation-inland.jpg){fig-alt="A fenced measurement plot with a mast and instruments stands at the foot of a bare, stony slope under a blue sky. A person stands inside the fence, and to the right is a board on two posts."}
+
+For annual totals you switch stations compared with Chapter 1. At the coast, many measurements are missing in several years; inland, at least 89% are available for every year.
+
+Eight annual totals are available from the inland station Quebrada Matancilla. Read in the file and look at all rows:
+
+```r
+annual <- read_csv("data/annual_rain.csv")
+annual
+```
+
+`valid_percent` gives the percentage of the possible 10-minute values of a year that are available. For 2026 it is 89%, partly because the year was not yet over when the data were retrieved on 16 December.
+
+Calculate the mean and median of the annual totals, once with and once without 2026. `filter(year != 2026)` keeps all years except 2026.
+
+::: {.check data-label="Mean of the annual totals without 2026" data-unit="mm"}
+::: {.right data-value="5.53" data-tol="0.04"}
+With 2026 it is 8.9 mm. A single year raises the mean by more than half. The median rises only from 4.9 to 5.05 mm.
+:::
+::: {.mistake data-value="8.92" data-tol="0.03"}
+That is the mean of all eight years; 2026 is still included.
+:::
+::: {.mistake data-value="4.9" data-tol="0.01"}
+That is the median without 2026. The mean is what is asked for.
+:::
+::: {.mistake data-value="5.05" data-tol="0.051"}
+That is the median of all eight years.
+:::
+::: {.mistake data-value="32.7" data-tol="0.01"}
+That is the annual total for 2026. The filter keeps exactly the year that is supposed to be dropped: != means “not equal”.
+:::
+::: {.clue}
+The structure is the same as for the storm in Chapter 1: first `filter()`, then `summarise()`.
+:::
+::: {.worked}
+```r
+annual |>
+  filter(year != 2026) |>
+  summarise(
+    mean_mm   = mean(rain_mm),
+    median_mm = median(rain_mm)
+  )
+```
+:::
+:::
+
+Draw the annual totals as a bar chart. You can adapt the code for the bar chart from Chapter 1.
+
+::: {.callout-note collapse="true"}
+## Solution
+
+```r
+ggplot(annual, aes(x = year, y = rain_mm)) +
+  geom_col() +
+  labs(x = "Year", y = "Annual precipitation (mm)",
+       title = "Quebrada Matancilla, 2019-2026")
+```
+
+![](../images/loesung-jahressummen-inland.png){.lightbox fig-alt="Bar chart of the annual totals at the Quebrada Matancilla station from 2019 to 2026. The bars lie between 2.6 and 12.2 mm; only 2026 stands far out at 32.7 mm."}
+:::
+
+::: {.frage}
+**Interpret:** A newspaper asks for the typical annual rainfall at this location. A municipality wants to build a road through a dry riverbed. Which figure do you give to whom, and what do you say about it?
+:::
+
+::: {.callout-note collapse="true"}
+## A good answer includes
+
+- **Newspaper:** The median describes a typical year better, because individual extreme years barely shift it.
+- **Municipality:** For the road, what matters is precisely the extreme that the median hides. An annual total does not help much either, because the danger comes from short, intense rainfall.
+- **Caveat:** Eight years at one site support neither statement with confidence.
+:::
+
+### How misleading are short records? {#short-records}
+
+Imagine your record were only three years long, and chance decides which three:
+
+```r
+annual |>
+  slice_sample(n = 3) |>
+  summarise(mean_mm = mean(rain_mm))
+```
+
+`slice_sample(n = 3)` draws three random rows of the table. Each run draws anew. This is a simplification: `slice_sample()` draws any three of the eight years, including non-consecutive ones and the incomplete 2026. A real record consists of consecutive years, and these can be related.
+
+Run the chunk ten times and note the smallest and the largest value. Anything between 2.9 and 17.5 mm is possible.
+
+Eight years are not enough to examine this behaviour more closely. We therefore take 41 winters (June to August, 1979 to 2019) from a catalogue of extreme rainfall [@matus2026]. Each value is the highest daily total that occurred in a winter anywhere between 23.5° and 27° South in a gridded dataset. Our two stations and Taltal also lie in this strip. These values are not comparable with the measurements of a single station. What carries over is the principle: how strongly the mean of a small sample fluctuates.
+
+Each of the 41 values is an extreme value: the wettest day of a winter in the wettest grid cell of the strip. Their mean therefore describes how intense the wettest winter day typically is, not the usual winter rain. For the following thought experiment we pretend that these 41 winters are the climate itself. They form an urn from which you draw winters and put them back again. The same winter can therefore occur several times in one sample. It stands for a type of winter that can recur. In reality nobody knows the whole urn. How to deal with that is shown in Chapter 4.
+
+Three randomly drawn winters form a [sample](glossary.qmd#sample). Their mean depends on which winters were drawn. If you draw many samples, their means themselves form a distribution. The location of this distribution indicates where the means lie on average, its width how strongly they fluctuate.
+
+::: {.frage}
+**Predict:** You draw many samples and calculate the mean of each. How do the location and width of the distribution change if you draw 10 or 30 winters instead of 3? Sketch the distributions.
+:::
+
+This is how the graphic works: at the top, each of the 41 winters appears as a grey dot. Each click draws one sample of 3, one of 10 and one of 30 winters. 30 years is the usual length of a climate normal period. The graphic colours the winters of the sample of 3 winters blue at the top. At the bottom, each sample mean falls into the histogram for its n, a bar chart that counts how many means fall into each 1-mm range. The latest mean appears as a blue line. From 20 samples onwards, a black bracket below each histogram shows the range in which 90 of 100 means lie. *n* is the number of winters per sample. The number of clicks only makes the histograms smoother, not narrower. *Reset* empties all histograms.
+
+::: {.viz}
+```{ojs}
+//| echo: false
+t = ({
+ de: {
+  locale: "de-DE", one: "1 Stichprobe je n", many: "100 Stichproben je n", reset: "Zurücksetzen",
+  aria1: "Punktdiagramm der 41 Winter. Die Winter der letzten Stichprobe mit n = 3 sind blau hervorgehoben.",
+  aria2: "Drei Histogramme der Stichprobenmittelwerte für Stichproben mit 3, 10 und 30 Wintern. Blaue Linie: neuester Mittelwert. Schwarze Klammer: Bereich, in dem 90 von 100 Mittelwerten liegen.",
+  x1: "Stärkster Tagesniederschlag im Winter (mm)", x2: "Mittelwert der Stichprobe (mm)", count: "Anzahl", all: "alle 41 Winter", this: "Stichprobe (n = 3)",
+  empty: "Grau: die 41 Winterwerte. Es wurde noch keine Stichprobe gezogen.",
+  last: (m, all) => `Letzte Stichprobe mit n = 3: Mittelwert ${m} mm (alle 41 Winter: ${all} mm).`,
+  range: (n, a, b) => `bei n = ${n} zwischen ${a} und ${b} mm`,
+  many_text: (k, r) => `Aus je ${k} Stichproben liegen 90 von 100 Mittelwerten ${r}.`
+ },
+ en: {
+  locale: "en-GB", one: "1 sample per n", many: "100 samples per n", reset: "Reset",
+  aria1: "Dot plot of the 41 winters. The winters of the latest sample with n = 3 are highlighted in blue.",
+  aria2: "Three histograms of sample means for samples of 3, 10 and 30 winters. Blue line: latest mean. Black bracket: range containing 90 of 100 means.",
+  x1: "Wettest day of the winter (mm)", x2: "Sample mean (mm)", count: "Count", all: "all 41 winters", this: "sample (n = 3)",
+  empty: "Grey: the 41 winter values. No sample has been drawn yet.",
+  last: (m, all) => `Latest sample with n = 3: mean ${m} mm (all 41 winters: ${all} mm).`,
+  range: (n, a, b) => `for n = ${n} between ${a} and ${b} mm`,
+  many_text: (k, r) => `From ${k} samples each, 90 of 100 means lie ${r}.`
+ },
+ es: {
+  locale: "es-CL", one: "1 muestra por n", many: "100 muestras por n", reset: "Reiniciar",
+  aria1: "Diagrama de puntos de los 41 inviernos. Los inviernos de la última muestra con n = 3 aparecen resaltados en azul.",
+  aria2: "Tres histogramas de las medias muestrales para muestras de 3, 10 y 30 inviernos. Línea azul: media más reciente. Corchete negro: intervalo que contiene 90 de cada 100 medias.",
+  x1: "Precipitación diaria máxima del invierno (mm)", x2: "Media de la muestra (mm)", count: "Frecuencia", all: "los 41 inviernos", this: "muestra (n = 3)",
+  empty: "Gris: los 41 valores de invierno. Todavía no se ha extraído ninguna muestra.",
+  last: (m, all) => `Última muestra con n = 3: media ${m} mm (los 41 inviernos: ${all} mm).`,
+  range: (n, a, b) => `con n = ${n} entre ${a} y ${b} mm`,
+  many_text: (k, r) => `Con ${k} muestras por n, 90 de cada 100 medias quedan ${r}.`
+ }
+})[document.documentElement.lang.slice(0, 2)]
+```
+
+```{ojs}
+//| echo: false
+viewof drawButtons = Inputs.button([
+  [t.one, () => draw(1)],
+  [t.many, () => draw(100)],
+  [t.reset, () => reset()]
+])
+```
+
+```{ojs}
+//| echo: false
+html`<div class="ergebnis" role="status" aria-live="polite">${message.a}${message.b ? html`<br>${message.b}` : ""}</div>`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: plotWidth, height: 190, marginLeft: 45, marginRight: 70, marginBottom: 46,
+  ariaLabel: t.aria1,
+  style: {fontSize: "13px", color: "#191919", background: "white"},
+  x: {domain: [0, 60], label: t.x1, labelAnchor: "center", labelArrow: false, labelOffset: 36},
+  marks: [
+    Plot.ruleX([trueMean], {stroke: "#191919", strokeDasharray: "4 3"}),
+    Plot.text([trueMean], {x: d => d, text: [t.all], frameAnchor: "top", dx: onRight ? -6 : 6, textAnchor: onRight ? "end" : "start", fill: "#191919", stroke: "white", strokeWidth: 4, paintOrder: "stroke"}),
+    Plot.dot(winters, Plot.dodgeY({
+      x: "rain_mm", r: 5, anchor: "bottom", padding: 1,
+      fill: d => drawn.has(d.year) ? "#257de0" : "#c9c9c9",
+      title: d => `${d.year}: ${fmt(d.rain_mm)} mm`
+    })),
+    latest3 ? Plot.ruleX([latest3.mean], {stroke: "#257de0", strokeWidth: 3}) : null,
+    latest3 ? Plot.text([latest3.mean], {x: d => d, text: [t.this], frameAnchor: "top", dx: labelPos.dx, dy: labelPos.dy, textAnchor: labelPos.anchor, fill: "#191919", stroke: "white", strokeWidth: 4, paintOrder: "stroke"}) : null
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: plotWidth, height: 420, marginLeft: 45, marginRight: 70, marginBottom: 46,
+  ariaLabel: t.aria2,
+  style: {fontSize: "13px", color: "#191919", background: "white"},
+  x: {domain: [0, 60], label: t.x2, labelAnchor: "center", labelArrow: false, labelOffset: 36},
+  y: {label: t.count, ticks: d3.ticks(0, yMax, 3), labelArrow: false, domain: [-0.2 * yMax, yMax]},
+  fy: {domain: NS, label: null, tickFormat: d => `n = ${d}`, padding: 0.2},
+  marks: [
+    Plot.frame({stroke: "#e5e5e5"}),
+    Plot.ruleY(NS, {y: 0, fy: d => d, stroke: "#e5e5e5"}),
+    Plot.rectY(draws, Plot.binX({y: "count"}, {x: "mean", fy: "n", thresholds: d3.range(0, 61, 1), fill: "#c9c9c9", inset: 0.5})),
+    Plot.ruleX([trueMean], {stroke: "#191919", strokeDasharray: "4 3"}),
+    Plot.ruleX(latestAll, {x: "mean", fy: "n", y1: 0, y2: yMax, stroke: "#257de0", strokeWidth: 3}),
+    k >= 20 ? Plot.ruleY(ranges, {x1: "a", x2: "b", y: -0.1 * yMax, fy: "n", stroke: "#191919", strokeWidth: 2}) : null,
+    k >= 20 ? Plot.ruleX(ranges.flatMap(r => [{n: r.n, x: r.a}, {n: r.n, x: r.b}]), {x: "x", fy: "n", y1: -0.15 * yMax, y2: -0.05 * yMax, stroke: "#191919", strokeWidth: 2}) : null
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+NS = [3, 10, 30]
+winters = FileAttachment("/data/winter_extremes.csv").csv({typed: true})
+trueMean = d3.mean(winters, d => d.rain_mm)
+fmt = d => d.toLocaleString(t.locale, {minimumFractionDigits: 1, maximumFractionDigits: 1})
+pick = d3.randomInt(winters.length)
+mutable draws = []
+draw = count => {
+  const added = [];
+  for (let i = 0; i < count; i++) {
+    for (const n of NS) {
+      // mit Zurücklegen: jeder Winter kann mehrmals gezogen werden
+      const s = Array.from({length: n}, () => winters[pick()]);
+      added.push({n, mean: d3.mean(s, d => d.rain_mm), years: s.map(d => d.year)});
+    }
+  }
+  mutable draws = mutable draws.concat(added);
+}
+reset = () => { mutable draws = []; }
+plotWidth = Math.max(300, Math.min(720, width - 40))
+latestAll = NS.map(n => draws.findLast(d => d.n === n)).filter(d => d)
+latest3 = latestAll.find(d => d.n === 3)
+onRight = latest3 ? latest3.mean >= trueMean : false
+labelPos = {
+  // Beschriftung der Stichprobenlinie: weicht eine Zeile nach unten aus, wenn sie seitlich nicht hineinpasst
+  if (!latest3) return null;
+  const x = 45 + (plotWidth - 115) * latest3.mean / 60, need = 125;
+  const roomLeft = x, roomRight = plotWidth - x;
+  if ((onRight ? roomRight : roomLeft) >= need) return {dx: onRight ? 6 : -6, dy: 0, anchor: onRight ? "start" : "end"};
+  const right = roomRight >= roomLeft;
+  return {dx: right ? 6 : -6, dy: 18, anchor: right ? "start" : "end"};
+}
+drawn = new Set(latest3 ? latest3.years : [])
+k = draws.filter(d => d.n === 3).length
+ranges = NS.map(n => {
+  const m = draws.filter(d => d.n === n).map(d => d.mean);
+  return {n, a: d3.quantile(m, 0.05), b: d3.quantile(m, 0.95)};
+})
+yMax = Math.max(10, d3.max(NS, n => d3.max(d3.bin().domain([0, 60]).thresholds(d3.range(0, 61, 1))(draws.filter(d => d.n === n).map(d => d.mean)), b => b.length)))
+message = {
+  if (!latest3) return {a: t.empty};
+  const a = t.last(fmt(latest3.mean), fmt(trueMean));
+  if (k < 20) return {a};
+  return {a, b: t.many_text(k, ranges.map(r => t.range(r.n, fmt(r.a), fmt(r.b))).join(", "))};
+}
+```
+:::
+
+1. Draw individual samples. Which winters shift the mean particularly strongly at n = 3?
+2. Draw at least 100 samples per n. In what way does the result differ from your sketch?
+3. Then draw another 200. Do the histograms become narrower?
+4. Compare n = 3 and n = 30. How much more precise is the mean from ten times as many winters?
+
+::: {.callout-note collapse="true"}
+## A good answer includes
+
+- **Individual winters:** The two wettest winters, at 52.7 and 42.0 mm, pull the mean of a small sample up the most, and the driest, at 6 to 8 mm, pull it down. If such a winter is drawn twice, its effect doubles.
+- **Location:** For every n, the means lie around 21.1 mm, the mean of all 41 winters.
+- **Width:** As n grows, the distribution becomes narrower. 90 of 100 means lie roughly between 13 and 31 mm at n = 3, between 16 and 26 mm at n = 10, and between 18 and 24 mm at n = 30.
+- **More clicks:** Further samples make the histograms smoother, but not narrower. The width depends only on n.
+- **Ten times the data:** From n = 3 to n = 30, the spread of the means falls from about 5.7 to 1.8 mm, that is, to one third. Ten times as many winters make the mean only about three times as precise, because $\sqrt{10} \approx 3.2$.
+- **Shape:** The 41 winters are right-skewed. The means are still clearly skewed at n = 3, and only slightly at n = 30.
+:::
+
+#### The same in R {#same-in-r}
+
+```r
+winters <- read_csv("data/winter_extremes.csv")
+
+set.seed(1)
+means_10 <- replicate(1000, mean(sample(winters$rain_mm, 10, replace = TRUE)))
+sd(means_10)
+```
+
+`sample()` draws ten winters, `mean()` averages them, `replicate()` repeats both a thousand times. `sd()` measures how strongly the thousand means are spread. `set.seed()` fixes the starting point of the random number generator so that you get the same result next time. The [standard deviation](glossary.qmd#standard-deviation) describes how far values typically lie from their mean. The standard deviation of the means of many samples is called the [standard error](glossary.qmd#standard-error). `replace = TRUE` puts every drawn winter [back](glossary.qmd#with-replacement), as in the graphic. Without this argument, `sample()` draws each value at most once.
+
+::: {.check data-label="Spread of the means at n = 10 (standard error)" data-unit="mm"}
+::: {.right data-value="3.15" data-tol="0.25"}
+With `set.seed(1)` you get 3.14 mm. With a different seed the value usually lies between 3.0 and 3.3 mm. The formula in the box below gives 3.17 mm: simulation and formula agree. At n = 3 the spread is almost twice as large.
+:::
+::: {.mistake data-value="10" data-tol="0.1"}
+That is the spread of the 41 individual values. The spread of the means is what is asked for.
+:::
+::: {.mistake data-value="5.75" data-tol="0.4"}
+That fits n = 3. Check the number in sample().
+:::
+::: {.mistake data-value="1.85" data-tol="0.2"}
+That fits n = 30. Check the number in sample().
+:::
+::: {.mistake data-value="21.1" data-tol="0.7"}
+That is the location of the means, not their spread. Use sd() instead of mean().
+:::
+::: {.clue}
+`means_10` contains a thousand means. Which function describes their spread?
+:::
+::: {.worked}
+The code above gives the value with `sd(means_10)`. For n = 3, change only the number in `sample()`.
+:::
+:::
+
+::: {.callout-note collapse="true"}
+## Maths: the standard error
+
+If the values are independent, the mean of $n$ values is spread with
+
+$$SE = \frac{s}{\sqrt{n}}$$
+
+Here $s$ is the standard deviation of the individual values, in this case 10.0 mm. For $n = 10$ this gives 3.2 mm. Because of the square root, you need four times as much data to halve the spread.
+
+Our simulation draws with replacement and therefore matches the formula up to chance.
+:::
+
+#### Back to the station
+
+Unlike in the graphic, here you do not know the whole urn, only a single sample: the eight years of the station. You also have to estimate $s$ from these eight values.
+
+With the formula from the box, you estimate how precise the annual mean of the Quebrada Matancilla station is. `sqrt()` takes the square root, `nrow()` counts the rows of a table.
+
+**Your turn:** Calculate the standard error of the mean of the eight annual totals in `annual`.
+
+::: {.check data-label="Standard error of the annual mean (8 years)" data-unit="mm"}
+::: {.right data-value="3.575" data-tol="0.03"}
+The standard error of the annual mean of 8.9 mm is 3.6 mm. Without 2026 it would be 1.3 mm: a single year almost triples the uncertainty.
+:::
+::: {.mistake data-value="10.11" data-tol="0.05"}
+That is the standard deviation of the annual totals. You still need to divide by the square root of n.
+:::
+::: {.mistake data-value="1.289" data-tol="0.01"}
+That is the value without 2026. All eight years are what is asked for.
+:::
+::: {.mistake data-value="1.264" data-tol="0.01"}
+You divided by n instead of by the square root of n.
+:::
+::: {.mistake data-value="3.822" data-tol="0.03"}
+You divided by the square root of 7. The table has eight rows.
+:::
+::: {.mistake data-value="3.41" data-tol="0.03"}
+That is the standard deviation without 2026. The standard error of all eight years is what is asked for.
+:::
+::: {.mistake data-value="8.925" data-tol="0.03"}
+That is the mean itself, not its uncertainty.
+:::
+::: {.clue}
+The formula in the box: standard deviation of the values divided by the square root of their number.
+:::
+::: {.worked}
+```r
+sd(annual$rain_mm) / sqrt(nrow(annual))
+```
+:::
+:::
+
+::: {.frage}
+**Interpret:** The formula assumes independent years. Why is that questionable for rainfall years, and what does it imply for the 3.6 mm?
+:::
+
+::: {.callout-note collapse="true"}
+## A good answer includes
+
+- **Dependence:** Large-scale climate fluctuations such as El Niño act over several years. Wet and dry years can therefore occur in clusters.
+- **Consequence:** If the years are related, eight years carry less information than eight independent ones. The formula then underestimates the uncertainty.
+- **Further caveats:** The standard deviation is also estimated from only eight values and is itself uncertain. 2026 is incompletely measured.
+:::
+
+## 2 Wrap-up
+
+### What we see and what we don't
+
+| Question | Answer after this chapter |
+|---|---|
+| How certain is it? | The standard error of the annual mean from eight years is 3.6 mm, without 2026 only 1.3 mm. |
+
+A longer record only reduces the random error. If the station stands at an atypical site, its mean remains biased for the region, even after a hundred years. Where stations are located is something you discussed in Chapter 1.
+
+### For discussion
+
+1. The year 2026 is incompletely measured and raises the standard error from 1.3 to 3.6 mm. Would you remove it from the record?
+
+## 3 Homework
+
+### Reading
+
+Answer the questions in a section *Reading* of your notebook, each in a few sentences.
+
+1. **[R for Data Science](https://r4ds.hadley.nz/data-transform), Chapter 3 “Data transformation”, Section 3.6.** The case study uses the table `Batting` from the package `Lahman`. Install it once with `install.packages("Lahman")`.
+    - What does the case study in Section 3.6 have in common with the graphic of the 41 winters?
+2. **[Introduction to Modern Statistics](https://openintro-ims.netlify.app/data-design), Chapter 2 “Study design”, Section 2.1.**
+    - In the thought experiment with the 41 winters, what is the population, what is the parameter, and what is the statistic?
+
+::: {.callout-note collapse="true"}
+## A good answer includes
+
+- **Case study:** The batting average of players with few attempts is spread more widely than that of players with many, just as the means of 3 winters are spread more widely than those of 30. The highest averages therefore often belong to players with very few attempts, just as a single wet year pulls the mean of eight years upwards.
+- **Population, parameter, statistic:** In the thought experiment, the 41 winters are the population, their mean of 21.1 mm is the parameter, and the mean of a drawn sample is the statistic. In reality, the 41 winters are also only a sample of the climate.
+:::
+
+### Done when …
+
+- [ ] Your notebook `chapter-2.qmd` renders to an HTML page with *Render* without errors.
+- [ ] You can explain why eight years of measurements reveal little about a place.
+- [ ] You can explain why the mean of 30 winters fluctuates less than that of 3, and why ten times as many winters make it only about three times as precise.
+
+## References
+
+::: {#refs}
+:::

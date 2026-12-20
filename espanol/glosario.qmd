@@ -1,0 +1,213 @@
+---
+title: "Glosario"
+subtitle: "Términos de los capítulos"
+---
+
+El glosario reúne las definiciones de los capítulos, ordenadas alfabéticamente. Cada entrada indica el lugar en que el término se introduce y se explica con un ejemplo.
+
+## Argumento {#argumento}
+
+::: {.def}
+Un **argumento** es una entrada de una [función](#funcion). Los argumentos con nombre reciben su valor con `=`, por ejemplo `digits = 1`.
+:::
+
+Se introduce en [Capítulo 1, Primeros comandos](capitulo-1.qmd#primeros-comandos).
+
+## Chunk {#chunk}
+
+::: {.def}
+Un **chunk** es un bloque de código en un [notebook](#notebook).
+:::
+
+Se introduce en [Capítulo 1, Programa, entorno de trabajo, notebook](capitulo-1.qmd#programa-entorno-notebook).
+
+## Con reemplazo {#con-reemplazo}
+
+::: {.def}
+Al extraer **con reemplazo**, cada [observación](#observacion) extraída vuelve a la población y puede entrar de nuevo en la misma [muestra](#muestra). En R: `sample(x, n, replace = TRUE)`.
+:::
+
+Se introduce en [Capítulo 2, Lo mismo en R](capitulo-2.qmd#lo-mismo-en-r).
+
+## Desviación estándar {#desviacion-estandar}
+
+::: {.def}
+La **desviación estándar** mide cuánto se dispersan los valores de una [variable](#variable) en torno a su [media](#media):
+
+$$s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}$$
+
+Tiene la misma unidad que los valores. En R: `sd()`.
+:::
+
+Se introduce en [Capítulo 2, Lo mismo en R](capitulo-2.qmd#lo-mismo-en-r).
+
+## Distribución {#distribucion}
+
+::: {.def}
+La **distribución** de una [variable](#variable) indica qué valores aparecen y con qué frecuencia. Es **asimétrica a la derecha** cuando la mayoría de los valores son pequeños y unos pocos valores grandes se extienden lejos hacia la derecha. La [media](#media) queda entonces por encima de la [mediana](#mediana).
+:::
+
+Se introduce en [Capítulo 1, Varias medidas resumen](capitulo-1.qmd#varias-medidas).
+
+## Error estándar {#error-estandar}
+
+::: {.def}
+El **error estándar** es la [desviación estándar](#desviacion-estandar) de una media a lo largo de muchas [muestras](#muestra). Indica cuánto depende la media del azar de la selección. Con valores independientes se cumple
+
+$$SE = \frac{s}{\sqrt{n}}$$
+:::
+
+Se introduce en [Capítulo 2, Lo mismo en R](capitulo-2.qmd#lo-mismo-en-r).
+
+## Función {#funcion}
+
+::: {.def}
+Una **función** es un comando con nombre que recibe entradas y devuelve un resultado. Se llama con su nombre y paréntesis, por ejemplo `mean(rain)`.
+:::
+
+Se introduce en [Capítulo 1, Primeros comandos](capitulo-1.qmd#primeros-comandos).
+
+## IDE {#ide}
+
+::: {.def}
+Véase [RStudio](#rstudio).
+:::
+
+## Media {#media}
+
+::: {.def}
+La **media**, más precisamente la media aritmética, es la suma de todos los valores dividida por su número, y se escribe $\bar{x}$. En R: `mean()`.
+:::
+
+Se introduce en [Capítulo 1, Varias medidas resumen](capitulo-1.qmd#varias-medidas).
+
+## Mediana {#mediana}
+
+::: {.def}
+La **mediana** es el valor central de los valores ordenados de menor a mayor. Como máximo la mitad de los valores queda por debajo de ella y como máximo la mitad por encima. Los valores extremos aislados apenas la desplazan. En R: `median()`.
+:::
+
+Se introduce en [Capítulo 1, Varias medidas resumen](capitulo-1.qmd#varias-medidas).
+
+## Medida resumen {#medida-resumen}
+
+::: {.def}
+Una **medida resumen** condensa muchos valores en un solo número, por ejemplo la suma, la [media](#media) o la [mediana](#mediana).
+:::
+
+Se introduce en [Capítulo 1, Resumir filas](capitulo-1.qmd#resumir-filas).
+
+## Muestra {#muestra}
+
+::: {.def}
+Una **muestra** es una selección de [observaciones](#observacion) de una población más grande. En una muestra aleatoria, el azar decide qué observaciones se seleccionan.
+:::
+
+Se introduce en [Capítulo 2, ¿Cuánto engañan las series de mediciones cortas?](capitulo-2.qmd#series-cortas).
+
+## Notebook {#notebook}
+
+::: {.def}
+Un **notebook** es un archivo que reúne en un solo documento texto, código ejecutable y sus resultados. Un bloque de código en él se llama [chunk](#chunk). Los notebooks de Quarto tienen la extensión `.qmd`.
+:::
+
+Se introduce en [Capítulo 1, Programa, entorno de trabajo, notebook](capitulo-1.qmd#programa-entorno-notebook).
+
+## Objeto {#objeto}
+
+::: {.def}
+Un **objeto** es un espacio de memoria con nombre para uno o varios valores. Se crea mediante una asignación con `<-`. Como su contenido puede cambiar, también se le llama [variable](#variable).
+:::
+
+Se introduce en [Capítulo 1, Primeros comandos](capitulo-1.qmd#primeros-comandos).
+
+## Observación {#observacion}
+
+::: {.def}
+Una **observación** es un caso individual para el que se han registrado los valores de todas las [variables](#variable). En una tabla, cada fila es una observación.
+:::
+
+Se introduce en [Capítulo 1, Su notebook](capitulo-1.qmd#su-notebook).
+
+## Paquete {#paquete}
+
+::: {.def}
+Un **paquete** es una colección de [funciones](#funcion) adicionales para R. Se instala una sola vez y se carga en cada sesión con `library()`.
+:::
+
+Se introduce en [Capítulo 1, Su notebook](capitulo-1.qmd#su-notebook).
+
+## Pipe {#pipe}
+
+::: {.def}
+La **pipe** `|>` pasa el resultado de la izquierda como primer [argumento](#argumento) a la [función](#funcion) de la derecha. `storm |> filter(…)` significa lo mismo que `filter(storm, …)`.
+:::
+
+Se introduce en [Capítulo 1, Seleccionar filas](capitulo-1.qmd#seleccionar-filas).
+
+## R {#r}
+
+::: {.def}
+**R** es un lenguaje de programación para estadística y, a la vez, el programa que ejecuta los comandos escritos en ese lenguaje.
+:::
+
+Se introduce en [Capítulo 1, Programa, entorno de trabajo, notebook](capitulo-1.qmd#programa-entorno-notebook).
+
+## Renderizar {#renderizar}
+
+::: {.def}
+Al **renderizar**, Quarto ejecuta todos los chunks de un [notebook](#notebook) en una sesión de R nueva, de arriba hacia abajo, y reúne texto, código y resultados en un documento.
+:::
+
+Se introduce en [Capítulo 1, El notebook como informe](capitulo-1.qmd#renderizar).
+
+## Reproducibilidad {#reproducibilidad}
+
+::: {.def}
+Un resultado es **reproducible** cuando otras personas pueden generarlo de nuevo con los mismos datos y el mismo código.
+:::
+
+Se introduce en [Capítulo 1, El notebook como informe](capitulo-1.qmd#notebook-como-informe).
+
+## RStudio {#rstudio}
+
+::: {.def}
+**RStudio** es un *entorno de desarrollo integrado*, en inglés *IDE*: un programa que reúne en una sola ventana el editor, la Console de R, la gestión de archivos y la ayuda.
+:::
+
+Se introduce en [Capítulo 1, Programa, entorno de trabajo, notebook](capitulo-1.qmd#programa-entorno-notebook).
+
+## Suma acumulada {#suma-acumulada}
+
+::: {.def}
+La **suma acumulada** asigna a cada valor de una secuencia la suma de todos los valores hasta ese valor inclusive. En R la calcula `cumsum()`.
+:::
+
+Se introduce en [Capítulo 1, El día en el tiempo](capitulo-1.qmd#dia-en-el-tiempo).
+
+## Valor por defecto {#valor-por-defecto}
+
+::: {.def}
+El **valor por defecto** de un [argumento](#argumento) es el valor que R utiliza cuando el argumento no aparece en la llamada.
+:::
+
+Se introduce en [Capítulo 1, Primeros comandos](capitulo-1.qmd#primeros-comandos).
+
+## Variable {#variable}
+
+::: {.def}
+La palabra tiene dos significados.
+
+- **En R**, una variable es otra palabra para un [objeto](#objeto).
+- **En estadística**, una variable es una característica que puede tomar valores distintos en distintas [observaciones](#observacion). En una tabla, cada columna es una variable.
+:::
+
+Se introduce en [Capítulo 1, Primeros comandos](capitulo-1.qmd#primeros-comandos) y [Su notebook](capitulo-1.qmd#su-notebook).
+
+## Vector {#vector}
+
+::: {.def}
+En R, un **vector** es una secuencia ordenada de valores del mismo tipo de datos. Se trata de una estructura de datos, no de un vector en sentido matemático: un vector en R también puede contener texto o fechas.
+:::
+
+Se introduce en [Capítulo 1, Primeros comandos](capitulo-1.qmd#primeros-comandos).

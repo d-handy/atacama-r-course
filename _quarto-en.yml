@@ -1,0 +1,31 @@
+project:
+  output-dir: docs/en
+  render:
+    - english/index.qmd
+    - english/*.qmd
+
+lang: en
+
+website:
+  title: "Methods of Data Collection and Data Analysis"
+  navbar:
+    left:
+      - href: english/index.qmd
+        text: Home
+      - href: english/chapter-1.qmd
+        text: "Chapter 1"
+      - href: english/chapter-2.qmd
+        text: "Chapter 2"
+      - text: "More"
+        menu:
+          - href: english/overview.qmd
+            text: "Course overview"
+          - href: english/background.qmd
+            text: "Background: Atacama and El Niño"
+          - href: english/setup.qmd
+            text: "Setup on your own computer"
+          - href: english/glossary.qmd
+            text: "Glossary"
+      - href: english/using-ai.qmd
+        text: "Using AI"
+  page-footer: "Weather data: Hoffmeister (2018), CRC1211DB, CC BY-NC-SA 4.0. Event catalogue: Matus et al. (2026), CC BY 4.0. Map: Natural Earth."

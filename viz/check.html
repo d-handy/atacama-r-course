@@ -1,16 +1,23 @@
 <script>
 // Self-check: compares a typed result with the expected value and with typical mistakes.
 (() => {
-  const de = document.documentElement.lang.startsWith("de");
-  const t = de ? {
-    check: "Prüfen", hint: "Hinweis anzeigen", solution: "Lösungsweg anzeigen", right: "Richtig. ", wrong: "Noch nicht. ",
-    nan: "Bitte eine Zahl eingeben, zum Beispiel 12,3.",
-    other: "Dieser Wert passt zu keinem der üblichen Fehler. Prüfen Sie, welche Zeilen und welche Spalte in die Rechnung eingehen."
-  } : {
-    check: "Check", hint: "Show hint", solution: "Show solution", right: "Correct. ", wrong: "Not yet. ",
-    nan: "Please enter a number, for example 12.3.",
-    other: "This value matches none of the common mistakes. Check which rows and which column enter the calculation."
-  };
+  const t = ({
+    de: {
+      check: "Prüfen", hint: "Hinweis anzeigen", solution: "Lösungsweg anzeigen", right: "Richtig. ", wrong: "Noch nicht. ",
+      nan: "Bitte eine Zahl eingeben, zum Beispiel 12,3.",
+      other: "Dieser Wert passt zu keinem der üblichen Fehler. Prüfen Sie, welche Zeilen und welche Spalte in die Rechnung eingehen."
+    },
+    en: {
+      check: "Check", hint: "Show hint", solution: "Show solution", right: "Correct. ", wrong: "Not yet. ",
+      nan: "Please enter a number, for example 12.3.",
+      other: "This value matches none of the common mistakes. Check which rows and which column enter the calculation."
+    },
+    es: {
+      check: "Comprobar", hint: "Mostrar pista", solution: "Mostrar solución", right: "Correcto. ", wrong: "Todavía no. ",
+      nan: "Introduzca un número, por ejemplo 12,3.",
+      other: "Este valor no corresponde a ninguno de los errores habituales. Revise qué filas y qué columna entran en el cálculo."
+    }
+  })[document.documentElement.lang.slice(0, 2)];
   document.querySelectorAll(".check").forEach((box, i) => {
     const d = box.dataset, id = "check-" + i;
     const part = c => box.querySelector(":scope > " + c);
@@ -33,7 +40,7 @@
     let tries = 0;
     form.onsubmit = ev => {
       ev.preventDefault();
-      const raw = form.querySelector("input").value.trim().replace(",", ".").replace(/\s*(mm|%)$/, "");
+      const raw = form.querySelector("input").value.trim().replace(",", ".").replace(/\s*(mm|%|h|Uhr)$/, "");
       const x = raw === "" ? NaN : Number(raw);
       if (!Number.isFinite(x)) { out.className = "check-out"; out.textContent = t.nan; return; }
       const ok = [...box.querySelectorAll(":scope > .right")].find(e => near(x, e));

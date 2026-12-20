@@ -1,0 +1,119 @@
+---
+title: "Methods of Data Collection and Data Analysis"
+subtitle: "Statistics with R, using El Niño and rainfall in the Atacama as an example"
+toc: false
+---
+
+::: {.column-margin}
+::: {#fig-karte}
+```{ojs}
+//| echo: false
+{
+  const land = await FileAttachment("/data/countries.geojson").json();
+  const places = [
+    ["Iquique", -20.21, -70.15], ["Tocopilla", -22.09, -70.20], ["Antofagasta", -23.65, -70.40], ["Taltal", -25.41, -70.48], ["Copiapó", -27.37, -70.33]
+  ].map(([name, lat, lon]) => ({name, lat, lon}));
+  // CRC1211 stations 31 and 32, coordinates from the CRC1211DB weather data portal
+  const stations = [{lat: -25.1151, lon: -70.458}, {lat: -25.101, lon: -70.401}];
+  const ring = [[-74, -23.5], [-66, -23.5], [-66, -27], [-74, -27], [-74, -23.5]];
+  const band = {type: "Polygon", coordinates: [ring]};
+  if (d3.geoArea(band) > 2 * Math.PI) ring.reverse();
+  const m = ({
+    de: {bolivia: "BOLIVIEN", argentina: "ARGENTINIEN", area: "Untersuchungsgebiet", ocean: "Pazifik", stations: "Stationen",
+         aria: "Karte Nordchiles mit Iquique, Tocopilla, Antofagasta, Taltal und Copiapó, den beiden Wetterstationen nördlich von Taltal und dem Streifen zwischen 23,5° und 27° Süd."},
+    en: {bolivia: "BOLIVIA", argentina: "ARGENTINA", area: "Study area", ocean: "Pacific", stations: "Stations",
+         aria: "Map of northern Chile with Iquique, Tocopilla, Antofagasta, Taltal and Copiapó, the two weather stations north of Taltal and the band between 23.5° and 27° south."},
+    es: {bolivia: "BOLIVIA", argentina: "ARGENTINA", area: "Área de estudio", ocean: "Pacífico", stations: "Estaciones",
+         aria: "Mapa del norte de Chile con Iquique, Tocopilla, Antofagasta, Taltal y Copiapó, las dos estaciones meteorológicas al norte de Taltal y la franja entre 23,5° y 27° de latitud sur."}
+  })[document.documentElement.lang.slice(0, 2)];
+  const countries = [[m.bolivia, -20.6, -67.2], [m.argentina, -26.0, -66.9], ["CHILE", -27.9, -70.0]];
+  return Plot.plot({
+    width: 300, height: 470,
+    ariaLabel: m.aria,
+    style: {fontSize: "12px", color: "#191919", background: "white"},
+    projection: {type: "mercator", domain: {type: "MultiPoint", coordinates: [[-74, -28.3], [-66, -19.6]]}},
+    marks: [
+      Plot.frame({fill: "#dfe9f2", stroke: null}),
+      Plot.geo(land, {fill: d => d.properties.name === "Chile" ? "#ffffff" : "#f3f1ec", stroke: "#8a8a8a", strokeWidth: 0.8}),
+      Plot.geo(band, {fill: "#e8a33d", fillOpacity: 0.22, stroke: "#c07d16", strokeDasharray: "4,3"}),
+      Plot.text([[m.area, -26.75, -67.0]], {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#8a5a10", fontSize: 11, textAnchor: "middle"}),
+      Plot.text(countries, {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#666666", fontSize: 10}),
+      Plot.text([[m.ocean, -22.0, -72.6]], {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#4a6178", fontStyle: "italic"}),
+      Plot.dot(places, {x: "lon", y: "lat", r: 4, fill: "#1b62b5", stroke: "white", strokeWidth: 1.5}),
+      Plot.text(places, {x: "lon", y: "lat", text: "name", dx: -8, textAnchor: "end", fontWeight: 600, stroke: "#dfe9f2", strokeWidth: 4, fill: "#191919"}),
+      Plot.dot(stations, {x: "lon", y: "lat", symbol: "triangle", r: 4.5, fill: "#b8321f", stroke: "white", strokeWidth: 1}),
+      Plot.text([[m.stations, -25.1, -70.33]], {x: d => d[2], y: d => d[1], text: d => d[0], dx: 6, textAnchor: "start", fontWeight: 600, fill: "#b8321f", stroke: "white", strokeWidth: 3})
+    ]
+  });
+}
+```
+
+Northern Chile with the places and stations on this page. Base map: Natural Earth.
+:::
+:::
+
+The Atacama in northern Chile is the driest desert outside the polar regions. Even so, a weather station on its coast north of Taltal measured almost 45 mm of rain from 16 to 18 August 2026. A second station a few kilometres inland measured 18 mm in these three days, more than in any of the seven years before. The storm brought hail and snow; further north it triggered a mudflow in Iquique and floods in Tocopilla [@dmc2026].
+
+At the same time, a very strong El Niño was developing in the Pacific, by one of the two common indices the strongest since the record began in 1950 ([more on this](background.qmd#record)) [@cpc2026]. In the south of the Atacama, El Niño winters bring more rain on average [@houston2006]. The El Niño is still ongoing, and whether it favoured this storm has not yet been studied. In any case, no single storm could show the relationship itself; for that you need to compare many winters.
+
+In the Atacama, rain can destroy and can bring forth a natural wonder, sometimes on the same stretch of coast. On Ruta 1, the coastal road between Paposo and El Cobre north of the two weather stations, alluvial fans were reactivated, presumably during the August storm. They washed away the road in many places.
+
+![Ruta 1 between Paposo and El Cobre, October 2026. Photo: Dennis Handy, CC BY-NC-SA 4.0](../images/kuestenstrasse.jpg){fig-alt="A coastal road in the desert is covered over a wide area with rubble and large boulders and washed out; in the background the Pacific and an intact section of road."}
+
+On the same stretch of coast, the desert bloomed. Otherwise only scattered, highly specialised species survive there, drawing their moisture from the coastal fog. The desierto florido normally reaches north only as far as Copiapó in the Norte Chico, the “Little North” of Chile, that is, into the south of the Atacama. In 2026, by contrast, it extended far to the north, as far as the coastal city of Iquique.
+
+![Desierto florido on Ruta 1, October 2026. Photo: Dennis Handy, CC BY-NC-SA 4.0](../images/desierto-florido.jpg){fig-alt="A person with a measuring rod walks in the fog across a wide area densely covered with small blue-violet flowers."}
+
+::: {.frage}
+**Research question:** Does El Niño make extreme rainfall in the Atacama heavier, and should a storm like the one in 2026 have come as a surprise?
+:::
+
+Before you start, write down in one or two sentences which answer you expect. At the end of the course you can compare it with the result.
+
+To answer the question with data, it has to become measurable. You have to decide what counts as extreme rainfall, where it is measured and which years count as El Niño years. In the course, the question therefore reads:
+
+::: {.frage}
+**Operationalised:** Is the heaviest daily rainfall of a winter in the band between 23.5° and 27° South, in which Taltal lies, higher in El Niño winters than in other winters? And, based on that, what value could have been expected for an El Niño winter like 2026?
+:::
+
+Each of these decisions can change the result. Which winters count as El Niño winters depends, for example, on which index you use ([more on this](background.qmd#record)).
+
+The data for this are 41 winters from 1979 to 2019 from a published event catalogue. With so few winters, a difference between El Niño winters and the others can also arise by chance. How large it is and how clearly it stands out from chance, you test with statistical methods. To get there, the course leads from the first lines of code in R to regression and machine learning.
+
+The course accompanies the master's course “Methods of Data Collection and Data Analysis” in Geography at the University of Cologne. The data come straight from research. The two weather stations north of Taltal are operated by the Cologne [Collaborative Research Centre 1211 “Earth – Evolution at the dry limit”](https://sfb1211.uni-koeln.de/), and you work with their measurements in Chapter 1.
+
+You do not need any programming experience. The course is also open to anyone who wants to learn statistics with R through self-study.
+
+## How to work with the course
+
+- You work with R and RStudio. In the computer room of the Cologne course, both are installed along with the package `tidyverse`; on your own computer, follow the [setup instructions](setup.qmd).
+- For each chapter you create an empty Quarto notebook in RStudio. By the end it contains your code, your results and your interpretation.
+- Type the code yourself, because while typing you make the mistakes from which you learn R.
+- On the course page you see how the code works and check your results. Graphics illustrate the statistical concepts. The code on the course page runs in your browser.
+- Try each task yourself first and compare afterwards. This also applies to AI tools. How to use them sensibly is described under [Using AI](using-ai.qmd).
+
+The discussion questions at the end of the chapters are also suitable for group work.
+
+## Chapters
+
+| Chapter | What you learn |
+|---|---|
+| [1 What does a station measure?](chapter-1.qmd) | RStudio and notebook, reading and filtering data, sum, mean and median, first charts |
+| [2 Measurement error or extreme event?](chapter-2.qmd) *(in progress)* | Preparing and reshaping data, spread and correlation, sample and standard error, graphics with `ggplot2` |
+| 3 Are winter extremes stronger during El Niño? *(in progress)* | Linear regression |
+| 4 How certain is this? *(in progress)* | Confidence intervals and tests, bootstrap and permutation test |
+| 5 Can an algorithm recognise event types? *(in progress)* | Machine learning: classification, cross-validation, random forest |
+
+All methods and tools of the individual chapters are listed in the [course overview](overview.qmd). You can read more about the Atacama and El Niño under [Background](background.qmd).
+
+## Data
+
+- **Weather stations:** Hoffmeister, D. (2018): Meteorological and soil measurements of the permanent weather stations in the Atacama desert, Chile. CRC1211 Database. [doi:10.5880/CRC1211DB.1](https://doi.org/10.5880/CRC1211DB.1), CC BY-NC-SA 4.0. Values from stations 31 and 32 from the [data portal](https://www.crc1211db.uni-koeln.de/), retrieved on 16 December 2026 and aggregated to hourly and annual totals for the course.
+- **Event catalogue:** Matus, F. et al. (2026): Extreme precipitation events: a comprehensive catalog for northern Chile (17.5°S to 30.0°S). Earth System Science Data 18, 7861–7881. [doi:10.5194/essd-18-7861-2026](https://doi.org/10.5194/essd-18-7861-2026). Data: Zenodo, version of 7 September 2026, [doi:10.5281/zenodo.22647467](https://doi.org/10.5281/zenodo.22647467), CC BY 4.0. For the course: the heaviest daily rainfall of each winter (June to August) from 1979 to 2019 in the band 23.5° to 27° South.
+
+## References
+
+::: {#refs}
+:::
+
+Dennis Handy, University of Cologne. Course material under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), data under the licences named above.

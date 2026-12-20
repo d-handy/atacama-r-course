@@ -1,0 +1,436 @@
+---
+title: "¿Error de medición o evento extremo?"
+subtitle: "Capítulo 2: Muestras y error estándar (en preparación)"
+format:
+  live-html:
+    theme: [cosmo, ../thema.scss]
+    css: ../stil.css
+    toc: true
+    toc-depth: 3
+    toc-expand: 1
+    code-copy: false
+    include-after-body: [../viz/check.html, ../viz/glossar.html, ../viz/sprache.html]
+engine: knitr
+webr:
+  show-startup-message: true
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-warning}
+## En preparación
+
+Este capítulo está pensado para la sesión del 11 de enero de 2027. Hasta entonces, los contenidos y las tareas todavía pueden cambiar.
+:::
+
+## Preparación
+
+Cree en su proyecto `atacama` un nuevo notebook `chapter-2.qmd`, tal como se describe en el [capítulo 1](capitulo-1.qmd#su-notebook). Descargue <a href="../data/annual_rain.csv" download>annual_rain.csv</a> y <a href="../data/winter_extremes.csv" download>winter_extremes.csv</a> y mueva ambos archivos a la carpeta `data`. El primer chunk del notebook carga el tidyverse:
+
+```r
+library(tidyverse)
+```
+
+## 1 De un año a muchos
+
+### ¿Cuánto llueve aquí en un año?
+
+![Estación meteorológica Quebrada Matancilla, 1011 m, marzo de 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0](../images/wetterstation-inland.jpg){fig-alt="Un recinto de medición cercado, con un mástil e instrumentos, al pie de una ladera árida y pedregosa bajo un cielo azul. Dentro de la cerca hay una persona; a su derecha, un letrero sobre dos postes."}
+
+Para los totales anuales, a diferencia del capítulo 1, usted cambia de estación. En la costa faltan muchos valores medidos en varios años; tierra adentro se dispone de al menos el 89 % de los datos en cada año.
+
+De la estación Quebrada Matancilla, en el interior, se dispone de ocho totales anuales. Lea el archivo y observe todas las filas:
+
+```r
+annual <- read_csv("data/annual_rain.csv")
+annual
+```
+
+`valid_percent` indica qué porcentaje de los valores posibles de 10 minutos de un año está disponible. Para 2026 es el 89 %, entre otras razones porque el año aún no había terminado al momento de la descarga, el 16 de diciembre.
+
+Calcule la media y la mediana de los totales anuales, una vez con 2026 y otra sin 2026. `filter(year != 2026)` conserva todos los años excepto 2026.
+
+::: {.check data-label="Media de los totales anuales sin 2026" data-unit="mm"}
+::: {.right data-value="5.53" data-tol="0.04"}
+Con 2026 son 8,9 mm. Un solo año eleva la media en más de la mitad. La mediana solo sube de 4,9 a 5,05 mm.
+:::
+::: {.mistake data-value="8.92" data-tol="0.03"}
+Esa es la media de los ocho años; 2026 todavía está incluido.
+:::
+::: {.mistake data-value="4.9" data-tol="0.01"}
+Esa es la mediana sin 2026. Se busca la media.
+:::
+::: {.mistake data-value="5.05" data-tol="0.051"}
+Esa es la mediana de los ocho años.
+:::
+::: {.mistake data-value="32.7" data-tol="0.01"}
+Ese es el total anual de 2026. El filtro conserva justamente el año que debe quedar fuera: != significa «distinto de».
+:::
+::: {.clue}
+La estructura es la misma que con la tormenta del capítulo 1: primero `filter()`, luego `summarise()`.
+:::
+::: {.worked}
+```r
+annual |>
+  filter(year != 2026) |>
+  summarise(
+    mean_mm   = mean(rain_mm),
+    median_mm = median(rain_mm)
+  )
+```
+:::
+:::
+
+Dibuje los totales anuales como gráfico de barras. Puede adaptar el código del gráfico de barras del capítulo 1.
+
+::: {.callout-note collapse="true"}
+## Solución
+
+```r
+ggplot(annual, aes(x = year, y = rain_mm)) +
+  geom_col() +
+  labs(x = "Year", y = "Annual precipitation (mm)",
+       title = "Quebrada Matancilla, 2019-2026")
+```
+
+![](../images/loesung-jahressummen-inland.png){.lightbox fig-alt="Gráfico de barras de los totales anuales en la estación Quebrada Matancilla de 2019 a 2026. Las barras se sitúan entre 2,6 y 12,2 mm; solo 2026 sobresale claramente con 32,7 mm."}
+:::
+
+::: {.frage}
+**Interprete:** Un periódico pregunta por la precipitación anual típica en este lugar. Un municipio quiere construir un camino que atraviesa un cauce seco. ¿Qué cifra le da usted a cada uno y qué comentario agrega?
+:::
+
+::: {.callout-note collapse="true"}
+## Una buena respuesta incluye
+
+- **Periódico:** La mediana describe mejor un año típico, porque los años extremos aislados apenas la desplazan.
+- **Municipio:** Para el camino importa justamente el extremo que la mediana deja fuera. Tampoco un total anual ayuda mucho, porque lo peligroso son las precipitaciones breves e intensas.
+- **Salvedad:** Ocho años en un solo lugar no sustentan con seguridad ninguna de las dos afirmaciones.
+:::
+
+### ¿Cuánto engañan las series de mediciones cortas? {#series-cortas}
+
+Imagine que su serie de mediciones abarcara solo tres años y que el azar decidiera cuáles:
+
+```r
+annual |>
+  slice_sample(n = 3) |>
+  summarise(mean_mm = mean(rain_mm))
+```
+
+`slice_sample(n = 3)` extrae al azar tres filas de la tabla. Cada ejecución extrae de nuevo. Esto es una simplificación: `slice_sample()` extrae tres cualesquiera de los ocho años, también años no consecutivos y el año incompleto 2026. Una serie de mediciones real consta de años consecutivos, y estos pueden estar relacionados entre sí.
+
+Ejecute el chunk diez veces y anote el valor más pequeño y el más grande. Es posible cualquier resultado entre 2,9 y 17,5 mm.
+
+Ocho años no bastan para estudiar este comportamiento con más detalle. Por eso tomamos 41 inviernos (de junio a agosto, de 1979 a 2019) de un catálogo de precipitaciones extremas [@matus2026]. Cada valor es el total diario más alto que se registró en un invierno en algún punto entre los 23,5° y los 27° de latitud sur en un conjunto de datos en grilla. En esta franja se encuentran también nuestras dos estaciones y Taltal. Estos valores no son comparables con las mediciones de una sola estación. Lo que sí es transferible es el principio: cuánto fluctúa la media de una muestra pequeña.
+
+Cada uno de los 41 valores es un valor extremo: el día más lluvioso de un invierno en la celda de la grilla más lluviosa de la franja. Su media describe, por lo tanto, qué tan intenso suele ser el día de invierno más lluvioso, no la lluvia invernal habitual. Para el siguiente experimento mental, hacemos como si estos 41 inviernos fueran el clima mismo. Forman una urna de la que usted extrae inviernos y los vuelve a depositar. El mismo invierno puede, por lo tanto, aparecer varias veces en una muestra. Representa un tipo de invierno que puede repetirse. En realidad, nadie conoce la urna completa. Cómo se maneja esto lo muestra el capítulo 4.
+
+Tres inviernos extraídos al azar forman una [muestra](glosario.qmd#muestra). Su media depende de qué inviernos se extrajeron. Si se extraen muchas muestras, sus medias forman a su vez una distribución. La posición de esta distribución indica dónde se ubican las medias en promedio; su ancho, cuánto fluctúan.
+
+::: {.frage}
+**Prediga:** Usted extrae muchas muestras y calcula la media de cada una. ¿Cómo cambian la posición y el ancho de la distribución si en lugar de 3 inviernos extrae 10 o 30? Esboce las distribuciones.
+:::
+
+Así funciona el gráfico: arriba, cada uno de los 41 inviernos aparece como un punto gris. Cada clic extrae una muestra de 3, una de 10 y una de 30 inviernos. Treinta años es la duración habitual de un período normal climatológico. El gráfico colorea en azul, arriba, los inviernos de la muestra de 3 inviernos. Abajo, cada media muestral cae en el histograma de su n, un gráfico de barras que cuenta cuántas medias caen en cada intervalo de 1 mm. La media más reciente aparece como una línea azul. A partir de 20 muestras, un corchete negro bajo cada histograma muestra el intervalo en el que se encuentran 90 de cada 100 medias. *n* es el número de inviernos por muestra. El número de clics solo hace que los histogramas sean más suaves, no más estrechos. *Reiniciar* vacía todos los histogramas.
+
+::: {.viz}
+```{ojs}
+//| echo: false
+t = ({
+ de: {
+  locale: "de-DE", one: "1 Stichprobe je n", many: "100 Stichproben je n", reset: "Zurücksetzen",
+  aria1: "Punktdiagramm der 41 Winter. Die Winter der letzten Stichprobe mit n = 3 sind blau hervorgehoben.",
+  aria2: "Drei Histogramme der Stichprobenmittelwerte für Stichproben mit 3, 10 und 30 Wintern. Blaue Linie: neuester Mittelwert. Schwarze Klammer: Bereich, in dem 90 von 100 Mittelwerten liegen.",
+  x1: "Stärkster Tagesniederschlag im Winter (mm)", x2: "Mittelwert der Stichprobe (mm)", count: "Anzahl", all: "alle 41 Winter", this: "Stichprobe (n = 3)",
+  empty: "Grau: die 41 Winterwerte. Es wurde noch keine Stichprobe gezogen.",
+  last: (m, all) => `Letzte Stichprobe mit n = 3: Mittelwert ${m} mm (alle 41 Winter: ${all} mm).`,
+  range: (n, a, b) => `bei n = ${n} zwischen ${a} und ${b} mm`,
+  many_text: (k, r) => `Aus je ${k} Stichproben liegen 90 von 100 Mittelwerten ${r}.`
+ },
+ en: {
+  locale: "en-GB", one: "1 sample per n", many: "100 samples per n", reset: "Reset",
+  aria1: "Dot plot of the 41 winters. The winters of the latest sample with n = 3 are highlighted in blue.",
+  aria2: "Three histograms of sample means for samples of 3, 10 and 30 winters. Blue line: latest mean. Black bracket: range containing 90 of 100 means.",
+  x1: "Wettest day of the winter (mm)", x2: "Sample mean (mm)", count: "Count", all: "all 41 winters", this: "sample (n = 3)",
+  empty: "Grey: the 41 winter values. No sample has been drawn yet.",
+  last: (m, all) => `Latest sample with n = 3: mean ${m} mm (all 41 winters: ${all} mm).`,
+  range: (n, a, b) => `for n = ${n} between ${a} and ${b} mm`,
+  many_text: (k, r) => `From ${k} samples each, 90 of 100 means lie ${r}.`
+ },
+ es: {
+  locale: "es-CL", one: "1 muestra por n", many: "100 muestras por n", reset: "Reiniciar",
+  aria1: "Diagrama de puntos de los 41 inviernos. Los inviernos de la última muestra con n = 3 aparecen resaltados en azul.",
+  aria2: "Tres histogramas de las medias muestrales para muestras de 3, 10 y 30 inviernos. Línea azul: media más reciente. Corchete negro: intervalo que contiene 90 de cada 100 medias.",
+  x1: "Precipitación diaria máxima del invierno (mm)", x2: "Media de la muestra (mm)", count: "Frecuencia", all: "los 41 inviernos", this: "muestra (n = 3)",
+  empty: "Gris: los 41 valores de invierno. Todavía no se ha extraído ninguna muestra.",
+  last: (m, all) => `Última muestra con n = 3: media ${m} mm (los 41 inviernos: ${all} mm).`,
+  range: (n, a, b) => `con n = ${n} entre ${a} y ${b} mm`,
+  many_text: (k, r) => `Con ${k} muestras por n, 90 de cada 100 medias quedan ${r}.`
+ }
+})[document.documentElement.lang.slice(0, 2)]
+```
+
+```{ojs}
+//| echo: false
+viewof drawButtons = Inputs.button([
+  [t.one, () => draw(1)],
+  [t.many, () => draw(100)],
+  [t.reset, () => reset()]
+])
+```
+
+```{ojs}
+//| echo: false
+html`<div class="ergebnis" role="status" aria-live="polite">${message.a}${message.b ? html`<br>${message.b}` : ""}</div>`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: plotWidth, height: 190, marginLeft: 45, marginRight: 70, marginBottom: 46,
+  ariaLabel: t.aria1,
+  style: {fontSize: "13px", color: "#191919", background: "white"},
+  x: {domain: [0, 60], label: t.x1, labelAnchor: "center", labelArrow: false, labelOffset: 36},
+  marks: [
+    Plot.ruleX([trueMean], {stroke: "#191919", strokeDasharray: "4 3"}),
+    Plot.text([trueMean], {x: d => d, text: [t.all], frameAnchor: "top", dx: onRight ? -6 : 6, textAnchor: onRight ? "end" : "start", fill: "#191919", stroke: "white", strokeWidth: 4, paintOrder: "stroke"}),
+    Plot.dot(winters, Plot.dodgeY({
+      x: "rain_mm", r: 5, anchor: "bottom", padding: 1,
+      fill: d => drawn.has(d.year) ? "#257de0" : "#c9c9c9",
+      title: d => `${d.year}: ${fmt(d.rain_mm)} mm`
+    })),
+    latest3 ? Plot.ruleX([latest3.mean], {stroke: "#257de0", strokeWidth: 3}) : null,
+    latest3 ? Plot.text([latest3.mean], {x: d => d, text: [t.this], frameAnchor: "top", dx: labelPos.dx, dy: labelPos.dy, textAnchor: labelPos.anchor, fill: "#191919", stroke: "white", strokeWidth: 4, paintOrder: "stroke"}) : null
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: plotWidth, height: 420, marginLeft: 45, marginRight: 70, marginBottom: 46,
+  ariaLabel: t.aria2,
+  style: {fontSize: "13px", color: "#191919", background: "white"},
+  x: {domain: [0, 60], label: t.x2, labelAnchor: "center", labelArrow: false, labelOffset: 36},
+  y: {label: t.count, ticks: d3.ticks(0, yMax, 3), labelArrow: false, domain: [-0.2 * yMax, yMax]},
+  fy: {domain: NS, label: null, tickFormat: d => `n = ${d}`, padding: 0.2},
+  marks: [
+    Plot.frame({stroke: "#e5e5e5"}),
+    Plot.ruleY(NS, {y: 0, fy: d => d, stroke: "#e5e5e5"}),
+    Plot.rectY(draws, Plot.binX({y: "count"}, {x: "mean", fy: "n", thresholds: d3.range(0, 61, 1), fill: "#c9c9c9", inset: 0.5})),
+    Plot.ruleX([trueMean], {stroke: "#191919", strokeDasharray: "4 3"}),
+    Plot.ruleX(latestAll, {x: "mean", fy: "n", y1: 0, y2: yMax, stroke: "#257de0", strokeWidth: 3}),
+    k >= 20 ? Plot.ruleY(ranges, {x1: "a", x2: "b", y: -0.1 * yMax, fy: "n", stroke: "#191919", strokeWidth: 2}) : null,
+    k >= 20 ? Plot.ruleX(ranges.flatMap(r => [{n: r.n, x: r.a}, {n: r.n, x: r.b}]), {x: "x", fy: "n", y1: -0.15 * yMax, y2: -0.05 * yMax, stroke: "#191919", strokeWidth: 2}) : null
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+NS = [3, 10, 30]
+winters = FileAttachment("/data/winter_extremes.csv").csv({typed: true})
+trueMean = d3.mean(winters, d => d.rain_mm)
+fmt = d => d.toLocaleString(t.locale, {minimumFractionDigits: 1, maximumFractionDigits: 1})
+pick = d3.randomInt(winters.length)
+mutable draws = []
+draw = count => {
+  const added = [];
+  for (let i = 0; i < count; i++) {
+    for (const n of NS) {
+      // mit Zurücklegen: jeder Winter kann mehrmals gezogen werden
+      const s = Array.from({length: n}, () => winters[pick()]);
+      added.push({n, mean: d3.mean(s, d => d.rain_mm), years: s.map(d => d.year)});
+    }
+  }
+  mutable draws = mutable draws.concat(added);
+}
+reset = () => { mutable draws = []; }
+plotWidth = Math.max(300, Math.min(720, width - 40))
+latestAll = NS.map(n => draws.findLast(d => d.n === n)).filter(d => d)
+latest3 = latestAll.find(d => d.n === 3)
+onRight = latest3 ? latest3.mean >= trueMean : false
+labelPos = {
+  // Beschriftung der Stichprobenlinie: weicht eine Zeile nach unten aus, wenn sie seitlich nicht hineinpasst
+  if (!latest3) return null;
+  const x = 45 + (plotWidth - 115) * latest3.mean / 60, need = 125;
+  const roomLeft = x, roomRight = plotWidth - x;
+  if ((onRight ? roomRight : roomLeft) >= need) return {dx: onRight ? 6 : -6, dy: 0, anchor: onRight ? "start" : "end"};
+  const right = roomRight >= roomLeft;
+  return {dx: right ? 6 : -6, dy: 18, anchor: right ? "start" : "end"};
+}
+drawn = new Set(latest3 ? latest3.years : [])
+k = draws.filter(d => d.n === 3).length
+ranges = NS.map(n => {
+  const m = draws.filter(d => d.n === n).map(d => d.mean);
+  return {n, a: d3.quantile(m, 0.05), b: d3.quantile(m, 0.95)};
+})
+yMax = Math.max(10, d3.max(NS, n => d3.max(d3.bin().domain([0, 60]).thresholds(d3.range(0, 61, 1))(draws.filter(d => d.n === n).map(d => d.mean)), b => b.length)))
+message = {
+  if (!latest3) return {a: t.empty};
+  const a = t.last(fmt(latest3.mean), fmt(trueMean));
+  if (k < 20) return {a};
+  return {a, b: t.many_text(k, ranges.map(r => t.range(r.n, fmt(r.a), fmt(r.b))).join(", "))};
+}
+```
+:::
+
+1. Extraiga muestras individuales. ¿Qué inviernos desplazan la media con especial fuerza cuando n = 3?
+2. Extraiga al menos 100 muestras por n. ¿En qué difiere el resultado de su esbozo?
+3. Después, extraiga otras 200. ¿Se vuelven más estrechos los histogramas?
+4. Compare n = 3 y n = 30. ¿Cuánto más precisa es la media obtenida de diez veces más inviernos?
+
+::: {.callout-note collapse="true"}
+## Una buena respuesta incluye
+
+- **Inviernos individuales:** Los dos inviernos más lluviosos, con 52,7 y 42,0 mm, son los que más elevan la media de una muestra pequeña; los más secos, con 6 a 8 mm, la bajan. Si uno de esos inviernos se extrae dos veces, su efecto se duplica.
+- **Posición:** Para cada n, las medias se ubican en torno a 21,1 mm, la media de los 41 inviernos.
+- **Ancho:** A medida que n crece, la distribución se vuelve más estrecha. 90 de cada 100 medias se encuentran, con n = 3, aproximadamente entre 13 y 31 mm; con n = 10, entre 16 y 26 mm; con n = 30, entre 18 y 24 mm.
+- **Más clics:** Más muestras hacen que los histogramas sean más suaves, pero no más estrechos. El ancho depende solo de n.
+- **Diez veces más datos:** De n = 3 a n = 30, la dispersión de las medias baja de unos 5,7 a 1,8 mm, es decir, a un tercio. Diez veces más inviernos hacen que la media sea solo unas tres veces más precisa, porque $\sqrt{10} \approx 3{,}2$.
+- **Forma:** Los 41 inviernos son asimétricos a la derecha. Las medias todavía lo son claramente con n = 3; con n = 30, solo un poco.
+:::
+
+#### Lo mismo en R {#lo-mismo-en-r}
+
+```r
+winters <- read_csv("data/winter_extremes.csv")
+
+set.seed(1)
+means_10 <- replicate(1000, mean(sample(winters$rain_mm, 10, replace = TRUE)))
+sd(means_10)
+```
+
+`sample()` extrae diez inviernos, `mean()` calcula su media, `replicate()` repite ambas cosas mil veces. `sd()` mide cuánto se dispersan las mil medias. `set.seed()` fija el punto de partida del generador de números aleatorios, para que la próxima vez usted obtenga el mismo resultado. La [desviación estándar](glosario.qmd#desviacion-estandar) describe a qué distancia de su media se encuentran típicamente los valores. La desviación estándar de las medias de muchas muestras se llama [error estándar](glosario.qmd#error-estandar). `replace = TRUE` [devuelve](glosario.qmd#con-reemplazo) a la urna cada invierno extraído, como en el gráfico. Sin este argumento, `sample()` extrae cada valor como máximo una vez.
+
+::: {.check data-label="Dispersión de las medias con n = 10 (error estándar)" data-unit="mm"}
+::: {.right data-value="3.15" data-tol="0.25"}
+Con `set.seed(1)` obtiene 3,14 mm. Con otro valor inicial, el resultado suele estar entre 3,0 y 3,3 mm. La fórmula del recuadro de abajo da 3,17 mm: la simulación y la fórmula coinciden. Con n = 3, la dispersión es casi el doble.
+:::
+::: {.mistake data-value="10" data-tol="0.1"}
+Esa es la dispersión de los 41 valores individuales. Se busca la dispersión de las medias.
+:::
+::: {.mistake data-value="5.75" data-tol="0.4"}
+Eso corresponde a n = 3. Revise el número en sample().
+:::
+::: {.mistake data-value="1.85" data-tol="0.2"}
+Eso corresponde a n = 30. Revise el número en sample().
+:::
+::: {.mistake data-value="21.1" data-tol="0.7"}
+Esa es la posición de las medias, no su dispersión. Use sd() en lugar de mean().
+:::
+::: {.clue}
+`means_10` contiene mil medias. ¿Qué función describe su dispersión?
+:::
+::: {.worked}
+El código de arriba entrega el valor con `sd(means_10)`. Para n = 3, cambie solo el número en `sample()`.
+:::
+:::
+
+::: {.callout-note collapse="true"}
+## Matemática: el error estándar
+
+Si los valores son independientes, la media de $n$ valores se dispersa con
+
+$$SE = \frac{s}{\sqrt{n}}$$
+
+Aquí $s$ es la desviación estándar de los valores individuales, en este caso 10,0 mm. Para $n = 10$ esto da 3,2 mm. Debido a la raíz, se necesita cuatro veces más datos para reducir la dispersión a la mitad.
+
+Nuestra simulación extrae con reemplazo y por eso coincide con la fórmula, salvo por el azar.
+:::
+
+#### De vuelta a la estación
+
+A diferencia del gráfico, aquí usted no conoce la urna completa, sino una sola muestra: los ocho años de la estación. También $s$ debe estimarlo a partir de estos ocho valores.
+
+Con la fórmula del recuadro, usted estima qué tan precisa es la media anual de la estación Quebrada Matancilla. `sqrt()` calcula la raíz cuadrada, `nrow()` cuenta las filas de una tabla.
+
+**Ahora usted:** Calcule el error estándar de la media de los ocho totales anuales en `annual`.
+
+::: {.check data-label="Error estándar de la media anual (8 años)" data-unit="mm"}
+::: {.right data-value="3.575" data-tol="0.03"}
+El error estándar de la media anual de 8,9 mm es de 3,6 mm. Sin 2026 sería de 1,3 mm: un solo año casi triplica la incertidumbre.
+:::
+::: {.mistake data-value="10.11" data-tol="0.05"}
+Esa es la desviación estándar de los totales anuales. Divida además por la raíz de n.
+:::
+::: {.mistake data-value="1.289" data-tol="0.01"}
+Ese es el valor sin 2026. Se buscan los ocho años.
+:::
+::: {.mistake data-value="1.264" data-tol="0.01"}
+Usted dividió por n en lugar de por la raíz de n.
+:::
+::: {.mistake data-value="3.822" data-tol="0.03"}
+Usted dividió por la raíz de 7. La tabla tiene ocho filas.
+:::
+::: {.mistake data-value="3.41" data-tol="0.03"}
+Esa es la desviación estándar sin 2026. Se busca el error estándar de los ocho años.
+:::
+::: {.mistake data-value="8.925" data-tol="0.03"}
+Esa es la media misma, no su incertidumbre.
+:::
+::: {.clue}
+La fórmula del recuadro: desviación estándar de los valores dividida por la raíz de su cantidad.
+:::
+::: {.worked}
+```r
+sd(annual$rain_mm) / sqrt(nrow(annual))
+```
+:::
+:::
+
+::: {.frage}
+**Interprete:** La fórmula supone años independientes. ¿Por qué esto es cuestionable para años de precipitación y qué se deduce de ello para los 3,6 mm?
+:::
+
+::: {.callout-note collapse="true"}
+## Una buena respuesta incluye
+
+- **Dependencia:** Las fluctuaciones climáticas de gran escala, como El Niño, actúan durante varios años. Por eso, los años húmedos y los secos pueden presentarse agrupados.
+- **Consecuencia:** Si los años están relacionados entre sí, ocho años aportan menos información que ocho años independientes. En ese caso, la fórmula subestima la incertidumbre.
+- **Otras salvedades:** También la desviación estándar se estima a partir de solo ocho valores y es ella misma incierta. 2026 está medido de forma incompleta.
+:::
+
+## 2 Cierre
+
+### Lo que vemos y lo que no
+
+| Pregunta | Respuesta después de este capítulo |
+|---|---|
+| ¿Qué tan seguro es? | El error estándar de la media anual a partir de ocho años es de 3,6 mm; sin 2026, solo de 1,3 mm. |
+
+Una serie más larga solo reduce el error aleatorio. Si la estación se encuentra en un lugar atípico, su media sigue sesgada para la región, incluso después de cien años. Dónde se ubican las estaciones, usted lo discutió en el capítulo 1.
+
+### Para discutir
+
+1. El año 2026 está medido de forma incompleta y eleva el error estándar de 1,3 a 3,6 mm. ¿Lo eliminaría usted de la serie?
+
+## 3 Tarea
+
+### Lectura
+
+Responda las preguntas en una sección *Lectura* de su notebook, cada una en pocas oraciones.
+
+1. **[R for Data Science](https://r4ds.hadley.nz/data-transform), capítulo 3 «Data transformation», sección 3.6.** El estudio de caso usa la tabla `Batting` del paquete `Lahman`. Instálelo una vez con `install.packages("Lahman")`.
+    - ¿Qué tiene en común el estudio de caso de la sección 3.6 con el gráfico de los 41 inviernos?
+2. **[Introduction to Modern Statistics](https://openintro-ims.netlify.app/data-design), capítulo 2 «Study design», sección 2.1.**
+    - En el experimento mental con los 41 inviernos, ¿cuál es la población, cuál el parámetro y cuál el estadístico?
+
+::: {.callout-note collapse="true"}
+## Una buena respuesta incluye
+
+- **Estudio de caso:** El promedio de bateo de los jugadores con pocos intentos se dispersa más que el de los jugadores con muchos, así como las medias de 3 inviernos se dispersan más que las de 30. Por eso, los promedios más altos los tienen a menudo jugadores con muy pocos intentos, del mismo modo que un solo año lluvioso eleva la media de ocho años.
+- **Población, parámetro, estadístico:** En el experimento mental, los 41 inviernos son la población, su media de 21,1 mm es el parámetro y la media de una muestra extraída es el estadístico. En realidad, también los 41 inviernos son solo una muestra del clima.
+:::
+
+### Listo cuando …
+
+- [ ] Su notebook `chapter-2.qmd` se convierte sin errores en una página HTML con *Render*.
+- [ ] Puede fundamentar por qué ocho años de mediciones revelan poco sobre un lugar.
+- [ ] Puede explicar por qué la media de 30 inviernos fluctúa menos que la de 3 y por qué diez veces más inviernos la hacen solo unas tres veces más precisa.
+
+## Referencias
+
+::: {#refs}
+:::

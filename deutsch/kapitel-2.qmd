@@ -1,15 +1,43 @@
-<!--
-Entwurf, am 20.12.2026 aus Kapitel 1 verschoben. Wird in Kapitel 2 eingearbeitet.
-Quarto rendert Dateien mit führendem Unterstrich nicht.
--->
+---
+title: "Messfehler oder Extremereignis?"
+subtitle: "Kapitel 2: Stichproben und Standardfehler (in Arbeit)"
+format:
+  live-html:
+    theme: [cosmo, ../thema.scss]
+    css: ../stil.css
+    toc: true
+    toc-depth: 3
+    toc-expand: 1
+    code-copy: false
+    include-after-body: [../viz/check.html, ../viz/glossar.html, ../viz/sprache.html]
+engine: knitr
+webr:
+  show-startup-message: true
+---
 
-## 4 Von einem Jahr zu vielen
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-warning}
+## In Arbeit
+
+Dieses Kapitel ist für die Sitzung am 11. Januar 2027 gedacht. Bis dahin können sich Inhalte und Aufgaben noch ändern.
+:::
+
+## Vorbereitung
+
+Legen Sie in Ihrem Projekt `atacama` ein neues Notebook `chapter-2.qmd` an, wie in [Kapitel 1](kapitel-1.qmd#ihr-notebook) beschrieben. Laden Sie <a href="../data/annual_rain.csv" download>annual_rain.csv</a> und <a href="../data/winter_extremes.csv" download>winter_extremes.csv</a> herunter und verschieben Sie beide Dateien in den Ordner `data`. Der erste Chunk des Notebooks lädt das tidyverse:
+
+```r
+library(tidyverse)
+```
+
+## 1 Von einem Jahr zu vielen
 
 ### Wie viel regnet es hier im Jahr?
 
 ![Wetterstation Quebrada Matancilla, 1011 m, März 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0](../images/wetterstation-inland.jpg){fig-alt="Ein umzäuntes Messfeld mit einem Mast und Geräten steht am Fuß eines kargen, steinigen Hangs unter blauem Himmel. Im Zaun steht eine Person, rechts daneben eine Tafel auf zwei Stangen."}
 
-Für Jahressummen wechseln Sie die Station. An der Küste fehlen in mehreren Jahren viele Messwerte, landeinwärts liegen für jedes Jahr mindestens 89 % vor.
+Für Jahressummen wechseln Sie gegenüber Kapitel 1 die Station. An der Küste fehlen in mehreren Jahren viele Messwerte, landeinwärts liegen für jedes Jahr mindestens 89 % vor.
 
 Von der Station Quebrada Matancilla landeinwärts liegen acht Jahressummen vor. Lesen Sie die Datei ein und sehen Sie sich alle Zeilen an:
 
@@ -39,7 +67,7 @@ Das ist der Median aller acht Jahre.
 Das ist die Jahressumme 2026. Der Filter behält gerade das Jahr, das entfallen soll: != bedeutet „ungleich“.
 :::
 ::: {.clue}
-Der Aufbau ist derselbe wie beim Sturm: erst `filter()`, dann `summarise()`.
+Der Aufbau ist derselbe wie beim Sturm in Kapitel 1: erst `filter()`, dann `summarise()`.
 :::
 ::: {.worked}
 ```r
@@ -53,7 +81,7 @@ annual |>
 :::
 :::
 
-Zeichnen Sie die Jahressummen als Säulendiagramm. Den Code vom Sturm können Sie anpassen.
+Zeichnen Sie die Jahressummen als Säulendiagramm. Den Code für das Säulendiagramm aus Kapitel 1 können Sie anpassen.
 
 ::: {.callout-note collapse="true"}
 ## Lösung
@@ -109,7 +137,8 @@ So funktioniert die Grafik: Oben steht jeder der 41 Winter als grauer Punkt. Jed
 ::: {.viz}
 ```{ojs}
 //| echo: false
-t = document.documentElement.lang.startsWith("de") ? ({
+t = ({
+ de: {
   locale: "de-DE", one: "1 Stichprobe je n", many: "100 Stichproben je n", reset: "Zurücksetzen",
   aria1: "Punktdiagramm der 41 Winter. Die Winter der letzten Stichprobe mit n = 3 sind blau hervorgehoben.",
   aria2: "Drei Histogramme der Stichprobenmittelwerte für Stichproben mit 3, 10 und 30 Wintern. Blaue Linie: neuester Mittelwert. Schwarze Klammer: Bereich, in dem 90 von 100 Mittelwerten liegen.",
@@ -118,7 +147,8 @@ t = document.documentElement.lang.startsWith("de") ? ({
   last: (m, all) => `Letzte Stichprobe mit n = 3: Mittelwert ${m} mm (alle 41 Winter: ${all} mm).`,
   range: (n, a, b) => `bei n = ${n} zwischen ${a} und ${b} mm`,
   many_text: (k, r) => `Aus je ${k} Stichproben liegen 90 von 100 Mittelwerten ${r}.`
-}) : ({
+ },
+ en: {
   locale: "en-GB", one: "1 sample per n", many: "100 samples per n", reset: "Reset",
   aria1: "Dot plot of the 41 winters. The winters of the latest sample with n = 3 are highlighted in blue.",
   aria2: "Three histograms of sample means for samples of 3, 10 and 30 winters. Blue line: latest mean. Black bracket: range containing 90 of 100 means.",
@@ -127,7 +157,18 @@ t = document.documentElement.lang.startsWith("de") ? ({
   last: (m, all) => `Latest sample with n = 3: mean ${m} mm (all 41 winters: ${all} mm).`,
   range: (n, a, b) => `for n = ${n} between ${a} and ${b} mm`,
   many_text: (k, r) => `From ${k} samples each, 90 of 100 means lie ${r}.`
-})
+ },
+ es: {
+  locale: "es-CL", one: "1 muestra por n", many: "100 muestras por n", reset: "Reiniciar",
+  aria1: "Diagrama de puntos de los 41 inviernos. Los inviernos de la última muestra con n = 3 aparecen resaltados en azul.",
+  aria2: "Tres histogramas de las medias muestrales para muestras de 3, 10 y 30 inviernos. Línea azul: media más reciente. Corchete negro: intervalo que contiene 90 de cada 100 medias.",
+  x1: "Precipitación diaria máxima del invierno (mm)", x2: "Media de la muestra (mm)", count: "Frecuencia", all: "los 41 inviernos", this: "muestra (n = 3)",
+  empty: "Gris: los 41 valores de invierno. Todavía no se ha extraído ninguna muestra.",
+  last: (m, all) => `Última muestra con n = 3: media ${m} mm (los 41 inviernos: ${all} mm).`,
+  range: (n, a, b) => `con n = ${n} entre ${a} y ${b} mm`,
+  many_text: (k, r) => `Con ${k} muestras por n, 90 de cada 100 medias quedan ${r}.`
+ }
+})[document.documentElement.lang.slice(0, 2)]
 ```
 
 ```{ojs}
@@ -351,78 +392,45 @@ sd(annual$rain_mm) / sqrt(nrow(annual))
 - **Weitere Vorbehalte:** Auch die Standardabweichung ist aus nur acht Werten geschätzt und selbst unsicher. 2026 ist unvollständig gemessen.
 :::
 
-# Aus dem Abschluss von Kapitel 1
+## 2 Abschluss
 
-Tabellenzeile in „Was wir sehen und was nicht“:
+### Was wir sehen und was nicht
 
 | Frage | Antwort nach diesem Kapitel |
 |---|---|
-| Wie sicher ist es? | Der Standardfehler des Jahresmittels aus acht Jahren beträgt 3,6 mm, ohne 2026 nur 1,3 mm. Ob die Messwerte selbst stimmen, prüfen wir in Kapitel 2. |
+| Wie sicher ist es? | Der Standardfehler des Jahresmittels aus acht Jahren beträgt 3,6 mm, ohne 2026 nur 1,3 mm. |
 
-Aus dem Absatz zu den Standorten:
+Eine längere Reihe verkleinert nur den Zufallsfehler. Steht die Station an einem untypischen Ort, bleibt ihr Mittelwert für die Region verzerrt, auch nach hundert Jahren. Wo Stationen stehen, haben Sie in Kapitel 1 diskutiert.
 
-Eine längere Reihe verkleinert nur den Zufallsfehler. Steht die Station an einem untypischen Ort, bleibt ihr Mittelwert für die Region verzerrt, auch nach hundert Jahren.
+### Zur Diskussion
 
-Diskussionsfrage:
+1. Das Jahr 2026 ist unvollständig gemessen und hebt den Standardfehler von 1,3 auf 3,6 mm. Würden Sie es aus der Reihe streichen?
 
-3. Das Jahr 2026 ist unvollständig gemessen und hebt den Standardfehler von 1,3 auf 3,6 mm. Würden Sie es aus der Reihe streichen?
+## 3 Hausaufgabe
 
-# Aus der Hausaufgabe von Kapitel 1
+### Lektüre
 
-Lektüre: [R for Data Science](https://r4ds.hadley.nz/data-transform), Abschnitt 3.6, Fallstudie mit der Tabelle `Batting` aus dem Paket `Lahman` (`install.packages("Lahman")`).
+Beantworten Sie die Fragen in einem Abschnitt *Lektüre* Ihres Notebooks, jeweils in wenigen Sätzen.
 
-- Was hat die Fallstudie in Abschnitt 3.6 mit der Grafik zu den 41 Wintern gemeinsam?
+1. **[R for Data Science](https://r4ds.hadley.nz/data-transform), Kapitel 3 „Data transformation“, Abschnitt 3.6.** Die Fallstudie verwendet die Tabelle `Batting` aus dem Paket `Lahman`. Installieren Sie es einmal mit `install.packages("Lahman")`.
+    - Was hat die Fallstudie in Abschnitt 3.6 mit der Grafik zu den 41 Wintern gemeinsam?
+2. **[Introduction to Modern Statistics](https://openintro-ims.netlify.app/data-design), Kapitel 2 „Study design“, Abschnitt 2.1.**
+    - Was ist im Gedankenexperiment mit den 41 Wintern die Grundgesamtheit, was der Parameter, was die Statistik?
 
-Lektüre: [Introduction to Modern Statistics](https://openintro-ims.netlify.app/data-design), Abschnitt 2.1.
-
-- Was ist im Gedankenexperiment mit den 41 Wintern die Grundgesamtheit, was der Parameter, was die Statistik?
-
-Musterantwort:
+::: {.callout-note collapse="true"}
+## Eine gute Antwort enthält
 
 - **Fallstudie:** Die Trefferquote von Spielern mit wenigen Versuchen streut stärker als die von Spielern mit vielen, wie die Mittelwerte von 3 Wintern stärker streuen als die von 30. Die höchsten Quoten haben deshalb oft Spieler mit sehr wenigen Versuchen, so wie ein einziges nasses Jahr das Mittel aus acht Jahren nach oben zieht.
 - **Grundgesamtheit, Parameter, Statistik:** Im Gedankenexperiment sind die 41 Winter die Grundgesamtheit, ihr Mittelwert von 21,1 mm ist der Parameter, der Mittelwert einer gezogenen Stichprobe die Statistik. In Wirklichkeit sind auch die 41 Winter nur eine Stichprobe des Klimas.
+:::
 
-Fertig, wenn:
+### Fertig, wenn …
 
+- [ ] Ihr Notebook `chapter-2.qmd` mit *Render* ohne Fehler zu einer HTML-Seite wird.
 - [ ] Sie begründen können, warum acht Messjahre wenig über einen Ort verraten.
 - [ ] Sie erklären können, warum der Mittelwert von 30 Wintern weniger schwankt als der von 3 und warum zehnmal so viele Winter ihn nur etwa dreimal so genau machen.
 
-# Glossareinträge aus Kapitel 1
+## Literatur
 
-## Mit Zurücklegen {#mit-zuruecklegen}
-
-::: {.def}
-Beim Ziehen **mit Zurücklegen** kommt jede gezogene [Beobachtung](#beobachtung) zurück in die Gesamtheit und kann erneut in dieselbe [Stichprobe](#stichprobe) gelangen. In R: `sample(x, n, replace = TRUE)`.
+::: {#refs}
 :::
-
-Eingeführt in [Kapitel 1, Dasselbe in R](kapitel-1.qmd#dasselbe-in-r).
-
-## Standardabweichung {#standardabweichung}
-
-::: {.def}
-Die **Standardabweichung** misst, wie weit die Werte einer [Variable](#variable) um ihren [Mittelwert](#mittelwert) streuen:
-
-$$s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}$$
-
-Sie hat dieselbe Einheit wie die Werte. In R: `sd()`.
-:::
-
-Eingeführt in [Kapitel 1, Dasselbe in R](kapitel-1.qmd#dasselbe-in-r).
-
-## Standardfehler {#standardfehler}
-
-::: {.def}
-Der **Standardfehler** ist die [Standardabweichung](#standardabweichung) eines Mittelwerts über viele [Stichproben](#stichprobe). Er gibt an, wie stark der Mittelwert vom Zufall der Auswahl abhängt. Bei unabhängigen Werten gilt
-
-$$SE = \frac{s}{\sqrt{n}}$$
-:::
-
-Eingeführt in [Kapitel 1, Dasselbe in R](kapitel-1.qmd#dasselbe-in-r).
-
-## Stichprobe {#stichprobe}
-
-::: {.def}
-Eine **Stichprobe** ist eine Auswahl von [Beobachtungen](#beobachtung) aus einer größeren Gesamtheit. Bei einer Zufallsstichprobe entscheidet der Zufall, welche Beobachtungen ausgewählt werden.
-:::
-
-Eingeführt in [Kapitel 1, Wie sehr täuschen kurze Messreihen?](kapitel-1.qmd#wie-sehr-täuschen-kurze-messreihen).

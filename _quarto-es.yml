@@ -1,0 +1,31 @@
+project:
+  output-dir: docs/es
+  render:
+    - espanol/index.qmd
+    - espanol/*.qmd
+
+lang: es
+
+website:
+  title: "Métodos de recolección y análisis de datos"
+  navbar:
+    left:
+      - href: espanol/index.qmd
+        text: Inicio
+      - href: espanol/capitulo-1.qmd
+        text: "Capítulo 1"
+      - href: espanol/capitulo-2.qmd
+        text: "Capítulo 2"
+      - text: "Más"
+        menu:
+          - href: espanol/resumen.qmd
+            text: "Resumen del curso"
+          - href: espanol/contexto.qmd
+            text: "Contexto: Atacama y El Niño"
+          - href: espanol/instalacion.qmd
+            text: "Instalación en su propio equipo"
+          - href: espanol/glosario.qmd
+            text: "Glosario"
+      - href: espanol/uso-de-ia.qmd
+        text: "Uso de IA"
+  page-footer: "Datos meteorológicos: Hoffmeister (2018), CRC1211DB, CC BY-NC-SA 4.0. Catálogo de eventos: Matus et al. (2026), CC BY 4.0. Mapa: Natural Earth."

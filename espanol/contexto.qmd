@@ -1,0 +1,65 @@
+---
+title: "Contexto"
+subtitle: "El desierto de Atacama y El Niño"
+---
+
+Esta página profundiza en el caso de estudio. Las secciones son independientes entre sí, y no necesita ninguna de ellas para los capítulos.
+
+## Por qué el desierto de Atacama es tan árido {#atacama}
+
+El desierto de Atacama, en el norte de Chile, es el desierto más árido fuera de las regiones polares. En su núcleo caen en promedio menos de 2 mm de precipitación al año [@ritter2026], y en muchos lugares pasan años sin lluvias dignas de mención. Esto tiene sobre todo tres causas: en el anticiclón subtropical el aire desciende, de modo que apenas se forman nubes de lluvia. La cordillera de los Andes aísla el desierto hacia el este, y frente a la costa la surgencia de aguas profundas enfría el aire que llega desde el Pacífico [@wilcox2016].
+
+## ¿Desde cuándo es tan árido el desierto de Atacama? {#aridez}
+
+Que el anticiclón, los Andes y las aguas costeras frías mantienen árido el desierto de Atacama apenas se discute. Lo que sigue abierto es cuál de estos factores fue decisivo y cuándo. Houston y Hartley [-@houston2003] relacionan el inicio de la aridez extrema con el levantamiento de los Andes y una corriente marina fría más intensa hace entre 15 y 10 millones de años. Garreaud et al. [-@garreaud2010] pusieron a prueba esta explicación con un modelo climático en el que bajaron la altura de los Andes. Como el desierto de Atacama siguió siendo árido y solo recibió más lluvia cuando se calentó el océano frente a la costa, consideran que el agua fría es más importante que la cordillera.
+
+También las dataciones difieren ampliamente. Hartley y Chong [-@hartley2002] concluyen a partir de sedimentos que el desierto es hiperárido solo desde el Plioceno tardío, es decir, desde hace unos tres millones de años. Por otra parte, algunos guijarros de cuarzo yacen en la superficie desde el Oligoceno o incluso desde antes, lo que indica una desecación mucho más temprana, posiblemente ya en el Eoceno [@ritter2026]. Ambas cosas pueden conciliarse si se tienen en cuenta las diferencias climáticas dentro del desierto [@ritter2018].
+
+## Qué es El Niño {#enso}
+
+Normalmente, los vientos alisios empujan hacia el oeste el agua superficial cálida del Pacífico tropical, mientras que frente a Sudamérica aflora agua fría. Cada pocos años los alisios se debilitan, y el Pacífico central y oriental se calienta durante varios meses. Esta fase se llama El Niño; su contraparte fría, La Niña. Como el océano y la atmósfera actúan conjuntamente en este proceso, se habla de *El Niño–Southern Oscillation*, abreviado ENSO.
+
+## De dónde viene el nombre El Niño {#nombre}
+
+«El Niño», es decir, el Niño Jesús, era originalmente el nombre de una corriente marina que aparecía cada año en torno a Navidad frente al norte del Perú y Ecuador. Que hoy designemos con él un calentamiento de todo el Pacífico tropical se debe a la investigación, por ejemplo a Bjerknes [-@bjerknes1969], quien relacionó la temperatura del mar con una oscilación de la presión atmosférica a gran escala, la Southern Oscillation. Sin embargo, según Adamson [-@adamson2022], los intereses económicos y geopolíticos tuvieron en ello tanto peso como las observaciones.
+
+Cómo se define El Niño tiene también consecuencias prácticas, porque de ello pueden depender, por ejemplo, fondos para el desarrollo [@adamson2022]. A comienzos de 2017 se calentó solo el extremo oriental del Pacífico tropical frente a Sudamérica, tras lo cual hubo en el Perú y Ecuador fuertes lluvias con grandes daños [@garreaud2018]. Según Adamson, las definiciones habituales dificultaron la preparación para este «El Niño costero» en el Perú.
+
+## Por qué El Niño no trae lluvia en todas partes {#lluvia}
+
+El desierto de Atacama recibe lluvia desde dos direcciones. Houston [-@houston2006] lo mostró con 27 estaciones entre 18° y 28° de latitud sur: en el norte y el este llueve en verano, cuando aire húmedo de la Amazonía cruza los Andes, y en el sur en invierno, cuando la humedad llega desde el Pacífico. Las lluvias intensas de verano son más frecuentes en los años de La Niña, mientras que las lluvias de invierno tienden a ser mayores en los años de El Niño. Así, también la crecida que inundó la ciudad de Calama en febrero de 2001 ocurrió durante una La Niña [@houston2005].
+
+En el núcleo árido se suma otro factor. Allí, según Vicencio et al. [-@vicencio2024], tres cuartas partes de los días de lluvia son desencadenados por flujos húmedos procedentes del norte, y estos son más frecuentes cuando no hay un El Niño en curso. Por eso, quien suma la lluvia de todo el desierto de Atacama puede pasar por alto fácilmente una relación con ENSO.
+
+ENSO actúa solo de manera indirecta. Para que llueva tiene que formarse una situación meteorológica adecuada, y ENSO influye en qué tan favorables son las condiciones para ello [@houston2006]. En marzo de 2015 fue una baja segregada sobre el Pacífico.
+
+## La inundación de Chañaral de 2015 {#chanaral}
+
+Del 24 al 26 de marzo de 2015 cayeron en el sur de Atacama, en varios lugares, más de 40 mm de lluvia en un solo día [@bozkurt2016]. El río Salado, que normalmente apenas lleva agua, creció hasta unos 1000 m³/s según las estimaciones, y en la ciudad costera de Chañaral el agua alcanzó en algunos puntos más de 4,5 m de altura. En la región murieron 31 personas, 16 quedaron desaparecidas y unas 30 000 tuvieron que abandonar sus hogares [@wilcox2016].
+
+La lluvia fue desencadenada por una baja segregada que, si bien era intensa, no era excepcional. Por eso, Bozkurt et al. [-@bozkurt2016] investigaron qué papel desempeñó el océano inusualmente cálido y simularon la misma baja sin ese calentamiento. Sobre el norte de Chile cayó entonces entre 60 y 80 % menos lluvia. Sin embargo, se trata de un solo evento en un solo modelo.
+
+Pero la altura que alcanzó el agua en la ciudad se debió también a la propia ciudad. Durante décadas, las minas de cobre habían vertido entre 150 y 200 millones de toneladas de relaves en la bahía, y se había construido en la ribera, con lo que el cauce del río se había estrechado. Contreras et al. [-@contreras2024] recalcularon la inundación dos veces: con el terreno anterior a la inundación y con el posterior, cuando las intervenciones pesaban menos. Con el terreno anterior a la inundación, los depósitos de unos 10 m de altura represaron el agua y la desviaron hacia el centro de la ciudad, y la superficie inundada fue casi un 12 % mayor.
+
+Aunque se había pronosticado una lluvia inusualmente intensa, no hubo un pronóstico de inundación en virtud del cual se hubiera podido evacuar la ciudad [@wilcox2016]. En su lugar, muchas personas se advirtieron unas a otras. Así lo relatan casi todas las 38 personas afectadas de Chañaral y Diego de Almagro a quienes entrevistaron Pérez Tello et al. [-@perez2022]. Sin embargo, las personas entrevistadas fueron seleccionadas de forma intencional y mediante muestreo de bola de nieve, por lo que la selección no es representativa.
+
+## ¿Es El Niño de 2026 un récord? {#record}
+
+Depende del índice que se utilice. El ONI indica cuánto se desvía la temperatura del mar en el Pacífico ecuatorial central, en promedio trimestral, del promedio de un período de referencia de 30 años que se actualiza cada cinco años. El RONI le resta la desviación media de todos los trópicos. Indica, por lo tanto, cuánto más se desvía esta región que los trópicos en promedio. El servicio meteorológico de los Estados Unidos lo utiliza como índice oficial desde el 1 de febrero de 2026 [@nws2026]. Según el ONI, 2026 es un récord; según el RONI, hasta ahora no:
+
+| Índice | sept.–nov. 2026 | valor más alto anterior |
+|---|---|---|
+| ONI | 2,73 °C | 2,59 °C (nov. 2015–ene. 2016) |
+| RONI | 2,15 °C | 2,40 °C (dic. 1982–feb. 1983) |
+
+: Valores: @cpc2026
+
+## Preguntas para seguir reflexionando
+
+1. ¿Fue la inundación de Chañaral un desastre natural? ¿Qué datos necesitaría para fundamentarlo?
+2. Suponga que una organización de ayuda desembolsa fondos en cuanto un índice ENSO supera un valor umbral. ¿Qué cambia si pasa del ONI al RONI?
+
+## Referencias
+
+::: {#refs}
+:::

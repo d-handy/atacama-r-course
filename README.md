@@ -12,7 +12,7 @@ This repository holds the Quarto sources and the data sets, along with the rende
 
 ## Status
 
-The course is currently under development. The first chapter is available in German.
+The course is under development. Chapter 1 is available in German, English and Spanish. A preview of chapter 2 is online; it will be officially released on 11 January 2027.
 
 ## Data
 

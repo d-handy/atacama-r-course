@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Methods of Data Collection and Data Analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5e5398e5186bb49c3f4e32da25f41598.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../stil.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Methods of Data Collection and Data Analysis</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../english/index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../english/chapter-1.html"> 
+<span class="menu-text">Chapter 1</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../english/chapter-2.html"> 
+<span class="menu-text">Chapter 2</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-more" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">More</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-more">    
+        <li>
+    <a class="dropdown-item" href="../english/overview.html">
+ <span class="dropdown-text">Course overview</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../english/background.html">
+ <span class="dropdown-text">Background: Atacama and El Niño</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../english/setup.html">
+ <span class="dropdown-text">Setup on your own computer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../english/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../english/using-ai.html"> 
+<span class="menu-text">Using AI</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Methods of Data Collection and Data Analysis</h1>
+<p class="subtitle lead">Statistics with R, using El Niño and rainfall in the Atacama as an example</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+
+<div class="no-row-height column-margin column-container"><div class="">
+<div id="fig-karte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-karte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="10" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 9;"><span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> land <span class="op">=</span> <span class="cf">await</span> <span class="fu">FileAttachment</span>(<span class="st">"/data/countries.geojson"</span>)<span class="op">.</span><span class="fu">json</span>()<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> places <span class="op">=</span> [</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Iquique"</span><span class="op">,</span> <span class="op">-</span><span class="fl">20.21</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.15</span>]<span class="op">,</span> [<span class="st">"Tocopilla"</span><span class="op">,</span> <span class="op">-</span><span class="fl">22.09</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.20</span>]<span class="op">,</span> [<span class="st">"Antofagasta"</span><span class="op">,</span> <span class="op">-</span><span class="fl">23.65</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.40</span>]<span class="op">,</span> [<span class="st">"Taltal"</span><span class="op">,</span> <span class="op">-</span><span class="fl">25.41</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.48</span>]<span class="op">,</span> [<span class="st">"Copiapó"</span><span class="op">,</span> <span class="op">-</span><span class="fl">27.37</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.33</span>]</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  ]<span class="op">.</span><span class="fu">map</span>(([name<span class="op">,</span> lat<span class="op">,</span> lon]) <span class="kw">=&gt;</span> ({name<span class="op">,</span> lat<span class="op">,</span> lon}))<span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="co">// CRC1211 stations 31 and 32, coordinates from the CRC1211DB weather data portal</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> stations <span class="op">=</span> [{<span class="dt">lat</span><span class="op">:</span> <span class="op">-</span><span class="fl">25.1151</span><span class="op">,</span> <span class="dt">lon</span><span class="op">:</span> <span class="op">-</span><span class="fl">70.458</span>}<span class="op">,</span> {<span class="dt">lat</span><span class="op">:</span> <span class="op">-</span><span class="fl">25.101</span><span class="op">,</span> <span class="dt">lon</span><span class="op">:</span> <span class="op">-</span><span class="fl">70.401</span>}]<span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ring <span class="op">=</span> [[<span class="op">-</span><span class="dv">74</span><span class="op">,</span> <span class="op">-</span><span class="fl">23.5</span>]<span class="op">,</span> [<span class="op">-</span><span class="dv">66</span><span class="op">,</span> <span class="op">-</span><span class="fl">23.5</span>]<span class="op">,</span> [<span class="op">-</span><span class="dv">66</span><span class="op">,</span> <span class="op">-</span><span class="dv">27</span>]<span class="op">,</span> [<span class="op">-</span><span class="dv">74</span><span class="op">,</span> <span class="op">-</span><span class="dv">27</span>]<span class="op">,</span> [<span class="op">-</span><span class="dv">74</span><span class="op">,</span> <span class="op">-</span><span class="fl">23.5</span>]]<span class="op">;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> band <span class="op">=</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"Polygon"</span><span class="op">,</span> <span class="dt">coordinates</span><span class="op">:</span> [ring]}<span class="op">;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (d3<span class="op">.</span><span class="fu">geoArea</span>(band) <span class="op">&gt;</span> <span class="dv">2</span> <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="cn">PI</span>) ring<span class="op">.</span><span class="fu">reverse</span>()<span class="op">;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> m <span class="op">=</span> ({</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="dt">de</span><span class="op">:</span> {<span class="dt">bolivia</span><span class="op">:</span> <span class="st">"BOLIVIEN"</span><span class="op">,</span> <span class="dt">argentina</span><span class="op">:</span> <span class="st">"ARGENTINIEN"</span><span class="op">,</span> <span class="dt">area</span><span class="op">:</span> <span class="st">"Untersuchungsgebiet"</span><span class="op">,</span> <span class="dt">ocean</span><span class="op">:</span> <span class="st">"Pazifik"</span><span class="op">,</span> <span class="dt">stations</span><span class="op">:</span> <span class="st">"Stationen"</span><span class="op">,</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>         <span class="dt">aria</span><span class="op">:</span> <span class="st">"Karte Nordchiles mit Iquique, Tocopilla, Antofagasta, Taltal und Copiapó, den beiden Wetterstationen nördlich von Taltal und dem Streifen zwischen 23,5° und 27° Süd."</span>}<span class="op">,</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="dt">en</span><span class="op">:</span> {<span class="dt">bolivia</span><span class="op">:</span> <span class="st">"BOLIVIA"</span><span class="op">,</span> <span class="dt">argentina</span><span class="op">:</span> <span class="st">"ARGENTINA"</span><span class="op">,</span> <span class="dt">area</span><span class="op">:</span> <span class="st">"Study area"</span><span class="op">,</span> <span class="dt">ocean</span><span class="op">:</span> <span class="st">"Pacific"</span><span class="op">,</span> <span class="dt">stations</span><span class="op">:</span> <span class="st">"Stations"</span><span class="op">,</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>         <span class="dt">aria</span><span class="op">:</span> <span class="st">"Map of northern Chile with Iquique, Tocopilla, Antofagasta, Taltal and Copiapó, the two weather stations north of Taltal and the band between 23.5° and 27° south."</span>}<span class="op">,</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="dt">es</span><span class="op">:</span> {<span class="dt">bolivia</span><span class="op">:</span> <span class="st">"BOLIVIA"</span><span class="op">,</span> <span class="dt">argentina</span><span class="op">:</span> <span class="st">"ARGENTINA"</span><span class="op">,</span> <span class="dt">area</span><span class="op">:</span> <span class="st">"Área de estudio"</span><span class="op">,</span> <span class="dt">ocean</span><span class="op">:</span> <span class="st">"Pacífico"</span><span class="op">,</span> <span class="dt">stations</span><span class="op">:</span> <span class="st">"Estaciones"</span><span class="op">,</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>         <span class="dt">aria</span><span class="op">:</span> <span class="st">"Mapa del norte de Chile con Iquique, Tocopilla, Antofagasta, Taltal y Copiapó, las dos estaciones meteorológicas al norte de Taltal y la franja entre 23,5° y 27° de latitud sur."</span>}</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  })[<span class="bu">document</span><span class="op">.</span><span class="at">documentElement</span><span class="op">.</span><span class="at">lang</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">2</span>)]<span class="op">;</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> countries <span class="op">=</span> [[m<span class="op">.</span><span class="at">bolivia</span><span class="op">,</span> <span class="op">-</span><span class="fl">20.6</span><span class="op">,</span> <span class="op">-</span><span class="fl">67.2</span>]<span class="op">,</span> [m<span class="op">.</span><span class="at">argentina</span><span class="op">,</span> <span class="op">-</span><span class="fl">26.0</span><span class="op">,</span> <span class="op">-</span><span class="fl">66.9</span>]<span class="op">,</span> [<span class="st">"CHILE"</span><span class="op">,</span> <span class="op">-</span><span class="fl">27.9</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.0</span>]]<span class="op">;</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="dt">width</span><span class="op">:</span> <span class="dv">300</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">470</span><span class="op">,</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ariaLabel</span><span class="op">:</span> m<span class="op">.</span><span class="at">aria</span><span class="op">,</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"12px"</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">background</span><span class="op">:</span> <span class="st">"white"</span>}<span class="op">,</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="dt">projection</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"mercator"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"MultiPoint"</span><span class="op">,</span> <span class="dt">coordinates</span><span class="op">:</span> [[<span class="op">-</span><span class="dv">74</span><span class="op">,</span> <span class="op">-</span><span class="fl">28.3</span>]<span class="op">,</span> [<span class="op">-</span><span class="dv">66</span><span class="op">,</span> <span class="op">-</span><span class="fl">19.6</span>]]}}<span class="op">,</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">frame</span>({<span class="dt">fill</span><span class="op">:</span> <span class="st">"#dfe9f2"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="kw">null</span>})<span class="op">,</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">geo</span>(land<span class="op">,</span> {<span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">properties</span><span class="op">.</span><span class="at">name</span> <span class="op">===</span> <span class="st">"Chile"</span> <span class="op">?</span> <span class="st">"#ffffff"</span> <span class="op">:</span> <span class="st">"#f3f1ec"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#8a8a8a"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">0.8</span>})<span class="op">,</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">geo</span>(band<span class="op">,</span> {<span class="dt">fill</span><span class="op">:</span> <span class="st">"#e8a33d"</span><span class="op">,</span> <span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.22</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#c07d16"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"4,3"</span>})<span class="op">,</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>([[m<span class="op">.</span><span class="at">area</span><span class="op">,</span> <span class="op">-</span><span class="fl">26.75</span><span class="op">,</span> <span class="op">-</span><span class="fl">67.0</span>]]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">2</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">1</span>]<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#8a5a10"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">11</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"middle"</span>})<span class="op">,</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>(countries<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">2</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">1</span>]<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#666666"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">10</span>})<span class="op">,</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>([[m<span class="op">.</span><span class="at">ocean</span><span class="op">,</span> <span class="op">-</span><span class="fl">22.0</span><span class="op">,</span> <span class="op">-</span><span class="fl">72.6</span>]]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">2</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">1</span>]<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#4a6178"</span><span class="op">,</span> <span class="dt">fontStyle</span><span class="op">:</span> <span class="st">"italic"</span>})<span class="op">,</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(places<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"lon"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"lat"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#1b62b5"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.5</span>})<span class="op">,</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>(places<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"lon"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"lat"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">"name"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="op">-</span><span class="dv">8</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="dv">600</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#dfe9f2"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#191919"</span>})<span class="op">,</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(stations<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"lon"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"lat"</span><span class="op">,</span> <span class="dt">symbol</span><span class="op">:</span> <span class="st">"triangle"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="fl">4.5</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#b8321f"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">1</span>})<span class="op">,</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>([[m<span class="op">.</span><span class="at">stations</span><span class="op">,</span> <span class="op">-</span><span class="fl">25.1</span><span class="op">,</span> <span class="op">-</span><span class="fl">70.33</span>]]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">2</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">1</span>]<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="dv">600</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#b8321f"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span>})</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-karte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Northern Chile with the places and stations on this page. Base map: Natural Earth.
+</figcaption>
+</figure>
+</div>
+</div></div><p>The Atacama in northern Chile is the driest desert outside the polar regions. Even so, a weather station on its coast north of Taltal measured almost 45 mm of rain from 16 to 18 August 2026. A second station a few kilometres inland measured 18 mm in these three days, more than in any of the seven years before. The storm brought hail and snow; further north it triggered a mudflow in Iquique and floods in Tocopilla <span class="citation" data-cites="dmc2026">(<a href="#ref-dmc2026" role="doc-biblioref">Dirección Meteorológica de Chile 2026</a>)</span>.</p>
+<p>At the same time, a very strong El Niño was developing in the Pacific, by one of the two common indices the strongest since the record began in 1950 (<a href="../english/background.html#record">more on this</a>) <span class="citation" data-cites="cpc2026">(<a href="#ref-cpc2026" role="doc-biblioref">NOAA Climate Prediction Center 2026</a>)</span>. In the south of the Atacama, El Niño winters bring more rain on average <span class="citation" data-cites="houston2006">(<a href="#ref-houston2006" role="doc-biblioref">Houston 2006</a>)</span>. The El Niño is still ongoing, and whether it favoured this storm has not yet been studied. In any case, no single storm could show the relationship itself; for that you need to compare many winters.</p>
+<p>In the Atacama, rain can destroy and can bring forth a natural wonder, sometimes on the same stretch of coast. On Ruta 1, the coastal road between Paposo and El Cobre north of the two weather stations, alluvial fans were reactivated, presumably during the August storm. They washed away the road in many places.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/kuestenstrasse.jpg" class="img-fluid figure-img" alt="A coastal road in the desert is covered over a wide area with rubble and large boulders and washed out; in the background the Pacific and an intact section of road."></p>
+<figcaption>Ruta 1 between Paposo and El Cobre, October 2026. Photo: Dennis Handy, CC BY-NC-SA 4.0</figcaption>
+</figure>
+</div>
+<p>On the same stretch of coast, the desert bloomed. Otherwise only scattered, highly specialised species survive there, drawing their moisture from the coastal fog. The desierto florido normally reaches north only as far as Copiapó in the Norte Chico, the “Little North” of Chile, that is, into the south of the Atacama. In 2026, by contrast, it extended far to the north, as far as the coastal city of Iquique.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/desierto-florido.jpg" class="img-fluid figure-img" alt="A person with a measuring rod walks in the fog across a wide area densely covered with small blue-violet flowers."></p>
+<figcaption>Desierto florido on Ruta 1, October 2026. Photo: Dennis Handy, CC BY-NC-SA 4.0</figcaption>
+</figure>
+</div>
+<div class="frage">
+<p><strong>Research question:</strong> Does El Niño make extreme rainfall in the Atacama heavier, and should a storm like the one in 2026 have come as a surprise?</p>
+</div>
+<p>Before you start, write down in one or two sentences which answer you expect. At the end of the course you can compare it with the result.</p>
+<p>To answer the question with data, it has to become measurable. You have to decide what counts as extreme rainfall, where it is measured and which years count as El Niño years. In the course, the question therefore reads:</p>
+<div class="frage">
+<p><strong>Operationalised:</strong> Is the heaviest daily rainfall of a winter in the band between 23.5° and 27° South, in which Taltal lies, higher in El Niño winters than in other winters? And, based on that, what value could have been expected for an El Niño winter like 2026?</p>
+</div>
+<p>Each of these decisions can change the result. Which winters count as El Niño winters depends, for example, on which index you use (<a href="../english/background.html#record">more on this</a>).</p>
+<p>The data for this are 41 winters from 1979 to 2019 from a published event catalogue. With so few winters, a difference between El Niño winters and the others can also arise by chance. How large it is and how clearly it stands out from chance, you test with statistical methods. To get there, the course leads from the first lines of code in R to regression and machine learning.</p>
+<p>The course accompanies the master’s course “Methods of Data Collection and Data Analysis” in Geography at the University of Cologne. The data come straight from research. The two weather stations north of Taltal are operated by the Cologne <a href="https://sfb1211.uni-koeln.de/">Collaborative Research Centre 1211 “Earth – Evolution at the dry limit”</a>, and you work with their measurements in Chapter 1.</p>
+<p>You do not need any programming experience. The course is also open to anyone who wants to learn statistics with R through self-study.</p>
+<section id="how-to-work-with-the-course" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-work-with-the-course">How to work with the course</h2>
+<ul>
+<li>You work with R and RStudio. In the computer room of the Cologne course, both are installed along with the package <code>tidyverse</code>; on your own computer, follow the <a href="../english/setup.html">setup instructions</a>.</li>
+<li>For each chapter you create an empty Quarto notebook in RStudio. By the end it contains your code, your results and your interpretation.</li>
+<li>Type the code yourself, because while typing you make the mistakes from which you learn R.</li>
+<li>On the course page you see how the code works and check your results. Graphics illustrate the statistical concepts. The code on the course page runs in your browser.</li>
+<li>Try each task yourself first and compare afterwards. This also applies to AI tools. How to use them sensibly is described under <a href="../english/using-ai.html">Using AI</a>.</li>
+</ul>
+<p>The discussion questions at the end of the chapters are also suitable for group work.</p>
+</section>
+<section id="chapters" class="level2">
+<h2 class="anchored" data-anchor-id="chapters">Chapters</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Chapter</th>
+<th>What you learn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../english/chapter-1.html">1 What does a station measure?</a></td>
+<td>RStudio and notebook, reading and filtering data, sum, mean and median, first charts</td>
+</tr>
+<tr class="even">
+<td><a href="../english/chapter-2.html">2 Measurement error or extreme event?</a> <em>(in progress)</em></td>
+<td>Preparing and reshaping data, spread and correlation, sample and standard error, graphics with <code>ggplot2</code></td>
+</tr>
+<tr class="odd">
+<td>3 Are winter extremes stronger during El Niño? <em>(in progress)</em></td>
+<td>Linear regression</td>
+</tr>
+<tr class="even">
+<td>4 How certain is this? <em>(in progress)</em></td>
+<td>Confidence intervals and tests, bootstrap and permutation test</td>
+</tr>
+<tr class="odd">
+<td>5 Can an algorithm recognise event types? <em>(in progress)</em></td>
+<td>Machine learning: classification, cross-validation, random forest</td>
+</tr>
+</tbody>
+</table>
+<p>All methods and tools of the individual chapters are listed in the <a href="../english/overview.html">course overview</a>. You can read more about the Atacama and El Niño under <a href="../english/background.html">Background</a>.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<ul>
+<li><strong>Weather stations:</strong> Hoffmeister, D. (2018): Meteorological and soil measurements of the permanent weather stations in the Atacama desert, Chile. CRC1211 Database. <a href="https://doi.org/10.5880/CRC1211DB.1">doi:10.5880/CRC1211DB.1</a>, CC BY-NC-SA 4.0. Values from stations 31 and 32 from the <a href="https://www.crc1211db.uni-koeln.de/">data portal</a>, retrieved on 16 December 2026 and aggregated to hourly and annual totals for the course.</li>
+<li><strong>Event catalogue:</strong> Matus, F. et al.&nbsp;(2026): Extreme precipitation events: a comprehensive catalog for northern Chile (17.5°S to 30.0°S). Earth System Science Data 18, 7861–7881. <a href="https://doi.org/10.5194/essd-18-7861-2026">doi:10.5194/essd-18-7861-2026</a>. Data: Zenodo, version of 7 September 2026, <a href="https://doi.org/10.5281/zenodo.22647467">doi:10.5281/zenodo.22647467</a>, CC BY 4.0. For the course: the heaviest daily rainfall of each winter (June to August) from 1979 to 2019 in the band 23.5° to 27° South.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-dmc2026" class="csl-entry" role="listitem">
+Dirección Meteorológica de Chile. 2026. <em>Lluvias Históricas En El Norte Grande de Chile. El Clima Hoy, 21 de Agosto de 2026</em>. <a href="https://climatologia.meteochile.gob.cl">https://climatologia.meteochile.gob.cl</a>.
+</div>
+<div id="ref-houston2006" class="csl-entry" role="listitem">
+Houston, John. 2006. <span>“Variability of Precipitation in the Atacama Desert: Its Causes and Hydrological Impact.”</span> <em>International Journal of Climatology</em> 26 (15): 2181–98. <a href="https://doi.org/10.1002/joc.1359">https://doi.org/10.1002/joc.1359</a>.
+</div>
+<div id="ref-cpc2026" class="csl-entry" role="listitem">
+NOAA Climate Prediction Center. 2026. <em>ONI and RONI Index Tables</em>. <a href="https://www.cpc.ncep.noaa.gov/data/indices/">https://www.cpc.ncep.noaa.gov/data/indices/</a>.
+</div>
+</div>
+<p>Dennis Handy, University of Cologne. Course material under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, data under the licences named above.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Sprachwahl: fügt in der Kopfleiste „DE · EN · ES“ ein und verlinkt auf
+     dieselbe Seite in der anderen Sprache. Abschnittsanker fallen dabei weg. -->
+<script>
+(function () {
+  var langs = [
+    { code: "de", dir: "deutsch", name: "Deutsch" },
+    { code: "en", dir: "english", name: "English" },
+    { code: "es", dir: "espanol", name: "Español" }
+  ];
+  // Seiten in der Reihenfolge de, en, es
+  var pages = [
+    ["index", "index", "index"],
+    ["kapitel-1", "chapter-1", "capitulo-1"],
+    ["kapitel-2", "chapter-2", "capitulo-2"],
+    ["uebersicht", "overview", "resumen"],
+    ["weiterfuehrend", "background", "contexto"],
+    ["einrichtung", "setup", "instalacion"],
+    ["glossar", "glossary", "glosario"],
+    ["umgang-mit-ki", "using-ai", "uso-de-ia"]
+  ];
+  function start() {
+    var m = location.pathname.match(/\/(de|en|es)\/(deutsch|english|espanol)\/([^\/]*?)(?:\.html)?$/);
+    var nav = document.getElementById("navbarCollapse");
+    if (!m || !nav) return;
+    var cur = langs.findIndex(function (l) { return l.code === m[1]; });
+    var name = m[3] || "index";
+    var row = pages.find(function (p) { return p[cur] === name; }) || pages[0];
+    var ul = document.createElement("ul");
+    ul.className = "navbar-nav sprachwahl";
+    ul.setAttribute("aria-label", ["Sprache", "Language", "Idioma"][cur]);
+    langs.forEach(function (l, i) {
+      var li = document.createElement("li");
+      li.className = "nav-item";
+      var a = document.createElement("a");
+      a.className = "nav-link" + (i === cur ? " active" : "");
+      a.textContent = l.code.toUpperCase();
+      a.title = l.name;
+      a.lang = l.code;
+      a.hreflang = l.code;
+      a.href = "../../" + l.code + "/" + l.dir + "/" + row[i] + ".html";
+      if (i === cur) a.setAttribute("aria-current", "page");
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    nav.appendChild(ul);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<style>
+.sprachwahl { flex-direction: row; gap: 0.1rem; }
+.sprachwahl .nav-link { padding-left: 0.4rem; padding-right: 0.4rem; }
+.sprachwahl .nav-link.active { font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+</style>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcclxuICBjb25zdCBsYW5kID0gYXdhaXQgRmlsZUF0dGFjaG1lbnQoXCIvZGF0YS9jb3VudHJpZXMuZ2VvanNvblwiKS5qc29uKCk7XHJcbiAgY29uc3QgcGxhY2VzID0gW1xyXG4gICAgW1wiSXF1aXF1ZVwiLCAtMjAuMjEsIC03MC4xNV0sIFtcIlRvY29waWxsYVwiLCAtMjIuMDksIC03MC4yMF0sIFtcIkFudG9mYWdhc3RhXCIsIC0yMy42NSwgLTcwLjQwXSwgW1wiVGFsdGFsXCIsIC0yNS40MSwgLTcwLjQ4XSwgW1wiQ29waWFww7NcIiwgLTI3LjM3LCAtNzAuMzNdXHJcbiAgXS5tYXAoKFtuYW1lLCBsYXQsIGxvbl0pID0+ICh7bmFtZSwgbGF0LCBsb259KSk7XHJcbiAgLy8gQ1JDMTIxMSBzdGF0aW9ucyAzMSBhbmQgMzIsIGNvb3JkaW5hdGVzIGZyb20gdGhlIENSQzEyMTFEQiB3ZWF0aGVyIGRhdGEgcG9ydGFsXHJcbiAgY29uc3Qgc3RhdGlvbnMgPSBbe2xhdDogLTI1LjExNTEsIGxvbjogLTcwLjQ1OH0sIHtsYXQ6IC0yNS4xMDEsIGxvbjogLTcwLjQwMX1dO1xyXG4gIGNvbnN0IHJpbmcgPSBbWy03NCwgLTIzLjVdLCBbLTY2LCAtMjMuNV0sIFstNjYsIC0yN10sIFstNzQsIC0yN10sIFstNzQsIC0yMy41XV07XHJcbiAgY29uc3QgYmFuZCA9IHt0eXBlOiBcIlBvbHlnb25cIiwgY29vcmRpbmF0ZXM6IFtyaW5nXX07XHJcbiAgaWYgKGQzLmdlb0FyZWEoYmFuZCkgPiAyICogTWF0aC5QSSkgcmluZy5yZXZlcnNlKCk7XHJcbiAgY29uc3QgbSA9ICh7XHJcbiAgICBkZToge2JvbGl2aWE6IFwiQk9MSVZJRU5cIiwgYXJnZW50aW5hOiBcIkFSR0VOVElOSUVOXCIsIGFyZWE6IFwiVW50ZXJzdWNodW5nc2dlYmlldFwiLCBvY2VhbjogXCJQYXppZmlrXCIsIHN0YXRpb25zOiBcIlN0YXRpb25lblwiLFxyXG4gICAgICAgICBhcmlhOiBcIkthcnRlIE5vcmRjaGlsZXMgbWl0IElxdWlxdWUsIFRvY29waWxsYSwgQW50b2ZhZ2FzdGEsIFRhbHRhbCB1bmQgQ29waWFww7MsIGRlbiBiZWlkZW4gV2V0dGVyc3RhdGlvbmVuIG7DtnJkbGljaCB2b24gVGFsdGFsIHVuZCBkZW0gU3RyZWlmZW4gendpc2NoZW4gMjMsNcKwIHVuZCAyN8KwIFPDvGQuXCJ9LFxyXG4gICAgZW46IHtib2xpdmlhOiBcIkJPTElWSUFcIiwgYXJnZW50aW5hOiBcIkFSR0VOVElOQVwiLCBhcmVhOiBcIlN0dWR5IGFyZWFcIiwgb2NlYW46IFwiUGFjaWZpY1wiLCBzdGF0aW9uczogXCJTdGF0aW9uc1wiLFxyXG4gICAgICAgICBhcmlhOiBcIk1hcCBvZiBub3J0aGVybiBDaGlsZSB3aXRoIElxdWlxdWUsIFRvY29waWxsYSwgQW50b2ZhZ2FzdGEsIFRhbHRhbCBhbmQgQ29waWFww7MsIHRoZSB0d28gd2VhdGhlciBzdGF0aW9ucyBub3J0aCBvZiBUYWx0YWwgYW5kIHRoZSBiYW5kIGJldHdlZW4gMjMuNcKwIGFuZCAyN8KwIHNvdXRoLlwifSxcclxuICAgIGVzOiB7Ym9saXZpYTogXCJCT0xJVklBXCIsIGFyZ2VudGluYTogXCJBUkdFTlRJTkFcIiwgYXJlYTogXCLDgXJlYSBkZSBlc3R1ZGlvXCIsIG9jZWFuOiBcIlBhY8OtZmljb1wiLCBzdGF0aW9uczogXCJFc3RhY2lvbmVzXCIsXHJcbiAgICAgICAgIGFyaWE6IFwiTWFwYSBkZWwgbm9ydGUgZGUgQ2hpbGUgY29uIElxdWlxdWUsIFRvY29waWxsYSwgQW50b2ZhZ2FzdGEsIFRhbHRhbCB5IENvcGlhcMOzLCBsYXMgZG9zIGVzdGFjaW9uZXMgbWV0ZW9yb2zDs2dpY2FzIGFsIG5vcnRlIGRlIFRhbHRhbCB5IGxhIGZyYW5qYSBlbnRyZSAyMyw1wrAgeSAyN8KwIGRlIGxhdGl0dWQgc3VyLlwifVxyXG4gIH0pW2RvY3VtZW50LmRvY3VtZW50RWxlbWVudC5sYW5nLnNsaWNlKDAsIDIpXTtcclxuICBjb25zdCBjb3VudHJpZXMgPSBbW20uYm9saXZpYSwgLTIwLjYsIC02Ny4yXSwgW20uYXJnZW50aW5hLCAtMjYuMCwgLTY2LjldLCBbXCJDSElMRVwiLCAtMjcuOSwgLTcwLjBdXTtcclxuICByZXR1cm4gUGxvdC5wbG90KHtcclxuICAgIHdpZHRoOiAzMDAsIGhlaWdodDogNDcwLFxyXG4gICAgYXJpYUxhYmVsOiBtLmFyaWEsXHJcbiAgICBzdHlsZToge2ZvbnRTaXplOiBcIjEycHhcIiwgY29sb3I6IFwiIzE5MTkxOVwiLCBiYWNrZ3JvdW5kOiBcIndoaXRlXCJ9LFxyXG4gICAgcHJvamVjdGlvbjoge3R5cGU6IFwibWVyY2F0b3JcIiwgZG9tYWluOiB7dHlwZTogXCJNdWx0aVBvaW50XCIsIGNvb3JkaW5hdGVzOiBbWy03NCwgLTI4LjNdLCBbLTY2LCAtMTkuNl1dfX0sXHJcbiAgICBtYXJrczogW1xyXG4gICAgICBQbG90LmZyYW1lKHtmaWxsOiBcIiNkZmU5ZjJcIiwgc3Ryb2tlOiBudWxsfSksXHJcbiAgICAgIFBsb3QuZ2VvKGxhbmQsIHtmaWxsOiBkID0+IGQucHJvcGVydGllcy5uYW1lID09PSBcIkNoaWxlXCIgPyBcIiNmZmZmZmZcIiA6IFwiI2YzZjFlY1wiLCBzdHJva2U6IFwiIzhhOGE4YVwiLCBzdHJva2VXaWR0aDogMC44fSksXHJcbiAgICAgIFBsb3QuZ2VvKGJhbmQsIHtmaWxsOiBcIiNlOGEzM2RcIiwgZmlsbE9wYWNpdHk6IDAuMjIsIHN0cm9rZTogXCIjYzA3ZDE2XCIsIHN0cm9rZURhc2hhcnJheTogXCI0LDNcIn0pLFxyXG4gICAgICBQbG90LnRleHQoW1ttLmFyZWEsIC0yNi43NSwgLTY3LjBdXSwge3g6IGQgPT4gZFsyXSwgeTogZCA9PiBkWzFdLCB0ZXh0OiBkID0+IGRbMF0sIGZpbGw6IFwiIzhhNWExMFwiLCBmb250U2l6ZTogMTEsIHRleHRBbmNob3I6IFwibWlkZGxlXCJ9KSxcclxuICAgICAgUGxvdC50ZXh0KGNvdW50cmllcywge3g6IGQgPT4gZFsyXSwgeTogZCA9PiBkWzFdLCB0ZXh0OiBkID0+IGRbMF0sIGZpbGw6IFwiIzY2NjY2NlwiLCBmb250U2l6ZTogMTB9KSxcclxuICAgICAgUGxvdC50ZXh0KFtbbS5vY2VhbiwgLTIyLjAsIC03Mi42XV0sIHt4OiBkID0+IGRbMl0sIHk6IGQgPT4gZFsxXSwgdGV4dDogZCA9PiBkWzBdLCBmaWxsOiBcIiM0YTYxNzhcIiwgZm9udFN0eWxlOiBcIml0YWxpY1wifSksXHJcbiAgICAgIFBsb3QuZG90KHBsYWNlcywge3g6IFwibG9uXCIsIHk6IFwibGF0XCIsIHI6IDQsIGZpbGw6IFwiIzFiNjJiNVwiLCBzdHJva2U6IFwid2hpdGVcIiwgc3Ryb2tlV2lkdGg6IDEuNX0pLFxyXG4gICAgICBQbG90LnRleHQocGxhY2VzLCB7eDogXCJsb25cIiwgeTogXCJsYXRcIiwgdGV4dDogXCJuYW1lXCIsIGR4OiAtOCwgdGV4dEFuY2hvcjogXCJlbmRcIiwgZm9udFdlaWdodDogNjAwLCBzdHJva2U6IFwiI2RmZTlmMlwiLCBzdHJva2VXaWR0aDogNCwgZmlsbDogXCIjMTkxOTE5XCJ9KSxcclxuICAgICAgUGxvdC5kb3Qoc3RhdGlvbnMsIHt4OiBcImxvblwiLCB5OiBcImxhdFwiLCBzeW1ib2w6IFwidHJpYW5nbGVcIiwgcjogNC41LCBmaWxsOiBcIiNiODMyMWZcIiwgc3Ryb2tlOiBcIndoaXRlXCIsIHN0cm9rZVdpZHRoOiAxfSksXHJcbiAgICAgIFBsb3QudGV4dChbW20uc3RhdGlvbnMsIC0yNS4xLCAtNzAuMzNdXSwge3g6IGQgPT4gZFsyXSwgeTogZCA9PiBkWzFdLCB0ZXh0OiBkID0+IGRbMF0sIGR4OiA2LCB0ZXh0QW5jaG9yOiBcInN0YXJ0XCIsIGZvbnRXZWlnaHQ6IDYwMCwgZmlsbDogXCIjYjgzMjFmXCIsIHN0cm9rZTogXCJ3aGl0ZVwiLCBzdHJva2VXaWR0aDogM30pXHJcbiAgICBdXHJcbiAgfSk7XHJcbn1cclxuIn1dfQ==
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../english";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Weather data: Hoffmeister (2018), CRC1211DB, CC BY-NC-SA 4.0. Event catalogue: Matus et al.&nbsp;(2026), CC BY 4.0. Map: Natural Earth.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

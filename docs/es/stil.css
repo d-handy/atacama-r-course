@@ -1,0 +1,49 @@
+:root { --daten: #257de0; --grau: #666666; }
+
+.frage { border-left: 4px solid var(--daten); padding: .6rem 1rem; margin: 1.2rem 0; background: #f4f8fd; }
+.frage p:last-child { margin-bottom: 0; }
+
+.ueberblick { border: 1px solid #d9d9d9; border-radius: 6px; padding: .9rem 1.1rem; margin: 1rem 0 1.6rem; background: #f7f7f7; }
+.ueberblick p:last-child, .ueberblick ul:last-child { margin-bottom: 0; }
+/* Begriffe mit Glossar-Popup (viz/glossar.html) */
+a.begriff { text-decoration: underline dotted; text-underline-offset: 2px; }
+.glossar-popup p { margin: 0 0 .4rem; }
+.glossar-popup ul { margin: 0 0 .4rem; padding-left: 1.2rem; }
+.glossar-popup .mehr { font-size: .85em; }
+
+.viz { border: 1px solid #d9d9d9; border-radius: 6px; padding: 1rem; margin: 1rem 0; background: #fff; }
+.viz form { --label-width: 11rem; }
+.viz .ergebnis { min-height: 3.2rem; margin: .4rem 0; }
+.viz svg { max-width: 100%; height: auto; }
+.viz form button, .viz form button.btn { padding: .4rem .9rem; margin: 0 .4rem .4rem 0; background: #fff; color: #191919; border: 1px solid #191919; border-radius: 4px; }
+.viz form button:hover, .viz form button:focus-visible { background: #257de0; color: #fff; border-color: #257de0; }
+/* Der Quelltext der Visualisierung ist ausgeblendet, sein Kopiersymbol auch */
+.viz .code-copy-button { display: none; }
+
+.check { border: 1px solid #191919; border-radius: 6px; padding: .9rem 1rem; margin: 1.4rem 0; background: #fff; }
+.check > .right, .check > .mistake, .check > .clue, .check > .worked { display: none; }
+.check > .shown { display: block; border-top: 1px solid #d9d9d9; margin-top: .8rem; padding-top: .8rem; }
+.check label { font-weight: 700; margin-bottom: .4rem; }
+.check-row { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.check input { width: 8rem; padding: .35rem .6rem; border: 1px solid #666; border-radius: 4px; }
+.check button { padding: .35rem .9rem; background: #fff; color: #191919; border: 1px solid #191919; border-radius: 4px; }
+.check button:hover, .check button:focus-visible { background: #1b62b5; color: #fff; border-color: #1b62b5; }
+.check-more { display: flex; gap: .5rem; flex-wrap: wrap; }
+.check-out { margin: .6rem 0; }
+.check-out:empty { display: none; }
+.check-out.ok { border-left: 4px solid #1a7f37; padding-left: .7rem; }
+.check-out.no { border-left: 4px solid #b54708; padding-left: .7rem; }
+.csl-entry a, main p a { overflow-wrap: anywhere; }
+@media (max-width: 600px) { main table { display: block; overflow-x: auto; } }
+
+#fig-karte .code-copy-button { display: none; }
+#fig-karte svg { max-width: 100%; height: auto; }
+.viz form { width: auto; max-width: none; }
+.viz form button, .viz form button.btn { white-space: nowrap; width: auto; }
+.check-row button { white-space: nowrap; }
+
+/* Schema der vier Fenster von RStudio */
+.rstudio { display: grid; grid-template-columns: 3fr 2fr; gap: .5rem; margin: 1rem 0; }
+.rstudio .pane { border: 1px solid #666; border-radius: 4px; padding: .6rem .8rem; background: #fff; }
+.rstudio .pane p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) { .rstudio { grid-template-columns: 1fr; } }

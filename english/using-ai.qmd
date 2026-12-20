@@ -1,0 +1,46 @@
+---
+title: "Using AI"
+subtitle: "Recommendations for learning with AI tools"
+toc: false
+---
+
+AI tools such as ChatGPT, Copilot, Claude or Gemini write usable R code. Whether the code calculates the right thing, however, you can only tell if you have written and read code yourself. This page recommends how to use AI while working through the chapters. If you take the course as part of a taught module, its rules apply to assessed work.
+
+::: {.frage}
+**Try each task yourself first. Only adopt code that you can explain line by line.**
+:::
+
+## First yourself, then with AI
+
+Write the code for a task yourself first, even if it does not run straight away. If you get stuck, have the error message or the function explained to you and then correct the code yourself. If an AI suggests code to you, run it and go through it line by line before you adopt it. You need this practice as soon as you have to check code written by an AI in your own analyses.
+
+## What helps learning
+
+- having an error message explained and then correcting the code yourself
+- having an R function, a section of code or a statistical term explained, ideally with an example that has nothing to do with the task
+- having your own working solution critiqued or simplified
+- asking about suitable methods or visualisations, and deciding and justifying for yourself which ones you use
+- having the spelling and grammar of individual sentences checked
+
+## What costs learning
+
+- pasting in the task and adopting the answer
+- repeating “Doesn't work, fix it” until something runs. Often what remains is code that calculates wrongly without an error message.
+- having the interpretation of the results written for you. You write the sentences below your results yourself, even if an AI explained the code to you beforehand.
+- uploading the data to an AI tool and taking numbers or graphics from there. Every result should come from the code in your notebook; otherwise nobody can recalculate it.
+
+## What you should watch out for
+
+AI tools often answer convincingly and are nevertheless wrong. They invent functions and arguments, suggest outdated ones or make false statistical statements. Therefore, run suggested code and check whether the number of rows is correct and individual values match the data. If something is not right, run the code step by step. When in doubt, the chapters and the help in R, for example `?read_csv`, take precedence.
+
+Stick to the packages from the course, that is, the tidyverse. AI often suggests other packages, and you cannot compare their code with the chapters.
+
+Do not enter any personal data into AI tools, such as names or student ID numbers.
+
+## Disclosing AI use
+
+Record in your notebook where you have used AI. That way you and others can later trace which code came from where.
+
+- At the beginning of the notebook, name the AI tools in a short paragraph, with version or model, as far as known.
+- Mark chunks whose code comes substantially from an AI with a comment, e.g. `# AI-assisted`, and note how you checked the result.
+- Add a chunk with `sessionInfo()` at the end. It records with which R version and which package versions your results were produced.

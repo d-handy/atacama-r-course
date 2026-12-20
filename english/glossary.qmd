@@ -1,0 +1,213 @@
+---
+title: "Glossary"
+subtitle: "Terms from the chapters"
+---
+
+The glossary collects the definitions from the chapters, in alphabetical order. Each entry names the place where the term is introduced and explained with an example.
+
+## Argument {#argument}
+
+::: {.def}
+An **argument** is an input to a [function](#function). Named arguments receive their value with `=`, for example `digits = 1`.
+:::
+
+Introduced in [Chapter 1, First commands](chapter-1.qmd#first-commands).
+
+## Chunk {#chunk}
+
+::: {.def}
+A **chunk** is a code block in a [notebook](#notebook).
+:::
+
+Introduced in [Chapter 1, Program, working environment, notebook](chapter-1.qmd#program-environment-notebook).
+
+## Cumulative sum {#cumulative-sum}
+
+::: {.def}
+The **cumulative sum** assigns to each value in a sequence the sum of all values up to and including that value. In R it is calculated by `cumsum()`.
+:::
+
+Introduced in [Chapter 1, The day over time](chapter-1.qmd#day-over-time).
+
+## Default {#default}
+
+::: {.def}
+The **default** of an [argument](#argument) is the value that R uses if the argument is missing from the call.
+:::
+
+Introduced in [Chapter 1, First commands](chapter-1.qmd#first-commands).
+
+## Distribution {#distribution}
+
+::: {.def}
+The **distribution** of a [variable](#variable) indicates which values occur and how often. It is **right-skewed** if most values are small and a few large values trail off far to the right. The [mean](#mean) then lies above the [median](#median).
+:::
+
+Introduced in [Chapter 1, Several summary statistics](chapter-1.qmd#several-statistics).
+
+## Function {#function}
+
+::: {.def}
+A **function** is a named command that takes inputs and returns a result. It is called with its name and round brackets, for example `mean(rain)`.
+:::
+
+Introduced in [Chapter 1, First commands](chapter-1.qmd#first-commands).
+
+## IDE {#ide}
+
+::: {.def}
+See [RStudio](#rstudio).
+:::
+
+## Mean {#mean}
+
+::: {.def}
+The **mean**, more precisely the arithmetic mean, is the sum of all values divided by their number, written $\bar{x}$. In R: `mean()`.
+:::
+
+Introduced in [Chapter 1, Several summary statistics](chapter-1.qmd#several-statistics).
+
+## Median {#median}
+
+::: {.def}
+The **median** is the middle value of the values sorted by size. At most half of the values lie below it, at most half above it. Individual extreme values hardly shift it. In R: `median()`.
+:::
+
+Introduced in [Chapter 1, Several summary statistics](chapter-1.qmd#several-statistics).
+
+## Notebook {#notebook}
+
+::: {.def}
+A **notebook** is a file that combines text, executable code and its results in one document. A code block in it is called a [chunk](#chunk). Quarto notebooks have the extension `.qmd`.
+:::
+
+Introduced in [Chapter 1, Program, working environment, notebook](chapter-1.qmd#program-environment-notebook).
+
+## Object {#object}
+
+::: {.def}
+An **object** is a named storage location for one or more values. It is created by an assignment with `<-`. Because its content can change, it is also called a [variable](#variable).
+:::
+
+Introduced in [Chapter 1, First commands](chapter-1.qmd#first-commands).
+
+## Observation {#observation}
+
+::: {.def}
+An **observation** is a single case for which the values of all [variables](#variable) are recorded. In a table, each row is an observation.
+:::
+
+Introduced in [Chapter 1, Your notebook](chapter-1.qmd#your-notebook).
+
+## Package {#package}
+
+::: {.def}
+A **package** is a collection of additional [functions](#function) for R. It is installed once and loaded in every session with `library()`.
+:::
+
+Introduced in [Chapter 1, Your notebook](chapter-1.qmd#your-notebook).
+
+## Pipe {#pipe}
+
+::: {.def}
+The **pipe** `|>` passes the result on the left as the first [argument](#argument) to the [function](#function) on the right. `storm |> filter(…)` means the same as `filter(storm, …)`.
+:::
+
+Introduced in [Chapter 1, Selecting rows](chapter-1.qmd#selecting-rows).
+
+## R {#r}
+
+::: {.def}
+**R** is a programming language for statistics and at the same time the program that executes commands in this language.
+:::
+
+Introduced in [Chapter 1, Program, working environment, notebook](chapter-1.qmd#program-environment-notebook).
+
+## Rendering {#rendering}
+
+::: {.def}
+When **rendering**, Quarto runs all chunks of a [notebook](#notebook) from top to bottom in a fresh R session and assembles text, code and results into one document.
+:::
+
+Introduced in [Chapter 1, The notebook as a report](chapter-1.qmd#rendering).
+
+## Reproducibility {#reproducibility}
+
+::: {.def}
+A result is **reproducible** if others can produce it again with the same data and the same code.
+:::
+
+Introduced in [Chapter 1, The notebook as a report](chapter-1.qmd#notebook-as-report).
+
+## RStudio {#rstudio}
+
+::: {.def}
+**RStudio** is an *integrated development environment*, or *IDE*: a program that combines an editor, the R Console, file management and help in one window.
+:::
+
+Introduced in [Chapter 1, Program, working environment, notebook](chapter-1.qmd#program-environment-notebook).
+
+## Sample {#sample}
+
+::: {.def}
+A **sample** is a selection of [observations](#observation) from a larger population. In a random sample, chance decides which observations are selected.
+:::
+
+Introduced in [Chapter 2, How misleading are short records?](chapter-2.qmd#short-records).
+
+## Standard deviation {#standard-deviation}
+
+::: {.def}
+The **standard deviation** measures how widely the values of a [variable](#variable) spread around their [mean](#mean):
+
+$$s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}$$
+
+It has the same unit as the values. In R: `sd()`.
+:::
+
+Introduced in [Chapter 2, The same in R](chapter-2.qmd#same-in-r).
+
+## Standard error {#standard-error}
+
+::: {.def}
+The **standard error** is the [standard deviation](#standard-deviation) of a mean across many [samples](#sample). It indicates how strongly the mean depends on the chance of selection. For independent values,
+
+$$SE = \frac{s}{\sqrt{n}}$$
+:::
+
+Introduced in [Chapter 2, The same in R](chapter-2.qmd#same-in-r).
+
+## Summary statistic {#summary-statistic}
+
+::: {.def}
+A **summary statistic** condenses many values into a single number, for example the sum, the [mean](#mean) or the [median](#median).
+:::
+
+Introduced in [Chapter 1, Summarising rows](chapter-1.qmd#summarising-rows).
+
+## Variable {#variable}
+
+::: {.def}
+The word has two meanings.
+
+- **In R**, a variable is another word for an [object](#object).
+- **In statistics**, a variable is a characteristic that can take different values for different [observations](#observation). In a table, each column is a variable.
+:::
+
+Introduced in [Chapter 1, First commands](chapter-1.qmd#first-commands) and [Your notebook](chapter-1.qmd#your-notebook).
+
+## Vector {#vector}
+
+::: {.def}
+In R, a **vector** is an ordered sequence of values of the same data type. What is meant is a data structure, not a vector in the mathematical sense: a vector in R can also contain text or dates.
+:::
+
+Introduced in [Chapter 1, First commands](chapter-1.qmd#first-commands).
+
+## With replacement {#with-replacement}
+
+::: {.def}
+When drawing **with replacement**, each drawn [observation](#observation) goes back into the population and can end up in the same [sample](#sample) again. In R: `sample(x, n, replace = TRUE)`.
+:::
+
+Introduced in [Chapter 2, The same in R](chapter-2.qmd#same-in-r).

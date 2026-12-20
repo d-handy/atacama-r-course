@@ -132,6 +132,10 @@ window.Quarto = {
     <a class="nav-link" href="../deutsch/kapitel-1.html"> 
 <span class="menu-text">Kapitel 1</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../deutsch/kapitel-2.html"> 
+<span class="menu-text">Kapitel 2</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-weiterführendes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Weiterführendes</span>
@@ -184,6 +188,7 @@ window.Quarto = {
   <li><a href="#kennzahl" id="toc-kennzahl" class="nav-link" data-scroll-target="#kennzahl">Kennzahl</a></li>
   <li><a href="#kumulierte-summe" id="toc-kumulierte-summe" class="nav-link" data-scroll-target="#kumulierte-summe">Kumulierte Summe</a></li>
   <li><a href="#median" id="toc-median" class="nav-link" data-scroll-target="#median">Median</a></li>
+  <li><a href="#mit-zuruecklegen" id="toc-mit-zuruecklegen" class="nav-link" data-scroll-target="#mit-zuruecklegen">Mit Zurücklegen</a></li>
   <li><a href="#mittelwert" id="toc-mittelwert" class="nav-link" data-scroll-target="#mittelwert">Mittelwert</a></li>
   <li><a href="#notebook" id="toc-notebook" class="nav-link" data-scroll-target="#notebook">Notebook</a></li>
   <li><a href="#objekt" id="toc-objekt" class="nav-link" data-scroll-target="#objekt">Objekt</a></li>
@@ -193,6 +198,9 @@ window.Quarto = {
   <li><a href="#rendern" id="toc-rendern" class="nav-link" data-scroll-target="#rendern">Rendern</a></li>
   <li><a href="#reproduzierbarkeit" id="toc-reproduzierbarkeit" class="nav-link" data-scroll-target="#reproduzierbarkeit">Reproduzierbarkeit</a></li>
   <li><a href="#rstudio" id="toc-rstudio" class="nav-link" data-scroll-target="#rstudio">RStudio</a></li>
+  <li><a href="#standardabweichung" id="toc-standardabweichung" class="nav-link" data-scroll-target="#standardabweichung">Standardabweichung</a></li>
+  <li><a href="#standardfehler" id="toc-standardfehler" class="nav-link" data-scroll-target="#standardfehler">Standardfehler</a></li>
+  <li><a href="#stichprobe" id="toc-stichprobe" class="nav-link" data-scroll-target="#stichprobe">Stichprobe</a></li>
   <li><a href="#variable" id="toc-variable" class="nav-link" data-scroll-target="#variable">Variable</a></li>
   <li><a href="#vektor" id="toc-vektor" class="nav-link" data-scroll-target="#vektor">Vektor</a></li>
   <li><a href="#verteilung" id="toc-verteilung" class="nav-link" data-scroll-target="#verteilung">Verteilung</a></li>
@@ -279,6 +287,13 @@ window.Quarto = {
 </div>
 <p>Eingeführt in <a href="../deutsch/kapitel-1.html#mehrere-kennzahlen">Kapitel 1, Mehrere Kennzahlen</a>.</p>
 </section>
+<section id="mit-zuruecklegen" class="level2">
+<h2 class="anchored" data-anchor-id="mit-zuruecklegen">Mit Zurücklegen</h2>
+<div class="def">
+<p>Beim Ziehen <strong>mit Zurücklegen</strong> kommt jede gezogene <a href="#beobachtung">Beobachtung</a> zurück in die Gesamtheit und kann erneut in dieselbe <a href="#stichprobe">Stichprobe</a> gelangen. In R: <code>sample(x, n, replace = TRUE)</code>.</p>
+</div>
+<p>Eingeführt in <a href="../deutsch/kapitel-2.html#dasselbe-in-r">Kapitel 2, Dasselbe in R</a>.</p>
+</section>
 <section id="mittelwert" class="level2">
 <h2 class="anchored" data-anchor-id="mittelwert">Mittelwert</h2>
 <div class="def">
@@ -342,6 +357,30 @@ window.Quarto = {
 </div>
 <p>Eingeführt in <a href="../deutsch/kapitel-1.html#programm-arbeitsumgebung-notebook">Kapitel 1, Programm, Arbeitsumgebung, Notebook</a>.</p>
 </section>
+<section id="standardabweichung" class="level2">
+<h2 class="anchored" data-anchor-id="standardabweichung">Standardabweichung</h2>
+<div class="def">
+<p>Die <strong>Standardabweichung</strong> misst, wie weit die Werte einer <a href="#variable">Variable</a> um ihren <a href="#mittelwert">Mittelwert</a> streuen:</p>
+<p><span class="math display">\[s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}\]</span></p>
+<p>Sie hat dieselbe Einheit wie die Werte. In R: <code>sd()</code>.</p>
+</div>
+<p>Eingeführt in <a href="../deutsch/kapitel-2.html#dasselbe-in-r">Kapitel 2, Dasselbe in R</a>.</p>
+</section>
+<section id="standardfehler" class="level2">
+<h2 class="anchored" data-anchor-id="standardfehler">Standardfehler</h2>
+<div class="def">
+<p>Der <strong>Standardfehler</strong> ist die <a href="#standardabweichung">Standardabweichung</a> eines Mittelwerts über viele <a href="#stichprobe">Stichproben</a>. Er gibt an, wie stark der Mittelwert vom Zufall der Auswahl abhängt. Bei unabhängigen Werten gilt</p>
+<p><span class="math display">\[SE = \frac{s}{\sqrt{n}}\]</span></p>
+</div>
+<p>Eingeführt in <a href="../deutsch/kapitel-2.html#dasselbe-in-r">Kapitel 2, Dasselbe in R</a>.</p>
+</section>
+<section id="stichprobe" class="level2">
+<h2 class="anchored" data-anchor-id="stichprobe">Stichprobe</h2>
+<div class="def">
+<p>Eine <strong>Stichprobe</strong> ist eine Auswahl von <a href="#beobachtung">Beobachtungen</a> aus einer größeren Gesamtheit. Bei einer Zufallsstichprobe entscheidet der Zufall, welche Beobachtungen ausgewählt werden.</p>
+</div>
+<p>Eingeführt in <a href="../deutsch/kapitel-2.html#wie-sehr-täuschen-kurze-messreihen">Kapitel 2, Wie sehr täuschen kurze Messreihen?</a>.</p>
+</section>
 <section id="variable" class="level2">
 <h2 class="anchored" data-anchor-id="variable">Variable</h2>
 <div class="def">
@@ -378,6 +417,61 @@ window.Quarto = {
 </section>
 
 </main> <!-- /main -->
+<!-- Sprachwahl: fügt in der Kopfleiste „DE · EN · ES“ ein und verlinkt auf
+     dieselbe Seite in der anderen Sprache. Abschnittsanker fallen dabei weg. -->
+<script>
+(function () {
+  var langs = [
+    { code: "de", dir: "deutsch", name: "Deutsch" },
+    { code: "en", dir: "english", name: "English" },
+    { code: "es", dir: "espanol", name: "Español" }
+  ];
+  // Seiten in der Reihenfolge de, en, es
+  var pages = [
+    ["index", "index", "index"],
+    ["kapitel-1", "chapter-1", "capitulo-1"],
+    ["kapitel-2", "chapter-2", "capitulo-2"],
+    ["uebersicht", "overview", "resumen"],
+    ["weiterfuehrend", "background", "contexto"],
+    ["einrichtung", "setup", "instalacion"],
+    ["glossar", "glossary", "glosario"],
+    ["umgang-mit-ki", "using-ai", "uso-de-ia"]
+  ];
+  function start() {
+    var m = location.pathname.match(/\/(de|en|es)\/(deutsch|english|espanol)\/([^\/]*?)(?:\.html)?$/);
+    var nav = document.getElementById("navbarCollapse");
+    if (!m || !nav) return;
+    var cur = langs.findIndex(function (l) { return l.code === m[1]; });
+    var name = m[3] || "index";
+    var row = pages.find(function (p) { return p[cur] === name; }) || pages[0];
+    var ul = document.createElement("ul");
+    ul.className = "navbar-nav sprachwahl";
+    ul.setAttribute("aria-label", ["Sprache", "Language", "Idioma"][cur]);
+    langs.forEach(function (l, i) {
+      var li = document.createElement("li");
+      li.className = "nav-item";
+      var a = document.createElement("a");
+      a.className = "nav-link" + (i === cur ? " active" : "");
+      a.textContent = l.code.toUpperCase();
+      a.title = l.name;
+      a.lang = l.code;
+      a.hreflang = l.code;
+      a.href = "../../" + l.code + "/" + l.dir + "/" + row[i] + ".html";
+      if (i === cur) a.setAttribute("aria-current", "page");
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    nav.appendChild(ul);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<style>
+.sprachwahl { flex-direction: row; gap: 0.1rem; }
+.sprachwahl .nav-link { padding-left: 0.4rem; padding-right: 0.4rem; }
+.sprachwahl .nav-link.active { font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+</style>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

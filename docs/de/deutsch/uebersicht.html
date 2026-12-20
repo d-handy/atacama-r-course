@@ -103,6 +103,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../deutsch/kapitel-1.html"> 
 <span class="menu-text">Kapitel 1</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../deutsch/kapitel-2.html"> 
+<span class="menu-text">Kapitel 2</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-weiterführendes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Weiterführendes</span>
@@ -176,7 +180,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 <section id="messfehler-oder-extremereignis-in-arbeit" class="level2">
-<h2 class="anchored" data-anchor-id="messfehler-oder-extremereignis-in-arbeit">2 Messfehler oder Extremereignis? <em>(in Arbeit)</em></h2>
+<h2 class="anchored" data-anchor-id="messfehler-oder-extremereignis-in-arbeit"><a href="../deutsch/kapitel-2.html">2 Messfehler oder Extremereignis?</a> <em>(in Arbeit)</em></h2>
 <p><em>Welchen Werten ist zu trauen?</em></p>
 <ul>
 <li>Daten aufbereiten: Trennzeichen und weitere Dateiformate, Datentypen, Datum und Zeit, Faktoren, Zeilen und Spalten ansprechen, Daten speichern</li>
@@ -214,6 +218,61 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 </main> <!-- /main -->
+<!-- Sprachwahl: fügt in der Kopfleiste „DE · EN · ES“ ein und verlinkt auf
+     dieselbe Seite in der anderen Sprache. Abschnittsanker fallen dabei weg. -->
+<script>
+(function () {
+  var langs = [
+    { code: "de", dir: "deutsch", name: "Deutsch" },
+    { code: "en", dir: "english", name: "English" },
+    { code: "es", dir: "espanol", name: "Español" }
+  ];
+  // Seiten in der Reihenfolge de, en, es
+  var pages = [
+    ["index", "index", "index"],
+    ["kapitel-1", "chapter-1", "capitulo-1"],
+    ["kapitel-2", "chapter-2", "capitulo-2"],
+    ["uebersicht", "overview", "resumen"],
+    ["weiterfuehrend", "background", "contexto"],
+    ["einrichtung", "setup", "instalacion"],
+    ["glossar", "glossary", "glosario"],
+    ["umgang-mit-ki", "using-ai", "uso-de-ia"]
+  ];
+  function start() {
+    var m = location.pathname.match(/\/(de|en|es)\/(deutsch|english|espanol)\/([^\/]*?)(?:\.html)?$/);
+    var nav = document.getElementById("navbarCollapse");
+    if (!m || !nav) return;
+    var cur = langs.findIndex(function (l) { return l.code === m[1]; });
+    var name = m[3] || "index";
+    var row = pages.find(function (p) { return p[cur] === name; }) || pages[0];
+    var ul = document.createElement("ul");
+    ul.className = "navbar-nav sprachwahl";
+    ul.setAttribute("aria-label", ["Sprache", "Language", "Idioma"][cur]);
+    langs.forEach(function (l, i) {
+      var li = document.createElement("li");
+      li.className = "nav-item";
+      var a = document.createElement("a");
+      a.className = "nav-link" + (i === cur ? " active" : "");
+      a.textContent = l.code.toUpperCase();
+      a.title = l.name;
+      a.lang = l.code;
+      a.hreflang = l.code;
+      a.href = "../../" + l.code + "/" + l.dir + "/" + row[i] + ".html";
+      if (i === cur) a.setAttribute("aria-current", "page");
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    nav.appendChild(ul);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<style>
+.sprachwahl { flex-direction: row; gap: 0.1rem; }
+.sprachwahl .nav-link { padding-left: 0.4rem; padding-right: 0.4rem; }
+.sprachwahl .nav-link.active { font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+</style>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -18,23 +18,31 @@ toc: false
   const ring = [[-74, -23.5], [-66, -23.5], [-66, -27], [-74, -27], [-74, -23.5]];
   const band = {type: "Polygon", coordinates: [ring]};
   if (d3.geoArea(band) > 2 * Math.PI) ring.reverse();
-  const countries = [["BOLIVIEN", -20.6, -67.2], ["ARGENTINIEN", -26.0, -66.9], ["CHILE", -27.9, -70.0]];
+  const m = ({
+    de: {bolivia: "BOLIVIEN", argentina: "ARGENTINIEN", area: "Untersuchungsgebiet", ocean: "Pazifik", stations: "Stationen",
+         aria: "Karte Nordchiles mit Iquique, Tocopilla, Antofagasta, Taltal und Copiapó, den beiden Wetterstationen nördlich von Taltal und dem Streifen zwischen 23,5° und 27° Süd."},
+    en: {bolivia: "BOLIVIA", argentina: "ARGENTINA", area: "Study area", ocean: "Pacific", stations: "Stations",
+         aria: "Map of northern Chile with Iquique, Tocopilla, Antofagasta, Taltal and Copiapó, the two weather stations north of Taltal and the band between 23.5° and 27° south."},
+    es: {bolivia: "BOLIVIA", argentina: "ARGENTINA", area: "Área de estudio", ocean: "Pacífico", stations: "Estaciones",
+         aria: "Mapa del norte de Chile con Iquique, Tocopilla, Antofagasta, Taltal y Copiapó, las dos estaciones meteorológicas al norte de Taltal y la franja entre 23,5° y 27° de latitud sur."}
+  })[document.documentElement.lang.slice(0, 2)];
+  const countries = [[m.bolivia, -20.6, -67.2], [m.argentina, -26.0, -66.9], ["CHILE", -27.9, -70.0]];
   return Plot.plot({
     width: 300, height: 470,
-    ariaLabel: "Karte Nordchiles mit Iquique, Tocopilla, Antofagasta, Taltal und Copiapó, den beiden Wetterstationen nördlich von Taltal und dem Streifen zwischen 23,5° und 27° Süd.",
+    ariaLabel: m.aria,
     style: {fontSize: "12px", color: "#191919", background: "white"},
     projection: {type: "mercator", domain: {type: "MultiPoint", coordinates: [[-74, -28.3], [-66, -19.6]]}},
     marks: [
       Plot.frame({fill: "#dfe9f2", stroke: null}),
       Plot.geo(land, {fill: d => d.properties.name === "Chile" ? "#ffffff" : "#f3f1ec", stroke: "#8a8a8a", strokeWidth: 0.8}),
       Plot.geo(band, {fill: "#e8a33d", fillOpacity: 0.22, stroke: "#c07d16", strokeDasharray: "4,3"}),
-      Plot.text([["Untersuchungsgebiet", -26.75, -67.0]], {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#8a5a10", fontSize: 11, textAnchor: "middle"}),
+      Plot.text([[m.area, -26.75, -67.0]], {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#8a5a10", fontSize: 11, textAnchor: "middle"}),
       Plot.text(countries, {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#666666", fontSize: 10}),
-      Plot.text([["Pazifik", -22.0, -72.6]], {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#4a6178", fontStyle: "italic"}),
+      Plot.text([[m.ocean, -22.0, -72.6]], {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#4a6178", fontStyle: "italic"}),
       Plot.dot(places, {x: "lon", y: "lat", r: 4, fill: "#1b62b5", stroke: "white", strokeWidth: 1.5}),
       Plot.text(places, {x: "lon", y: "lat", text: "name", dx: -8, textAnchor: "end", fontWeight: 600, stroke: "#dfe9f2", strokeWidth: 4, fill: "#191919"}),
       Plot.dot(stations, {x: "lon", y: "lat", symbol: "triangle", r: 4.5, fill: "#b8321f", stroke: "white", strokeWidth: 1}),
-      Plot.text([["Stationen", -25.1, -70.33]], {x: d => d[2], y: d => d[1], text: d => d[0], dx: 6, textAnchor: "start", fontWeight: 600, fill: "#b8321f", stroke: "white", strokeWidth: 3})
+      Plot.text([[m.stations, -25.1, -70.33]], {x: d => d[2], y: d => d[1], text: d => d[0], dx: 6, textAnchor: "start", fontWeight: 600, fill: "#b8321f", stroke: "white", strokeWidth: 3})
     ]
   });
 }
@@ -91,7 +99,7 @@ Die Diskussionsfragen am Ende der Kapitel eignen sich auch für die Arbeit in de
 | Kapitel | Das lernen Sie |
 |---|---|
 | [1 Was misst eine Station?](kapitel-1.qmd) | RStudio und Notebook, Daten einlesen und filtern, Summe, Mittelwert und Median, erste Diagramme |
-| 2 Messfehler oder Extremereignis? *(in Arbeit)* | Daten aufbereiten und umformen, Streuung und Korrelation, Stichprobe und Standardfehler, Grafiken mit `ggplot2` |
+| [2 Messfehler oder Extremereignis?](kapitel-2.qmd) *(in Arbeit)* | Daten aufbereiten und umformen, Streuung und Korrelation, Stichprobe und Standardfehler, Grafiken mit `ggplot2` |
 | 3 Sind Winterextreme bei El Niño stärker? *(in Arbeit)* | Lineare Regression |
 | 4 Wie sicher ist das? *(in Arbeit)* | Konfidenzintervalle und Tests, Bootstrap und Permutationstest |
 | 5 Erkennt ein Algorithmus Ereignistypen? *(in Arbeit)* | Maschinelles Lernen: Klassifikation, Kreuzvalidierung, Random Forest |

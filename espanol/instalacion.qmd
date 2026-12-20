@@ -1,0 +1,42 @@
+---
+title: "Instalación en su propio computador"
+toc: false
+---
+
+En la sala de computación del curso de Colonia, R, RStudio Desktop y el paquete `tidyverse` ya están instalados. Allí solo necesita la última sección, *Configurar RStudio*. En su propio computador, siga todos los pasos en orden.
+
+## Instalar R y RStudio
+
+Instale primero [R](https://cran.r-project.org/) y después [RStudio Desktop](https://posit.co/download/rstudio-desktop/). Quarto viene incluido en RStudio.
+
+- **Windows:** En *Download R for Windows*, elija *base* y descargue la versión actual.
+- **macOS:** CRAN ofrece dos archivos de instalación. Cuál necesita lo indica el menú Apple en *Acerca de este Mac*. Con un chip «Apple M…», tome el archivo que lleva `arm64` en el nombre; con un procesador Intel, el que lleva `x86_64`.
+- **Linux:** Siga las indicaciones de CRAN para su distribución.
+
+## Instalar paquetes {#instalar-paquetes}
+
+Abra RStudio y escriba en la *Console*:
+
+```r
+install.packages(c("tidyverse", "nycflights13"))
+```
+
+`nycflights13` contiene datos de ejemplo para la lectura del capítulo 1.
+
+Esto puede tardar algunos minutos. Si R pregunta si los paquetes deben instalarse «from sources», responda `no`. Los paquetes se instalan una sola vez. Después de una actualización de R, por ejemplo de 4.5 a 4.6, repita la instalación.
+
+## Comprobar la instalación
+
+```r
+library(tidyverse)
+ggplot(mpg, aes(x = displ, y = hwy)) + geom_point()
+```
+
+Si en *Plots* aparece un diagrama de puntos, todo está listo. Si R, en cambio, muestra *there is no package called 'tidyverse'*, la instalación falló. Ejecute de nuevo `install.packages("tidyverse")` y lea los mensajes en la Console.
+
+## Configurar RStudio {#configurar-rstudio}
+
+Dos ajustes valen para todos los proyectos. Configúrelos una sola vez, en *Tools → Global Options*, y confirme con *OK*:
+
+- **General:** Desmarque la casilla *Restore .RData into workspace at startup* y ajuste *Save workspace to .RData on exit* en *Never*. De lo contrario, RStudio carga al iniciar objetos de la última sesión, y los errores solo se notan al renderizar.
+- **Code:** Active *Use native pipe operator*. Así, Ctrl + Mayús + M (Mac: Cmd + Mayús + M) inserta la pipe `|>` que utiliza el curso.

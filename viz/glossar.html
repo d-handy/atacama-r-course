@@ -5,7 +5,12 @@
 (function () {
   function start() {
     if (typeof tippy !== "function") return;
-    var links = document.querySelectorAll('main a[href*="glossar.html#"]');
+    var links = document.querySelectorAll('main a[href*="glossar.html#"], main a[href*="glossary.html#"], main a[href*="glosario.html#"]');
+    var txt = ({
+      de: { loading: "Lädt …", more: "Im Glossar" },
+      en: { loading: "Loading …", more: "In the glossary" },
+      es: { loading: "Cargando …", more: "En el glosario" }
+    })[document.documentElement.lang.slice(0, 2)];
     if (!links.length) return;
     var cache = {};
 
@@ -24,7 +29,7 @@
       link.classList.add("begriff");
       var loaded = false;
       tippy(link, {
-        content: "Lädt …",
+        content: txt.loading,
         theme: "quarto",
         allowHTML: true,
         interactive: true,
@@ -50,7 +55,7 @@
             more.className = "mehr";
             var a = document.createElement("a");
             a.href = link.href;
-            a.textContent = "Im Glossar";
+            a.textContent = txt.more;
             more.appendChild(a);
             box.appendChild(more);
             instance.setContent(box);

@@ -67,6 +67,14 @@ Der **Median** ist der mittlere Wert der der Größe nach geordneten Werte. Höc
 
 Eingeführt in [Kapitel 1, Mehrere Kennzahlen](kapitel-1.qmd#mehrere-kennzahlen).
 
+## Mit Zurücklegen {#mit-zuruecklegen}
+
+::: {.def}
+Beim Ziehen **mit Zurücklegen** kommt jede gezogene [Beobachtung](#beobachtung) zurück in die Gesamtheit und kann erneut in dieselbe [Stichprobe](#stichprobe) gelangen. In R: `sample(x, n, replace = TRUE)`.
+:::
+
+Eingeführt in [Kapitel 2, Dasselbe in R](kapitel-2.qmd#dasselbe-in-r).
+
 ## Mittelwert {#mittelwert}
 
 ::: {.def}
@@ -138,6 +146,36 @@ Eingeführt in [Kapitel 1, Das Notebook als Bericht](kapitel-1.qmd#das-notebook-
 :::
 
 Eingeführt in [Kapitel 1, Programm, Arbeitsumgebung, Notebook](kapitel-1.qmd#programm-arbeitsumgebung-notebook).
+
+## Standardabweichung {#standardabweichung}
+
+::: {.def}
+Die **Standardabweichung** misst, wie weit die Werte einer [Variable](#variable) um ihren [Mittelwert](#mittelwert) streuen:
+
+$$s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}$$
+
+Sie hat dieselbe Einheit wie die Werte. In R: `sd()`.
+:::
+
+Eingeführt in [Kapitel 2, Dasselbe in R](kapitel-2.qmd#dasselbe-in-r).
+
+## Standardfehler {#standardfehler}
+
+::: {.def}
+Der **Standardfehler** ist die [Standardabweichung](#standardabweichung) eines Mittelwerts über viele [Stichproben](#stichprobe). Er gibt an, wie stark der Mittelwert vom Zufall der Auswahl abhängt. Bei unabhängigen Werten gilt
+
+$$SE = \frac{s}{\sqrt{n}}$$
+:::
+
+Eingeführt in [Kapitel 2, Dasselbe in R](kapitel-2.qmd#dasselbe-in-r).
+
+## Stichprobe {#stichprobe}
+
+::: {.def}
+Eine **Stichprobe** ist eine Auswahl von [Beobachtungen](#beobachtung) aus einer größeren Gesamtheit. Bei einer Zufallsstichprobe entscheidet der Zufall, welche Beobachtungen ausgewählt werden.
+:::
+
+Eingeführt in [Kapitel 2, Wie sehr täuschen kurze Messreihen?](kapitel-2.qmd#wie-sehr-täuschen-kurze-messreihen).
 
 ## Variable {#variable}
 

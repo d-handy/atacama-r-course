@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>¿Error de medición o evento extremo? – Métodos de recolección y análisis de datos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5e5398e5186bb49c3f4e32da25f41598.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../stil.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sitio web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Métodos de recolección y análisis de datos</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../espanol/index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../espanol/capitulo-1.html"> 
+<span class="menu-text">Capítulo 1</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../espanol/capitulo-2.html" aria-current="page"> 
+<span class="menu-text">Capítulo 2</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-más" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Más</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-más">    
+        <li>
+    <a class="dropdown-item" href="../espanol/resumen.html">
+ <span class="dropdown-text">Resumen del curso</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../espanol/contexto.html">
+ <span class="dropdown-text">Contexto: Atacama y El Niño</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../espanol/instalacion.html">
+ <span class="dropdown-text">Instalación en su propio equipo</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../espanol/glosario.html">
+ <span class="dropdown-text">Glosario</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../espanol/uso-de-ia.html"> 
+<span class="menu-text">Uso de IA</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="1">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#preparación" id="toc-preparación" class="nav-link active" data-scroll-target="#preparación">Preparación</a></li>
+  <li><a href="#de-un-año-a-muchos" id="toc-de-un-año-a-muchos" class="nav-link" data-scroll-target="#de-un-año-a-muchos">1 De un año a muchos</a>
+  <ul class="collapse">
+  <li><a href="#cuánto-llueve-aquí-en-un-año" id="toc-cuánto-llueve-aquí-en-un-año" class="nav-link" data-scroll-target="#cuánto-llueve-aquí-en-un-año">¿Cuánto llueve aquí en un año?</a></li>
+  <li><a href="#series-cortas" id="toc-series-cortas" class="nav-link" data-scroll-target="#series-cortas">¿Cuánto engañan las series de mediciones cortas?</a></li>
+  </ul></li>
+  <li><a href="#cierre" id="toc-cierre" class="nav-link" data-scroll-target="#cierre">2 Cierre</a>
+  <ul class="collapse">
+  <li><a href="#lo-que-vemos-y-lo-que-no" id="toc-lo-que-vemos-y-lo-que-no" class="nav-link" data-scroll-target="#lo-que-vemos-y-lo-que-no">Lo que vemos y lo que no</a></li>
+  <li><a href="#para-discutir" id="toc-para-discutir" class="nav-link" data-scroll-target="#para-discutir">Para discutir</a></li>
+  </ul></li>
+  <li><a href="#tarea" id="toc-tarea" class="nav-link" data-scroll-target="#tarea">3 Tarea</a>
+  <ul class="collapse">
+  <li><a href="#lectura" id="toc-lectura" class="nav-link" data-scroll-target="#lectura">Lectura</a></li>
+  <li><a href="#listo-cuando" id="toc-listo-cuando" class="nav-link" data-scroll-target="#listo-cuando">Listo cuando …</a></li>
+  </ul></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">¿Error de medición o evento extremo?</h1>
+<p class="subtitle lead">Capítulo 2: Muestras y error estándar (en preparación)</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>En preparación
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Este capítulo está pensado para la sesión del 11 de enero de 2027. Hasta entonces, los contenidos y las tareas todavía pueden cambiar.</p>
+</div>
+</div>
+<section id="preparación" class="level2">
+<h2 class="anchored" data-anchor-id="preparación">Preparación</h2>
+<p>Cree en su proyecto <code>atacama</code> un nuevo notebook <code>chapter-2.qmd</code>, tal como se describe en el <a href="../espanol/capitulo-1.html#su-notebook">capítulo 1</a>. Descargue <a href="../data/annual_rain.csv" download="">annual_rain.csv</a> y <a href="../data/winter_extremes.csv" download="">winter_extremes.csv</a> y mueva ambos archivos a la carpeta <code>data</code>. El primer chunk del notebook carga el tidyverse:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div>
+</section>
+<section id="de-un-año-a-muchos" class="level2">
+<h2 class="anchored" data-anchor-id="de-un-año-a-muchos">1 De un año a muchos</h2>
+<section id="cuánto-llueve-aquí-en-un-año" class="level3">
+<h3 class="anchored" data-anchor-id="cuánto-llueve-aquí-en-un-año">¿Cuánto llueve aquí en un año?</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/wetterstation-inland.jpg" class="img-fluid figure-img" alt="Un recinto de medición cercado, con un mástil e instrumentos, al pie de una ladera árida y pedregosa bajo un cielo azul. Dentro de la cerca hay una persona; a su derecha, un letrero sobre dos postes."></p>
+<figcaption>Estación meteorológica Quebrada Matancilla, 1011 m, marzo de 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0</figcaption>
+</figure>
+</div>
+<p>Para los totales anuales, a diferencia del capítulo 1, usted cambia de estación. En la costa faltan muchos valores medidos en varios años; tierra adentro se dispone de al menos el 89 % de los datos en cada año.</p>
+<p>De la estación Quebrada Matancilla, en el interior, se dispone de ocho totales anuales. Lea el archivo y observe todas las filas:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>annual <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/annual_rain.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>annual</span></code></pre></div>
+<p><code>valid_percent</code> indica qué porcentaje de los valores posibles de 10 minutos de un año está disponible. Para 2026 es el 89 %, entre otras razones porque el año aún no había terminado al momento de la descarga, el 16 de diciembre.</p>
+<p>Calcule la media y la mediana de los totales anuales, una vez con 2026 y otra sin 2026. <code>filter(year != 2026)</code> conserva todos los años excepto 2026.</p>
+<div class="check" data-label="Media de los totales anuales sin 2026" data-unit="mm">
+<div class="right" data-value="5.53" data-tol="0.04">
+<p>Con 2026 son 8,9 mm. Un solo año eleva la media en más de la mitad. La mediana solo sube de 4,9 a 5,05 mm.</p>
+</div>
+<div class="mistake" data-value="8.92" data-tol="0.03">
+<p>Esa es la media de los ocho años; 2026 todavía está incluido.</p>
+</div>
+<div class="mistake" data-value="4.9" data-tol="0.01">
+<p>Esa es la mediana sin 2026. Se busca la media.</p>
+</div>
+<div class="mistake" data-value="5.05" data-tol="0.051">
+<p>Esa es la mediana de los ocho años.</p>
+</div>
+<div class="mistake" data-value="32.7" data-tol="0.01">
+<p>Ese es el total anual de 2026. El filtro conserva justamente el año que debe quedar fuera: != significa «distinto de».</p>
+</div>
+<div class="clue">
+<p>La estructura es la misma que con la tormenta del capítulo 1: primero <code>filter()</code>, luego <code>summarise()</code>.</p>
+</div>
+<div class="worked">
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>annual <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">!=</span> <span class="dv">2026</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_mm   =</span> <span class="fu">mean</span>(rain_mm),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_mm =</span> <span class="fu">median</span>(rain_mm)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div>
+</div>
+</div>
+<p>Dibuje los totales anuales como gráfico de barras. Puede adaptar el código del gráfico de barras del capítulo 1.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(annual, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> rain_mm)) <span class="sc">+</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Year"</span>, <span class="at">y =</span> <span class="st">"Annual precipitation (mm)"</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Quebrada Matancilla, 2019-2026"</span>)</span></code></pre></div>
+<p><a href="../images/loesung-jahressummen-inland.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/loesung-jahressummen-inland.png" class="img-fluid" alt="Gráfico de barras de los totales anuales en la estación Quebrada Matancilla de 2019 a 2026. Las barras se sitúan entre 2,6 y 12,2 mm; solo 2026 sobresale claramente con 32,7 mm."></a></p>
+</div>
+</div>
+</div>
+<div class="frage">
+<p><strong>Interprete:</strong> Un periódico pregunta por la precipitación anual típica en este lugar. Un municipio quiere construir un camino que atraviesa un cauce seco. ¿Qué cifra le da usted a cada uno y qué comentario agrega?</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Una buena respuesta incluye
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Periódico:</strong> La mediana describe mejor un año típico, porque los años extremos aislados apenas la desplazan.</li>
+<li><strong>Municipio:</strong> Para el camino importa justamente el extremo que la mediana deja fuera. Tampoco un total anual ayuda mucho, porque lo peligroso son las precipitaciones breves e intensas.</li>
+<li><strong>Salvedad:</strong> Ocho años en un solo lugar no sustentan con seguridad ninguna de las dos afirmaciones.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="series-cortas" class="level3">
+<h3 class="anchored" data-anchor-id="series-cortas">¿Cuánto engañan las series de mediciones cortas?</h3>
+<p>Imagine que su serie de mediciones abarcara solo tres años y que el azar decidiera cuáles:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>annual <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">n =</span> <span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_mm =</span> <span class="fu">mean</span>(rain_mm))</span></code></pre></div>
+<p><code>slice_sample(n = 3)</code> extrae al azar tres filas de la tabla. Cada ejecución extrae de nuevo. Esto es una simplificación: <code>slice_sample()</code> extrae tres cualesquiera de los ocho años, también años no consecutivos y el año incompleto 2026. Una serie de mediciones real consta de años consecutivos, y estos pueden estar relacionados entre sí.</p>
+<p>Ejecute el chunk diez veces y anote el valor más pequeño y el más grande. Es posible cualquier resultado entre 2,9 y 17,5 mm.</p>
+<p>Ocho años no bastan para estudiar este comportamiento con más detalle. Por eso tomamos 41 inviernos (de junio a agosto, de 1979 a 2019) de un catálogo de precipitaciones extremas <span class="citation" data-cites="matus2026">(<a href="#ref-matus2026" role="doc-biblioref">Matus et&nbsp;al. 2026</a>)</span>. Cada valor es el total diario más alto que se registró en un invierno en algún punto entre los 23,5° y los 27° de latitud sur en un conjunto de datos en grilla. En esta franja se encuentran también nuestras dos estaciones y Taltal. Estos valores no son comparables con las mediciones de una sola estación. Lo que sí es transferible es el principio: cuánto fluctúa la media de una muestra pequeña.</p>
+<p>Cada uno de los 41 valores es un valor extremo: el día más lluvioso de un invierno en la celda de la grilla más lluviosa de la franja. Su media describe, por lo tanto, qué tan intenso suele ser el día de invierno más lluvioso, no la lluvia invernal habitual. Para el siguiente experimento mental, hacemos como si estos 41 inviernos fueran el clima mismo. Forman una urna de la que usted extrae inviernos y los vuelve a depositar. El mismo invierno puede, por lo tanto, aparecer varias veces en una muestra. Representa un tipo de invierno que puede repetirse. En realidad, nadie conoce la urna completa. Cómo se maneja esto lo muestra el capítulo 4.</p>
+<p>Tres inviernos extraídos al azar forman una <a href="../espanol/glosario.html#muestra">muestra</a>. Su media depende de qué inviernos se extrajeron. Si se extraen muchas muestras, sus medias forman a su vez una distribución. La posición de esta distribución indica dónde se ubican las medias en promedio; su ancho, cuánto fluctúan.</p>
+<div class="frage">
+<p><strong>Prediga:</strong> Usted extrae muchas muestras y calcula la media de cada una. ¿Cómo cambian la posición y el ancho de la distribución si en lugar de 3 inviernos extrae 10 o 30? Esboce las distribuciones.</p>
+</div>
+<p>Así funciona el gráfico: arriba, cada uno de los 41 inviernos aparece como un punto gris. Cada clic extrae una muestra de 3, una de 10 y una de 30 inviernos. Treinta años es la duración habitual de un período normal climatológico. El gráfico colorea en azul, arriba, los inviernos de la muestra de 3 inviernos. Abajo, cada media muestral cae en el histograma de su n, un gráfico de barras que cuenta cuántas medias caen en cada intervalo de 1 mm. La media más reciente aparece como una línea azul. A partir de 20 muestras, un corchete negro bajo cada histograma muestra el intervalo en el que se encuentran 90 de cada 100 medias. <em>n</em> es el número de inviernos por muestra. El número de clics solo hace que los histogramas sean más suaves, no más estrechos. <em>Reiniciar</em> vacía todos los histogramas.</p>
+<div class="viz">
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb6" data-startfrom="139" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 138;"><span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> ({</span>
+<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a> <span class="dt">de</span><span class="op">:</span> {</span>
+<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a>  <span class="dt">locale</span><span class="op">:</span> <span class="st">"de-DE"</span><span class="op">,</span> <span class="dt">one</span><span class="op">:</span> <span class="st">"1 Stichprobe je n"</span><span class="op">,</span> <span class="dt">many</span><span class="op">:</span> <span class="st">"100 Stichproben je n"</span><span class="op">,</span> <span class="dt">reset</span><span class="op">:</span> <span class="st">"Zurücksetzen"</span><span class="op">,</span></span>
+<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria1</span><span class="op">:</span> <span class="st">"Punktdiagramm der 41 Winter. Die Winter der letzten Stichprobe mit n = 3 sind blau hervorgehoben."</span><span class="op">,</span></span>
+<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria2</span><span class="op">:</span> <span class="st">"Drei Histogramme der Stichprobenmittelwerte für Stichproben mit 3, 10 und 30 Wintern. Blaue Linie: neuester Mittelwert. Schwarze Klammer: Bereich, in dem 90 von 100 Mittelwerten liegen."</span><span class="op">,</span></span>
+<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x1</span><span class="op">:</span> <span class="st">"Stärkster Tagesniederschlag im Winter (mm)"</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> <span class="st">"Mittelwert der Stichprobe (mm)"</span><span class="op">,</span> <span class="dt">count</span><span class="op">:</span> <span class="st">"Anzahl"</span><span class="op">,</span> <span class="dt">all</span><span class="op">:</span> <span class="st">"alle 41 Winter"</span><span class="op">,</span> <span class="kw">this</span><span class="op">:</span> <span class="st">"Stichprobe (n = 3)"</span><span class="op">,</span></span>
+<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a>  <span class="dt">empty</span><span class="op">:</span> <span class="st">"Grau: die 41 Winterwerte. Es wurde noch keine Stichprobe gezogen."</span><span class="op">,</span></span>
+<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a>  <span class="dt">last</span><span class="op">:</span> (m<span class="op">,</span> all) <span class="kw">=&gt;</span> <span class="vs">`Letzte Stichprobe mit n = 3: Mittelwert </span><span class="sc">${</span>m<span class="sc">}</span><span class="vs"> mm (alle 41 Winter: </span><span class="sc">${</span>all<span class="sc">}</span><span class="vs"> mm).`</span><span class="op">,</span></span>
+<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a>  <span class="dt">range</span><span class="op">:</span> (n<span class="op">,</span> a<span class="op">,</span> b) <span class="kw">=&gt;</span> <span class="vs">`bei n = </span><span class="sc">${</span>n<span class="sc">}</span><span class="vs"> zwischen </span><span class="sc">${</span>a<span class="sc">}</span><span class="vs"> und </span><span class="sc">${</span>b<span class="sc">}</span><span class="vs"> mm`</span><span class="op">,</span></span>
+<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a>  <span class="dt">many_text</span><span class="op">:</span> (k<span class="op">,</span> r) <span class="kw">=&gt;</span> <span class="vs">`Aus je </span><span class="sc">${</span>k<span class="sc">}</span><span class="vs"> Stichproben liegen 90 von 100 Mittelwerten </span><span class="sc">${</span>r<span class="sc">}</span><span class="vs">.`</span></span>
+<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1"></a> }<span class="op">,</span></span>
+<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1"></a> <span class="dt">en</span><span class="op">:</span> {</span>
+<span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1"></a>  <span class="dt">locale</span><span class="op">:</span> <span class="st">"en-GB"</span><span class="op">,</span> <span class="dt">one</span><span class="op">:</span> <span class="st">"1 sample per n"</span><span class="op">,</span> <span class="dt">many</span><span class="op">:</span> <span class="st">"100 samples per n"</span><span class="op">,</span> <span class="dt">reset</span><span class="op">:</span> <span class="st">"Reset"</span><span class="op">,</span></span>
+<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria1</span><span class="op">:</span> <span class="st">"Dot plot of the 41 winters. The winters of the latest sample with n = 3 are highlighted in blue."</span><span class="op">,</span></span>
+<span id="cb6-153"><a href="#cb6-153" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria2</span><span class="op">:</span> <span class="st">"Three histograms of sample means for samples of 3, 10 and 30 winters. Blue line: latest mean. Black bracket: range containing 90 of 100 means."</span><span class="op">,</span></span>
+<span id="cb6-154"><a href="#cb6-154" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x1</span><span class="op">:</span> <span class="st">"Wettest day of the winter (mm)"</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> <span class="st">"Sample mean (mm)"</span><span class="op">,</span> <span class="dt">count</span><span class="op">:</span> <span class="st">"Count"</span><span class="op">,</span> <span class="dt">all</span><span class="op">:</span> <span class="st">"all 41 winters"</span><span class="op">,</span> <span class="kw">this</span><span class="op">:</span> <span class="st">"sample (n = 3)"</span><span class="op">,</span></span>
+<span id="cb6-155"><a href="#cb6-155" aria-hidden="true" tabindex="-1"></a>  <span class="dt">empty</span><span class="op">:</span> <span class="st">"Grey: the 41 winter values. No sample has been drawn yet."</span><span class="op">,</span></span>
+<span id="cb6-156"><a href="#cb6-156" aria-hidden="true" tabindex="-1"></a>  <span class="dt">last</span><span class="op">:</span> (m<span class="op">,</span> all) <span class="kw">=&gt;</span> <span class="vs">`Latest sample with n = 3: mean </span><span class="sc">${</span>m<span class="sc">}</span><span class="vs"> mm (all 41 winters: </span><span class="sc">${</span>all<span class="sc">}</span><span class="vs"> mm).`</span><span class="op">,</span></span>
+<span id="cb6-157"><a href="#cb6-157" aria-hidden="true" tabindex="-1"></a>  <span class="dt">range</span><span class="op">:</span> (n<span class="op">,</span> a<span class="op">,</span> b) <span class="kw">=&gt;</span> <span class="vs">`for n = </span><span class="sc">${</span>n<span class="sc">}</span><span class="vs"> between </span><span class="sc">${</span>a<span class="sc">}</span><span class="vs"> and </span><span class="sc">${</span>b<span class="sc">}</span><span class="vs"> mm`</span><span class="op">,</span></span>
+<span id="cb6-158"><a href="#cb6-158" aria-hidden="true" tabindex="-1"></a>  <span class="dt">many_text</span><span class="op">:</span> (k<span class="op">,</span> r) <span class="kw">=&gt;</span> <span class="vs">`From </span><span class="sc">${</span>k<span class="sc">}</span><span class="vs"> samples each, 90 of 100 means lie </span><span class="sc">${</span>r<span class="sc">}</span><span class="vs">.`</span></span>
+<span id="cb6-159"><a href="#cb6-159" aria-hidden="true" tabindex="-1"></a> }<span class="op">,</span></span>
+<span id="cb6-160"><a href="#cb6-160" aria-hidden="true" tabindex="-1"></a> <span class="dt">es</span><span class="op">:</span> {</span>
+<span id="cb6-161"><a href="#cb6-161" aria-hidden="true" tabindex="-1"></a>  <span class="dt">locale</span><span class="op">:</span> <span class="st">"es-CL"</span><span class="op">,</span> <span class="dt">one</span><span class="op">:</span> <span class="st">"1 muestra por n"</span><span class="op">,</span> <span class="dt">many</span><span class="op">:</span> <span class="st">"100 muestras por n"</span><span class="op">,</span> <span class="dt">reset</span><span class="op">:</span> <span class="st">"Reiniciar"</span><span class="op">,</span></span>
+<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria1</span><span class="op">:</span> <span class="st">"Diagrama de puntos de los 41 inviernos. Los inviernos de la última muestra con n = 3 aparecen resaltados en azul."</span><span class="op">,</span></span>
+<span id="cb6-163"><a href="#cb6-163" aria-hidden="true" tabindex="-1"></a>  <span class="dt">aria2</span><span class="op">:</span> <span class="st">"Tres histogramas de las medias muestrales para muestras de 3, 10 y 30 inviernos. Línea azul: media más reciente. Corchete negro: intervalo que contiene 90 de cada 100 medias."</span><span class="op">,</span></span>
+<span id="cb6-164"><a href="#cb6-164" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x1</span><span class="op">:</span> <span class="st">"Precipitación diaria máxima del invierno (mm)"</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> <span class="st">"Media de la muestra (mm)"</span><span class="op">,</span> <span class="dt">count</span><span class="op">:</span> <span class="st">"Frecuencia"</span><span class="op">,</span> <span class="dt">all</span><span class="op">:</span> <span class="st">"los 41 inviernos"</span><span class="op">,</span> <span class="kw">this</span><span class="op">:</span> <span class="st">"muestra (n = 3)"</span><span class="op">,</span></span>
+<span id="cb6-165"><a href="#cb6-165" aria-hidden="true" tabindex="-1"></a>  <span class="dt">empty</span><span class="op">:</span> <span class="st">"Gris: los 41 valores de invierno. Todavía no se ha extraído ninguna muestra."</span><span class="op">,</span></span>
+<span id="cb6-166"><a href="#cb6-166" aria-hidden="true" tabindex="-1"></a>  <span class="dt">last</span><span class="op">:</span> (m<span class="op">,</span> all) <span class="kw">=&gt;</span> <span class="vs">`Última muestra con n = 3: media </span><span class="sc">${</span>m<span class="sc">}</span><span class="vs"> mm (los 41 inviernos: </span><span class="sc">${</span>all<span class="sc">}</span><span class="vs"> mm).`</span><span class="op">,</span></span>
+<span id="cb6-167"><a href="#cb6-167" aria-hidden="true" tabindex="-1"></a>  <span class="dt">range</span><span class="op">:</span> (n<span class="op">,</span> a<span class="op">,</span> b) <span class="kw">=&gt;</span> <span class="vs">`con n = </span><span class="sc">${</span>n<span class="sc">}</span><span class="vs"> entre </span><span class="sc">${</span>a<span class="sc">}</span><span class="vs"> y </span><span class="sc">${</span>b<span class="sc">}</span><span class="vs"> mm`</span><span class="op">,</span></span>
+<span id="cb6-168"><a href="#cb6-168" aria-hidden="true" tabindex="-1"></a>  <span class="dt">many_text</span><span class="op">:</span> (k<span class="op">,</span> r) <span class="kw">=&gt;</span> <span class="vs">`Con </span><span class="sc">${</span>k<span class="sc">}</span><span class="vs"> muestras por n, 90 de cada 100 medias quedan </span><span class="sc">${</span>r<span class="sc">}</span><span class="vs">.`</span></span>
+<span id="cb6-169"><a href="#cb6-169" aria-hidden="true" tabindex="-1"></a> }</span>
+<span id="cb6-170"><a href="#cb6-170" aria-hidden="true" tabindex="-1"></a>})[<span class="bu">document</span><span class="op">.</span><span class="at">documentElement</span><span class="op">.</span><span class="at">lang</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">2</span>)]</span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb7" data-startfrom="175" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 174;"><span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a>viewof drawButtons <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">button</span>([</span>
+<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a>  [t<span class="op">.</span><span class="at">one</span><span class="op">,</span> () <span class="kw">=&gt;</span> <span class="fu">draw</span>(<span class="dv">1</span>)]<span class="op">,</span></span>
+<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a>  [t<span class="op">.</span><span class="at">many</span><span class="op">,</span> () <span class="kw">=&gt;</span> <span class="fu">draw</span>(<span class="dv">100</span>)]<span class="op">,</span></span>
+<span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a>  [t<span class="op">.</span><span class="at">reset</span><span class="op">,</span> () <span class="kw">=&gt;</span> <span class="fu">reset</span>()]</span>
+<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a>])</span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb8" data-startfrom="184" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 183;"><span id="cb8-184"><a href="#cb8-184" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="ergebnis" role="status" aria-live="polite"&gt;</span><span class="sc">${</span>message<span class="op">.</span><span class="at">a</span><span class="sc">}${</span>message<span class="op">.</span><span class="at">b</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;br&gt;</span><span class="sc">${</span>message<span class="op">.</span><span class="at">b</span><span class="sc">}</span><span class="vs">`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;/div&gt;`</span></span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb9" data-startfrom="189" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 188;"><span id="cb9-189"><a href="#cb9-189" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb9-190"><a href="#cb9-190" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> plotWidth<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">190</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">45</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">70</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">46</span><span class="op">,</span></span>
+<span id="cb9-191"><a href="#cb9-191" aria-hidden="true" tabindex="-1"></a>  <span class="dt">ariaLabel</span><span class="op">:</span> t<span class="op">.</span><span class="at">aria1</span><span class="op">,</span></span>
+<span id="cb9-192"><a href="#cb9-192" aria-hidden="true" tabindex="-1"></a>  <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"13px"</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">background</span><span class="op">:</span> <span class="st">"white"</span>}<span class="op">,</span></span>
+<span id="cb9-193"><a href="#cb9-193" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">60</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> t<span class="op">.</span><span class="at">x1</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">labelOffset</span><span class="op">:</span> <span class="dv">36</span>}<span class="op">,</span></span>
+<span id="cb9-194"><a href="#cb9-194" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb9-195"><a href="#cb9-195" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleX</span>([trueMean]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"4 3"</span>})<span class="op">,</span></span>
+<span id="cb9-196"><a href="#cb9-196" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>([trueMean]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> [t<span class="op">.</span><span class="at">all</span>]<span class="op">,</span> <span class="dt">frameAnchor</span><span class="op">:</span> <span class="st">"top"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> onRight <span class="op">?</span> <span class="op">-</span><span class="dv">6</span> <span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> onRight <span class="op">?</span> <span class="st">"end"</span> <span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">paintOrder</span><span class="op">:</span> <span class="st">"stroke"</span>})<span class="op">,</span></span>
+<span id="cb9-197"><a href="#cb9-197" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(winters<span class="op">,</span> Plot<span class="op">.</span><span class="fu">dodgeY</span>({</span>
+<span id="cb9-198"><a href="#cb9-198" aria-hidden="true" tabindex="-1"></a>      <span class="dt">x</span><span class="op">:</span> <span class="st">"rain_mm"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">anchor</span><span class="op">:</span> <span class="st">"bottom"</span><span class="op">,</span> <span class="dt">padding</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb9-199"><a href="#cb9-199" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fill</span><span class="op">:</span> d <span class="kw">=&gt;</span> drawn<span class="op">.</span><span class="fu">has</span>(d<span class="op">.</span><span class="at">year</span>) <span class="op">?</span> <span class="st">"#257de0"</span> <span class="op">:</span> <span class="st">"#c9c9c9"</span><span class="op">,</span></span>
+<span id="cb9-200"><a href="#cb9-200" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">rain_mm</span>)<span class="sc">}</span><span class="vs"> mm`</span></span>
+<span id="cb9-201"><a href="#cb9-201" aria-hidden="true" tabindex="-1"></a>    }))<span class="op">,</span></span>
+<span id="cb9-202"><a href="#cb9-202" aria-hidden="true" tabindex="-1"></a>    latest3 <span class="op">?</span> Plot<span class="op">.</span><span class="fu">ruleX</span>([latest3<span class="op">.</span><span class="at">mean</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#257de0"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span>}) <span class="op">:</span> <span class="kw">null</span><span class="op">,</span></span>
+<span id="cb9-203"><a href="#cb9-203" aria-hidden="true" tabindex="-1"></a>    latest3 <span class="op">?</span> Plot<span class="op">.</span><span class="fu">text</span>([latest3<span class="op">.</span><span class="at">mean</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">text</span><span class="op">:</span> [t<span class="op">.</span><span class="at">this</span>]<span class="op">,</span> <span class="dt">frameAnchor</span><span class="op">:</span> <span class="st">"top"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> labelPos<span class="op">.</span><span class="at">dx</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> labelPos<span class="op">.</span><span class="at">dy</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> labelPos<span class="op">.</span><span class="at">anchor</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">paintOrder</span><span class="op">:</span> <span class="st">"stroke"</span>}) <span class="op">:</span> <span class="kw">null</span></span>
+<span id="cb9-204"><a href="#cb9-204" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb9-205"><a href="#cb9-205" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb10" data-startfrom="210" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 209;"><span id="cb10-210"><a href="#cb10-210" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb10-211"><a href="#cb10-211" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> plotWidth<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">420</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">45</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">70</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">46</span><span class="op">,</span></span>
+<span id="cb10-212"><a href="#cb10-212" aria-hidden="true" tabindex="-1"></a>  <span class="dt">ariaLabel</span><span class="op">:</span> t<span class="op">.</span><span class="at">aria2</span><span class="op">,</span></span>
+<span id="cb10-213"><a href="#cb10-213" aria-hidden="true" tabindex="-1"></a>  <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"13px"</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">background</span><span class="op">:</span> <span class="st">"white"</span>}<span class="op">,</span></span>
+<span id="cb10-214"><a href="#cb10-214" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">60</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> t<span class="op">.</span><span class="at">x2</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">labelOffset</span><span class="op">:</span> <span class="dv">36</span>}<span class="op">,</span></span>
+<span id="cb10-215"><a href="#cb10-215" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> t<span class="op">.</span><span class="at">count</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">ticks</span>(<span class="dv">0</span><span class="op">,</span> yMax<span class="op">,</span> <span class="dv">3</span>)<span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="op">-</span><span class="fl">0.2</span> <span class="op">*</span> yMax<span class="op">,</span> yMax]}<span class="op">,</span></span>
+<span id="cb10-216"><a href="#cb10-216" aria-hidden="true" tabindex="-1"></a>  <span class="dt">fy</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> NS<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`n = </span><span class="sc">${</span>d<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="dt">padding</span><span class="op">:</span> <span class="fl">0.2</span>}<span class="op">,</span></span>
+<span id="cb10-217"><a href="#cb10-217" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb10-218"><a href="#cb10-218" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">frame</span>({<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#e5e5e5"</span>})<span class="op">,</span></span>
+<span id="cb10-219"><a href="#cb10-219" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>(NS<span class="op">,</span> {<span class="dt">y</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">fy</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#e5e5e5"</span>})<span class="op">,</span></span>
+<span id="cb10-220"><a href="#cb10-220" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">rectY</span>(draws<span class="op">,</span> Plot<span class="op">.</span><span class="fu">binX</span>({<span class="dt">y</span><span class="op">:</span> <span class="st">"count"</span>}<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"mean"</span><span class="op">,</span> <span class="dt">fy</span><span class="op">:</span> <span class="st">"n"</span><span class="op">,</span> <span class="dt">thresholds</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">61</span><span class="op">,</span> <span class="dv">1</span>)<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#c9c9c9"</span><span class="op">,</span> <span class="dt">inset</span><span class="op">:</span> <span class="fl">0.5</span>}))<span class="op">,</span></span>
+<span id="cb10-221"><a href="#cb10-221" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleX</span>([trueMean]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"4 3"</span>})<span class="op">,</span></span>
+<span id="cb10-222"><a href="#cb10-222" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleX</span>(latestAll<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"mean"</span><span class="op">,</span> <span class="dt">fy</span><span class="op">:</span> <span class="st">"n"</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">y2</span><span class="op">:</span> yMax<span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#257de0"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span>})<span class="op">,</span></span>
+<span id="cb10-223"><a href="#cb10-223" aria-hidden="true" tabindex="-1"></a>    k <span class="op">&gt;=</span> <span class="dv">20</span> <span class="op">?</span> Plot<span class="op">.</span><span class="fu">ruleY</span>(ranges<span class="op">,</span> {<span class="dt">x1</span><span class="op">:</span> <span class="st">"a"</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> <span class="st">"b"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.1</span> <span class="op">*</span> yMax<span class="op">,</span> <span class="dt">fy</span><span class="op">:</span> <span class="st">"n"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span>}) <span class="op">:</span> <span class="kw">null</span><span class="op">,</span></span>
+<span id="cb10-224"><a href="#cb10-224" aria-hidden="true" tabindex="-1"></a>    k <span class="op">&gt;=</span> <span class="dv">20</span> <span class="op">?</span> Plot<span class="op">.</span><span class="fu">ruleX</span>(ranges<span class="op">.</span><span class="fu">flatMap</span>(r <span class="kw">=&gt;</span> [{<span class="dt">n</span><span class="op">:</span> r<span class="op">.</span><span class="at">n</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> r<span class="op">.</span><span class="at">a</span>}<span class="op">,</span> {<span class="dt">n</span><span class="op">:</span> r<span class="op">.</span><span class="at">n</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> r<span class="op">.</span><span class="at">b</span>}])<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">fy</span><span class="op">:</span> <span class="st">"n"</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.15</span> <span class="op">*</span> yMax<span class="op">,</span> <span class="dt">y2</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.05</span> <span class="op">*</span> yMax<span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span>}) <span class="op">:</span> <span class="kw">null</span></span>
+<span id="cb10-225"><a href="#cb10-225" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb10-226"><a href="#cb10-226" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb11" data-startfrom="232" data-source-offset="-0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 231;"><span id="cb11-232"><a href="#cb11-232" aria-hidden="true" tabindex="-1"></a>NS <span class="op">=</span> [<span class="dv">3</span><span class="op">,</span> <span class="dv">10</span><span class="op">,</span> <span class="dv">30</span>]</span>
+<span id="cb11-233"><a href="#cb11-233" aria-hidden="true" tabindex="-1"></a>winters <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"/data/winter_extremes.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb11-234"><a href="#cb11-234" aria-hidden="true" tabindex="-1"></a>trueMean <span class="op">=</span> d3<span class="op">.</span><span class="fu">mean</span>(winters<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">rain_mm</span>)</span>
+<span id="cb11-235"><a href="#cb11-235" aria-hidden="true" tabindex="-1"></a>fmt <span class="op">=</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="fu">toLocaleString</span>(t<span class="op">.</span><span class="at">locale</span><span class="op">,</span> {<span class="dt">minimumFractionDigits</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">maximumFractionDigits</span><span class="op">:</span> <span class="dv">1</span>})</span>
+<span id="cb11-236"><a href="#cb11-236" aria-hidden="true" tabindex="-1"></a>pick <span class="op">=</span> d3<span class="op">.</span><span class="fu">randomInt</span>(winters<span class="op">.</span><span class="at">length</span>)</span>
+<span id="cb11-237"><a href="#cb11-237" aria-hidden="true" tabindex="-1"></a>mutable draws <span class="op">=</span> []</span>
+<span id="cb11-238"><a href="#cb11-238" aria-hidden="true" tabindex="-1"></a>draw <span class="op">=</span> count <span class="kw">=&gt;</span> {</span>
+<span id="cb11-239"><a href="#cb11-239" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> added <span class="op">=</span> []<span class="op">;</span></span>
+<span id="cb11-240"><a href="#cb11-240" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> count<span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb11-241"><a href="#cb11-241" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">const</span> n <span class="kw">of</span> NS) {</span>
+<span id="cb11-242"><a href="#cb11-242" aria-hidden="true" tabindex="-1"></a>      <span class="co">// mit Zurücklegen: jeder Winter kann mehrmals gezogen werden</span></span>
+<span id="cb11-243"><a href="#cb11-243" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> s <span class="op">=</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span> n}<span class="op">,</span> () <span class="kw">=&gt;</span> winters[<span class="fu">pick</span>()])<span class="op">;</span></span>
+<span id="cb11-244"><a href="#cb11-244" aria-hidden="true" tabindex="-1"></a>      added<span class="op">.</span><span class="fu">push</span>({n<span class="op">,</span> <span class="dt">mean</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">mean</span>(s<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">rain_mm</span>)<span class="op">,</span> <span class="dt">years</span><span class="op">:</span> s<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span>)})<span class="op">;</span></span>
+<span id="cb11-245"><a href="#cb11-245" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb11-246"><a href="#cb11-246" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb11-247"><a href="#cb11-247" aria-hidden="true" tabindex="-1"></a>  mutable draws <span class="op">=</span> mutable draws<span class="op">.</span><span class="fu">concat</span>(added)<span class="op">;</span></span>
+<span id="cb11-248"><a href="#cb11-248" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-249"><a href="#cb11-249" aria-hidden="true" tabindex="-1"></a>reset <span class="op">=</span> () <span class="kw">=&gt;</span> { mutable draws <span class="op">=</span> []<span class="op">;</span> }</span>
+<span id="cb11-250"><a href="#cb11-250" aria-hidden="true" tabindex="-1"></a>plotWidth <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">300</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">720</span><span class="op">,</span> width <span class="op">-</span> <span class="dv">40</span>))</span>
+<span id="cb11-251"><a href="#cb11-251" aria-hidden="true" tabindex="-1"></a>latestAll <span class="op">=</span> NS<span class="op">.</span><span class="fu">map</span>(n <span class="kw">=&gt;</span> draws<span class="op">.</span><span class="fu">findLast</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">n</span> <span class="op">===</span> n))<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d)</span>
+<span id="cb11-252"><a href="#cb11-252" aria-hidden="true" tabindex="-1"></a>latest3 <span class="op">=</span> latestAll<span class="op">.</span><span class="fu">find</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">n</span> <span class="op">===</span> <span class="dv">3</span>)</span>
+<span id="cb11-253"><a href="#cb11-253" aria-hidden="true" tabindex="-1"></a>onRight <span class="op">=</span> latest3 <span class="op">?</span> latest3<span class="op">.</span><span class="at">mean</span> <span class="op">&gt;=</span> trueMean <span class="op">:</span> <span class="kw">false</span></span>
+<span id="cb11-254"><a href="#cb11-254" aria-hidden="true" tabindex="-1"></a>labelPos <span class="op">=</span> {</span>
+<span id="cb11-255"><a href="#cb11-255" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Beschriftung der Stichprobenlinie: weicht eine Zeile nach unten aus, wenn sie seitlich nicht hineinpasst</span></span>
+<span id="cb11-256"><a href="#cb11-256" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>latest3) <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb11-257"><a href="#cb11-257" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> x <span class="op">=</span> <span class="dv">45</span> <span class="op">+</span> (plotWidth <span class="op">-</span> <span class="dv">115</span>) <span class="op">*</span> latest3<span class="op">.</span><span class="at">mean</span> <span class="op">/</span> <span class="dv">60</span><span class="op">,</span> need <span class="op">=</span> <span class="dv">125</span><span class="op">;</span></span>
+<span id="cb11-258"><a href="#cb11-258" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> roomLeft <span class="op">=</span> x<span class="op">,</span> roomRight <span class="op">=</span> plotWidth <span class="op">-</span> x<span class="op">;</span></span>
+<span id="cb11-259"><a href="#cb11-259" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> ((onRight <span class="op">?</span> roomRight <span class="op">:</span> roomLeft) <span class="op">&gt;=</span> need) <span class="cf">return</span> {<span class="dt">dx</span><span class="op">:</span> onRight <span class="op">?</span> <span class="dv">6</span> <span class="op">:</span> <span class="op">-</span><span class="dv">6</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">anchor</span><span class="op">:</span> onRight <span class="op">?</span> <span class="st">"start"</span> <span class="op">:</span> <span class="st">"end"</span>}<span class="op">;</span></span>
+<span id="cb11-260"><a href="#cb11-260" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> right <span class="op">=</span> roomRight <span class="op">&gt;=</span> roomLeft<span class="op">;</span></span>
+<span id="cb11-261"><a href="#cb11-261" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {<span class="dt">dx</span><span class="op">:</span> right <span class="op">?</span> <span class="dv">6</span> <span class="op">:</span> <span class="op">-</span><span class="dv">6</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="dv">18</span><span class="op">,</span> <span class="dt">anchor</span><span class="op">:</span> right <span class="op">?</span> <span class="st">"start"</span> <span class="op">:</span> <span class="st">"end"</span>}<span class="op">;</span></span>
+<span id="cb11-262"><a href="#cb11-262" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-263"><a href="#cb11-263" aria-hidden="true" tabindex="-1"></a>drawn <span class="op">=</span> <span class="kw">new</span> <span class="bu">Set</span>(latest3 <span class="op">?</span> latest3<span class="op">.</span><span class="at">years</span> <span class="op">:</span> [])</span>
+<span id="cb11-264"><a href="#cb11-264" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> draws<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">n</span> <span class="op">===</span> <span class="dv">3</span>)<span class="op">.</span><span class="at">length</span></span>
+<span id="cb11-265"><a href="#cb11-265" aria-hidden="true" tabindex="-1"></a>ranges <span class="op">=</span> NS<span class="op">.</span><span class="fu">map</span>(n <span class="kw">=&gt;</span> {</span>
+<span id="cb11-266"><a href="#cb11-266" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> m <span class="op">=</span> draws<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">n</span> <span class="op">===</span> n)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">mean</span>)<span class="op">;</span></span>
+<span id="cb11-267"><a href="#cb11-267" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {n<span class="op">,</span> <span class="dt">a</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">quantile</span>(m<span class="op">,</span> <span class="fl">0.05</span>)<span class="op">,</span> <span class="dt">b</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">quantile</span>(m<span class="op">,</span> <span class="fl">0.95</span>)}<span class="op">;</span></span>
+<span id="cb11-268"><a href="#cb11-268" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb11-269"><a href="#cb11-269" aria-hidden="true" tabindex="-1"></a>yMax <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">10</span><span class="op">,</span> d3<span class="op">.</span><span class="fu">max</span>(NS<span class="op">,</span> n <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">max</span>(d3<span class="op">.</span><span class="fu">bin</span>()<span class="op">.</span><span class="fu">domain</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">60</span>])<span class="op">.</span><span class="fu">thresholds</span>(d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">61</span><span class="op">,</span> <span class="dv">1</span>))(draws<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">n</span> <span class="op">===</span> n)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">mean</span>))<span class="op">,</span> b <span class="kw">=&gt;</span> b<span class="op">.</span><span class="at">length</span>)))</span>
+<span id="cb11-270"><a href="#cb11-270" aria-hidden="true" tabindex="-1"></a>message <span class="op">=</span> {</span>
+<span id="cb11-271"><a href="#cb11-271" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>latest3) <span class="cf">return</span> {<span class="dt">a</span><span class="op">:</span> t<span class="op">.</span><span class="at">empty</span>}<span class="op">;</span></span>
+<span id="cb11-272"><a href="#cb11-272" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> a <span class="op">=</span> t<span class="op">.</span><span class="fu">last</span>(<span class="fu">fmt</span>(latest3<span class="op">.</span><span class="at">mean</span>)<span class="op">,</span> <span class="fu">fmt</span>(trueMean))<span class="op">;</span></span>
+<span id="cb11-273"><a href="#cb11-273" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (k <span class="op">&lt;</span> <span class="dv">20</span>) <span class="cf">return</span> {a}<span class="op">;</span></span>
+<span id="cb11-274"><a href="#cb11-274" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {a<span class="op">,</span> <span class="dt">b</span><span class="op">:</span> t<span class="op">.</span><span class="fu">many_text</span>(k<span class="op">,</span> ranges<span class="op">.</span><span class="fu">map</span>(r <span class="kw">=&gt;</span> t<span class="op">.</span><span class="fu">range</span>(r<span class="op">.</span><span class="at">n</span><span class="op">,</span> <span class="fu">fmt</span>(r<span class="op">.</span><span class="at">a</span>)<span class="op">,</span> <span class="fu">fmt</span>(r<span class="op">.</span><span class="at">b</span>)))<span class="op">.</span><span class="fu">join</span>(<span class="st">", "</span>))}<span class="op">;</span></span>
+<span id="cb11-275"><a href="#cb11-275" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-9" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-10" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-11" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-12" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-13" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-14" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-15" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-16" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-17" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-18" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<ol type="1">
+<li>Extraiga muestras individuales. ¿Qué inviernos desplazan la media con especial fuerza cuando n = 3?</li>
+<li>Extraiga al menos 100 muestras por n.&nbsp;¿En qué difiere el resultado de su esbozo?</li>
+<li>Después, extraiga otras 200. ¿Se vuelven más estrechos los histogramas?</li>
+<li>Compare n = 3 y n = 30. ¿Cuánto más precisa es la media obtenida de diez veces más inviernos?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Una buena respuesta incluye
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Inviernos individuales:</strong> Los dos inviernos más lluviosos, con 52,7 y 42,0 mm, son los que más elevan la media de una muestra pequeña; los más secos, con 6 a 8 mm, la bajan. Si uno de esos inviernos se extrae dos veces, su efecto se duplica.</li>
+<li><strong>Posición:</strong> Para cada n, las medias se ubican en torno a 21,1 mm, la media de los 41 inviernos.</li>
+<li><strong>Ancho:</strong> A medida que n crece, la distribución se vuelve más estrecha. 90 de cada 100 medias se encuentran, con n = 3, aproximadamente entre 13 y 31 mm; con n = 10, entre 16 y 26 mm; con n = 30, entre 18 y 24 mm.</li>
+<li><strong>Más clics:</strong> Más muestras hacen que los histogramas sean más suaves, pero no más estrechos. El ancho depende solo de n.</li>
+<li><strong>Diez veces más datos:</strong> De n = 3 a n = 30, la dispersión de las medias baja de unos 5,7 a 1,8 mm, es decir, a un tercio. Diez veces más inviernos hacen que la media sea solo unas tres veces más precisa, porque <span class="math inline">\(\sqrt{10} \approx 3{,}2\)</span>.</li>
+<li><strong>Forma:</strong> Los 41 inviernos son asimétricos a la derecha. Las medias todavía lo son claramente con n = 3; con n = 30, solo un poco.</li>
+</ul>
+</div>
+</div>
+</div>
+<section id="lo-mismo-en-r" class="level4">
+<h4 class="anchored" data-anchor-id="lo-mismo-en-r">Lo mismo en R</h4>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>winters <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/winter_extremes.csv"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>means_10 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(winters<span class="sc">$</span>rain_mm, <span class="dv">10</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(means_10)</span></code></pre></div>
+<p><code>sample()</code> extrae diez inviernos, <code>mean()</code> calcula su media, <code>replicate()</code> repite ambas cosas mil veces. <code>sd()</code> mide cuánto se dispersan las mil medias. <code>set.seed()</code> fija el punto de partida del generador de números aleatorios, para que la próxima vez usted obtenga el mismo resultado. La <a href="../espanol/glosario.html#desviacion-estandar">desviación estándar</a> describe a qué distancia de su media se encuentran típicamente los valores. La desviación estándar de las medias de muchas muestras se llama <a href="../espanol/glosario.html#error-estandar">error estándar</a>. <code>replace = TRUE</code> <a href="../espanol/glosario.html#con-reemplazo">devuelve</a> a la urna cada invierno extraído, como en el gráfico. Sin este argumento, <code>sample()</code> extrae cada valor como máximo una vez.</p>
+<div class="check" data-label="Dispersión de las medias con n = 10 (error estándar)" data-unit="mm">
+<div class="right" data-value="3.15" data-tol="0.25">
+<p>Con <code>set.seed(1)</code> obtiene 3,14 mm. Con otro valor inicial, el resultado suele estar entre 3,0 y 3,3 mm. La fórmula del recuadro de abajo da 3,17 mm: la simulación y la fórmula coinciden. Con n = 3, la dispersión es casi el doble.</p>
+</div>
+<div class="mistake" data-value="10" data-tol="0.1">
+<p>Esa es la dispersión de los 41 valores individuales. Se busca la dispersión de las medias.</p>
+</div>
+<div class="mistake" data-value="5.75" data-tol="0.4">
+<p>Eso corresponde a n = 3. Revise el número en sample().</p>
+</div>
+<div class="mistake" data-value="1.85" data-tol="0.2">
+<p>Eso corresponde a n = 30. Revise el número en sample().</p>
+</div>
+<div class="mistake" data-value="21.1" data-tol="0.7">
+<p>Esa es la posición de las medias, no su dispersión. Use sd() en lugar de mean().</p>
+</div>
+<div class="clue">
+<p><code>means_10</code> contiene mil medias. ¿Qué función describe su dispersión?</p>
+</div>
+<div class="worked">
+<p>El código de arriba entrega el valor con <code>sd(means_10)</code>. Para n = 3, cambie solo el número en <code>sample()</code>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Matemática: el error estándar
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Si los valores son independientes, la media de <span class="math inline">\(n\)</span> valores se dispersa con</p>
+<p><span class="math display">\[SE = \frac{s}{\sqrt{n}}\]</span></p>
+<p>Aquí <span class="math inline">\(s\)</span> es la desviación estándar de los valores individuales, en este caso 10,0 mm. Para <span class="math inline">\(n = 10\)</span> esto da 3,2 mm. Debido a la raíz, se necesita cuatro veces más datos para reducir la dispersión a la mitad.</p>
+<p>Nuestra simulación extrae con reemplazo y por eso coincide con la fórmula, salvo por el azar.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="de-vuelta-a-la-estación" class="level4">
+<h4 class="anchored" data-anchor-id="de-vuelta-a-la-estación">De vuelta a la estación</h4>
+<p>A diferencia del gráfico, aquí usted no conoce la urna completa, sino una sola muestra: los ocho años de la estación. También <span class="math inline">\(s\)</span> debe estimarlo a partir de estos ocho valores.</p>
+<p>Con la fórmula del recuadro, usted estima qué tan precisa es la media anual de la estación Quebrada Matancilla. <code>sqrt()</code> calcula la raíz cuadrada, <code>nrow()</code> cuenta las filas de una tabla.</p>
+<p><strong>Ahora usted:</strong> Calcule el error estándar de la media de los ocho totales anuales en <code>annual</code>.</p>
+<div class="check" data-label="Error estándar de la media anual (8 años)" data-unit="mm">
+<div class="right" data-value="3.575" data-tol="0.03">
+<p>El error estándar de la media anual de 8,9 mm es de 3,6 mm. Sin 2026 sería de 1,3 mm: un solo año casi triplica la incertidumbre.</p>
+</div>
+<div class="mistake" data-value="10.11" data-tol="0.05">
+<p>Esa es la desviación estándar de los totales anuales. Divida además por la raíz de n.</p>
+</div>
+<div class="mistake" data-value="1.289" data-tol="0.01">
+<p>Ese es el valor sin 2026. Se buscan los ocho años.</p>
+</div>
+<div class="mistake" data-value="1.264" data-tol="0.01">
+<p>Usted dividió por n en lugar de por la raíz de n.</p>
+</div>
+<div class="mistake" data-value="3.822" data-tol="0.03">
+<p>Usted dividió por la raíz de 7. La tabla tiene ocho filas.</p>
+</div>
+<div class="mistake" data-value="3.41" data-tol="0.03">
+<p>Esa es la desviación estándar sin 2026. Se busca el error estándar de los ocho años.</p>
+</div>
+<div class="mistake" data-value="8.925" data-tol="0.03">
+<p>Esa es la media misma, no su incertidumbre.</p>
+</div>
+<div class="clue">
+<p>La fórmula del recuadro: desviación estándar de los valores dividida por la raíz de su cantidad.</p>
+</div>
+<div class="worked">
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(annual<span class="sc">$</span>rain_mm) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">nrow</span>(annual))</span></code></pre></div>
+</div>
+</div>
+<div class="frage">
+<p><strong>Interprete:</strong> La fórmula supone años independientes. ¿Por qué esto es cuestionable para años de precipitación y qué se deduce de ello para los 3,6 mm?</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Una buena respuesta incluye
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Dependencia:</strong> Las fluctuaciones climáticas de gran escala, como El Niño, actúan durante varios años. Por eso, los años húmedos y los secos pueden presentarse agrupados.</li>
+<li><strong>Consecuencia:</strong> Si los años están relacionados entre sí, ocho años aportan menos información que ocho años independientes. En ese caso, la fórmula subestima la incertidumbre.</li>
+<li><strong>Otras salvedades:</strong> También la desviación estándar se estima a partir de solo ocho valores y es ella misma incierta. 2026 está medido de forma incompleta.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="cierre" class="level2">
+<h2 class="anchored" data-anchor-id="cierre">2 Cierre</h2>
+<section id="lo-que-vemos-y-lo-que-no" class="level3">
+<h3 class="anchored" data-anchor-id="lo-que-vemos-y-lo-que-no">Lo que vemos y lo que no</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pregunta</th>
+<th>Respuesta después de este capítulo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>¿Qué tan seguro es?</td>
+<td>El error estándar de la media anual a partir de ocho años es de 3,6 mm; sin 2026, solo de 1,3 mm.</td>
+</tr>
+</tbody>
+</table>
+<p>Una serie más larga solo reduce el error aleatorio. Si la estación se encuentra en un lugar atípico, su media sigue sesgada para la región, incluso después de cien años. Dónde se ubican las estaciones, usted lo discutió en el capítulo 1.</p>
+</section>
+<section id="para-discutir" class="level3">
+<h3 class="anchored" data-anchor-id="para-discutir">Para discutir</h3>
+<ol type="1">
+<li>El año 2026 está medido de forma incompleta y eleva el error estándar de 1,3 a 3,6 mm. ¿Lo eliminaría usted de la serie?</li>
+</ol>
+</section>
+</section>
+<section id="tarea" class="level2">
+<h2 class="anchored" data-anchor-id="tarea">3 Tarea</h2>
+<section id="lectura" class="level3">
+<h3 class="anchored" data-anchor-id="lectura">Lectura</h3>
+<p>Responda las preguntas en una sección <em>Lectura</em> de su notebook, cada una en pocas oraciones.</p>
+<ol type="1">
+<li><strong><a href="https://r4ds.hadley.nz/data-transform">R for Data Science</a>, capítulo 3 «Data transformation», sección 3.6.</strong> El estudio de caso usa la tabla <code>Batting</code> del paquete <code>Lahman</code>. Instálelo una vez con <code>install.packages("Lahman")</code>.
+<ul>
+<li>¿Qué tiene en común el estudio de caso de la sección 3.6 con el gráfico de los 41 inviernos?</li>
+</ul></li>
+<li><strong><a href="https://openintro-ims.netlify.app/data-design">Introduction to Modern Statistics</a>, capítulo 2 «Study design», sección 2.1.</strong>
+<ul>
+<li>En el experimento mental con los 41 inviernos, ¿cuál es la población, cuál el parámetro y cuál el estadístico?</li>
+</ul></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Una buena respuesta incluye
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Estudio de caso:</strong> El promedio de bateo de los jugadores con pocos intentos se dispersa más que el de los jugadores con muchos, así como las medias de 3 inviernos se dispersan más que las de 30. Por eso, los promedios más altos los tienen a menudo jugadores con muy pocos intentos, del mismo modo que un solo año lluvioso eleva la media de ocho años.</li>
+<li><strong>Población, parámetro, estadístico:</strong> En el experimento mental, los 41 inviernos son la población, su media de 21,1 mm es el parámetro y la media de una muestra extraída es el estadístico. En realidad, también los 41 inviernos son solo una muestra del clima.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="listo-cuando" class="level3">
+<h3 class="anchored" data-anchor-id="listo-cuando">Listo cuando …</h3>
+<ul class="task-list">
+<li><label><input type="checkbox">Su notebook <code>chapter-2.qmd</code> se convierte sin errores en una página HTML con <em>Render</em>.</label></li>
+<li><label><input type="checkbox">Puede fundamentar por qué ocho años de mediciones revelan poco sobre un lugar.</label></li>
+<li><label><input type="checkbox">Puede explicar por qué la media de 30 inviernos fluctúa menos que la de 3 y por qué diez veces más inviernos la hacen solo unas tres veces más precisa.</label></li>
+</ul>
+</section>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-matus2026" class="csl-entry" role="listitem">
+Matus, Felipe, Marcia Paredes, Miguel Lagos-Zúñiga, et&nbsp;al. 2026. <span>«Extreme precipitation events: a comprehensive catalog for northern Chile (17.5°S to 30.0°S)»</span>. <em>Earth System Science Data</em> 18: 7861-81. <a href="https://doi.org/10.5194/essd-18-7861-2026">https://doi.org/10.5194/essd-18-7861-2026</a>.
+</div>
+</div>
+
+
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+// Self-check: compares a typed result with the expected value and with typical mistakes.
+
+(() => {
+
+  const t = ({
+
+    de: {
+
+      check: "Prüfen", hint: "Hinweis anzeigen", solution: "Lösungsweg anzeigen", right: "Richtig. ", wrong: "Noch nicht. ",
+
+      nan: "Bitte eine Zahl eingeben, zum Beispiel 12,3.",
+
+      other: "Dieser Wert passt zu keinem der üblichen Fehler. Prüfen Sie, welche Zeilen und welche Spalte in die Rechnung eingehen."
+
+    },
+
+    en: {
+
+      check: "Check", hint: "Show hint", solution: "Show solution", right: "Correct. ", wrong: "Not yet. ",
+
+      nan: "Please enter a number, for example 12.3.",
+
+      other: "This value matches none of the common mistakes. Check which rows and which column enter the calculation."
+
+    },
+
+    es: {
+
+      check: "Comprobar", hint: "Mostrar pista", solution: "Mostrar solución", right: "Correcto. ", wrong: "Todavía no. ",
+
+      nan: "Introduzca un número, por ejemplo 12,3.",
+
+      other: "Este valor no corresponde a ninguno de los errores habituales. Revise qué filas y qué columna entran en el cálculo."
+
+    }
+
+  })[document.documentElement.lang.slice(0, 2)];
+
+  document.querySelectorAll(".check").forEach((box, i) => {
+
+    const d = box.dataset, id = "check-" + i;
+
+    const part = c => box.querySelector(":scope > " + c);
+
+    const near = (x, e) => Math.abs(x - +e.dataset.value) <= +(e.dataset.tol || 0.01) + 1e-9;
+
+    const form = document.createElement("form");
+
+    form.innerHTML = `<label for="${id}"></label><div class="check-row"><input id="${id}" type="text" inputmode="decimal" autocomplete="off" aria-describedby="${id}-out"><span class="check-unit"></span><button type="submit">${t.check}</button></div><p id="${id}-out" class="check-out" role="status" aria-live="polite"></p><div class="check-more"></div>`;
+
+    form.querySelector("label").textContent = d.label;
+
+    form.querySelector(".check-unit").textContent = d.unit || "";
+
+    box.prepend(form);
+
+    const out = form.querySelector(".check-out"), more = form.querySelector(".check-more");
+
+    const offer = (cls, text) => {
+
+      const el = part(cls);
+
+      if (!el || el.dataset.offered) return;
+
+      el.dataset.offered = "1";
+
+      const b = document.createElement("button");
+
+      b.type = "button"; b.textContent = text;
+
+      b.onclick = () => { el.classList.add("shown"); b.remove(); };
+
+      more.append(b);
+
+    };
+
+    let tries = 0;
+
+    form.onsubmit = ev => {
+
+      ev.preventDefault();
+
+      const raw = form.querySelector("input").value.trim().replace(",", ".").replace(/\s*(mm|%|h|Uhr)$/, "");
+
+      const x = raw === "" ? NaN : Number(raw);
+
+      if (!Number.isFinite(x)) { out.className = "check-out"; out.textContent = t.nan; return; }
+
+      const ok = [...box.querySelectorAll(":scope > .right")].find(e => near(x, e));
+
+      const typical = [...box.querySelectorAll(":scope > .mistake")].find(e => near(x, e));
+
+      out.className = "check-out " + (ok ? "ok" : "no");
+
+      out.textContent = ok ? t.right + ok.textContent.trim() : t.wrong + (typical ? typical.textContent.trim() : t.other);
+
+      if (ok) { offer(".worked", t.solution); return; }
+
+      tries++;
+
+      offer(".clue", t.hint);
+
+      if (tries > 1) offer(".worked", t.solution);
+
+    };
+
+  });
+
+})();
+
+</script>
+
+<!-- Glossar-Popups: Links ins Glossar zeigen beim Darüberfahren oder Ansteuern
+
+     per Tastatur die Definition aus glossar.html. Nutzt das von Quarto geladene tippy.
+
+     Schlägt das Laden fehl, bleibt der Link ein normaler Link. -->
+
+<script>
+
+(function () {
+
+  function start() {
+
+    if (typeof tippy !== "function") return;
+
+    var links = document.querySelectorAll('main a[href*="glossar.html#"], main a[href*="glossary.html#"], main a[href*="glosario.html#"]');
+
+    var txt = ({
+
+      de: { loading: "Lädt …", more: "Im Glossar" },
+
+      en: { loading: "Loading …", more: "In the glossary" },
+
+      es: { loading: "Cargando …", more: "En el glosario" }
+
+    })[document.documentElement.lang.slice(0, 2)];
+
+    if (!links.length) return;
+
+    var cache = {};
+
+
+
+    function loadPage(url) {
+
+      if (!cache[url]) {
+
+        cache[url] = fetch(url)
+
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+
+          .then(function (html) { return new DOMParser().parseFromString(html, "text/html"); });
+
+      }
+
+      return cache[url];
+
+    }
+
+
+
+    links.forEach(function (link) {
+
+      var url = link.href.split("#")[0];
+
+      var id = decodeURIComponent(link.hash.slice(1));
+
+      link.classList.add("begriff");
+
+      var loaded = false;
+
+      tippy(link, {
+
+        content: txt.loading,
+
+        theme: "quarto",
+
+        allowHTML: true,
+
+        interactive: true,
+
+        trigger: "mouseenter focus",
+
+        touch: false,
+
+        maxWidth: 360,
+
+        appendTo: document.body,
+
+        aria: { content: "describedby" },
+
+        onShow: function (instance) {
+
+          if (loaded) return;
+
+          loadPage(url).then(function (doc) {
+
+            var sec = doc.getElementById(id);
+
+            var def = sec && sec.querySelector(".def");
+
+            if (!def) throw new Error("not found");
+
+            var box = document.createElement("div");
+
+            box.className = "glossar-popup";
+
+            box.innerHTML = def.innerHTML;
+
+            // Links im Popup relativ zur Glossarseite auflösen
+
+            box.querySelectorAll("a[href]").forEach(function (a) {
+
+              a.href = new URL(a.getAttribute("href"), url).href;
+
+            });
+
+            var more = document.createElement("p");
+
+            more.className = "mehr";
+
+            var a = document.createElement("a");
+
+            a.href = link.href;
+
+            a.textContent = txt.more;
+
+            more.appendChild(a);
+
+            box.appendChild(more);
+
+            instance.setContent(box);
+
+            // Formeln setzen, wie Quarto es für Fußnoten-Popups tut
+
+            if (window.Quarto && window.Quarto.typesetMath) window.Quarto.typesetMath(box);
+
+            if (instance.popperInstance) instance.popperInstance.update();
+
+            loaded = true;
+
+          }).catch(function () {
+
+            instance.destroy();
+
+          });
+
+        }
+
+      });
+
+    });
+
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+
+  else start();
+
+})();
+
+</script>
+
+<!-- Sprachwahl: fügt in der Kopfleiste „DE · EN · ES“ ein und verlinkt auf
+     dieselbe Seite in der anderen Sprache. Abschnittsanker fallen dabei weg. -->
+<script>
+(function () {
+  var langs = [
+    { code: "de", dir: "deutsch", name: "Deutsch" },
+    { code: "en", dir: "english", name: "English" },
+    { code: "es", dir: "espanol", name: "Español" }
+  ];
+  // Seiten in der Reihenfolge de, en, es
+  var pages = [
+    ["index", "index", "index"],
+    ["kapitel-1", "chapter-1", "capitulo-1"],
+    ["kapitel-2", "chapter-2", "capitulo-2"],
+    ["uebersicht", "overview", "resumen"],
+    ["weiterfuehrend", "background", "contexto"],
+    ["einrichtung", "setup", "instalacion"],
+    ["glossar", "glossary", "glosario"],
+    ["umgang-mit-ki", "using-ai", "uso-de-ia"]
+  ];
+  function start() {
+    var m = location.pathname.match(/\/(de|en|es)\/(deutsch|english|espanol)\/([^\/]*?)(?:\.html)?$/);
+    var nav = document.getElementById("navbarCollapse");
+    if (!m || !nav) return;
+    var cur = langs.findIndex(function (l) { return l.code === m[1]; });
+    var name = m[3] || "index";
+    var row = pages.find(function (p) { return p[cur] === name; }) || pages[0];
+    var ul = document.createElement("ul");
+    ul.className = "navbar-nav sprachwahl";
+    ul.setAttribute("aria-label", ["Sprache", "Language", "Idioma"][cur]);
+    langs.forEach(function (l, i) {
+      var li = document.createElement("li");
+      li.className = "nav-item";
+      var a = document.createElement("a");
+      a.className = "nav-link" + (i === cur ? " active" : "");
+      a.textContent = l.code.toUpperCase();
+      a.title = l.name;
+      a.lang = l.code;
+      a.hreflang = l.code;
+      a.href = "../../" + l.code + "/" + l.dir + "/" + row[i] + ".html";
+      if (i === cur) a.setAttribute("aria-current", "page");
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    nav.appendChild(ul);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<style>
+.sprachwahl { flex-direction: row; gap: 0.1rem; }
+.sprachwahl .nav-link { padding-left: 0.4rem; padding-right: 0.4rem; }
+.sprachwahl .nav-link.active { font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+</style>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InQgPSAoe1xuIGRlOiB7XG4gIGxvY2FsZTogXCJkZS1ERVwiLCBvbmU6IFwiMSBTdGljaHByb2JlIGplIG5cIiwgbWFueTogXCIxMDAgU3RpY2hwcm9iZW4gamUgblwiLCByZXNldDogXCJadXLDvGNrc2V0emVuXCIsXG4gIGFyaWExOiBcIlB1bmt0ZGlhZ3JhbW0gZGVyIDQxIFdpbnRlci4gRGllIFdpbnRlciBkZXIgbGV0enRlbiBTdGljaHByb2JlIG1pdCBuID0gMyBzaW5kIGJsYXUgaGVydm9yZ2Vob2Jlbi5cIixcbiAgYXJpYTI6IFwiRHJlaSBIaXN0b2dyYW1tZSBkZXIgU3RpY2hwcm9iZW5taXR0ZWx3ZXJ0ZSBmw7xyIFN0aWNocHJvYmVuIG1pdCAzLCAxMCB1bmQgMzAgV2ludGVybi4gQmxhdWUgTGluaWU6IG5ldWVzdGVyIE1pdHRlbHdlcnQuIFNjaHdhcnplIEtsYW1tZXI6IEJlcmVpY2gsIGluIGRlbSA5MCB2b24gMTAwIE1pdHRlbHdlcnRlbiBsaWVnZW4uXCIsXG4gIHgxOiBcIlN0w6Rya3N0ZXIgVGFnZXNuaWVkZXJzY2hsYWcgaW0gV2ludGVyIChtbSlcIiwgeDI6IFwiTWl0dGVsd2VydCBkZXIgU3RpY2hwcm9iZSAobW0pXCIsIGNvdW50OiBcIkFuemFobFwiLCBhbGw6IFwiYWxsZSA0MSBXaW50ZXJcIiwgdGhpczogXCJTdGljaHByb2JlIChuID0gMylcIixcbiAgZW1wdHk6IFwiR3JhdTogZGllIDQxIFdpbnRlcndlcnRlLiBFcyB3dXJkZSBub2NoIGtlaW5lIFN0aWNocHJvYmUgZ2V6b2dlbi5cIixcbiAgbGFzdDogKG0sIGFsbCkgPT4gYExldHp0ZSBTdGljaHByb2JlIG1pdCBuID0gMzogTWl0dGVsd2VydCAke219IG1tIChhbGxlIDQxIFdpbnRlcjogJHthbGx9IG1tKS5gLFxuICByYW5nZTogKG4sIGEsIGIpID0+IGBiZWkgbiA9ICR7bn0gendpc2NoZW4gJHthfSB1bmQgJHtifSBtbWAsXG4gIG1hbnlfdGV4dDogKGssIHIpID0+IGBBdXMgamUgJHtrfSBTdGljaHByb2JlbiBsaWVnZW4gOTAgdm9uIDEwMCBNaXR0ZWx3ZXJ0ZW4gJHtyfS5gXG4gfSxcbiBlbjoge1xuICBsb2NhbGU6IFwiZW4tR0JcIiwgb25lOiBcIjEgc2FtcGxlIHBlciBuXCIsIG1hbnk6IFwiMTAwIHNhbXBsZXMgcGVyIG5cIiwgcmVzZXQ6IFwiUmVzZXRcIixcbiAgYXJpYTE6IFwiRG90IHBsb3Qgb2YgdGhlIDQxIHdpbnRlcnMuIFRoZSB3aW50ZXJzIG9mIHRoZSBsYXRlc3Qgc2FtcGxlIHdpdGggbiA9IDMgYXJlIGhpZ2hsaWdodGVkIGluIGJsdWUuXCIsXG4gIGFyaWEyOiBcIlRocmVlIGhpc3RvZ3JhbXMgb2Ygc2FtcGxlIG1lYW5zIGZvciBzYW1wbGVzIG9mIDMsIDEwIGFuZCAzMCB3aW50ZXJzLiBCbHVlIGxpbmU6IGxhdGVzdCBtZWFuLiBCbGFjayBicmFja2V0OiByYW5nZSBjb250YWluaW5nIDkwIG9mIDEwMCBtZWFucy5cIixcbiAgeDE6IFwiV2V0dGVzdCBkYXkgb2YgdGhlIHdpbnRlciAobW0pXCIsIHgyOiBcIlNhbXBsZSBtZWFuIChtbSlcIiwgY291bnQ6IFwiQ291bnRcIiwgYWxsOiBcImFsbCA0MSB3aW50ZXJzXCIsIHRoaXM6IFwic2FtcGxlIChuID0gMylcIixcbiAgZW1wdHk6IFwiR3JleTogdGhlIDQxIHdpbnRlciB2YWx1ZXMuIE5vIHNhbXBsZSBoYXMgYmVlbiBkcmF3biB5ZXQuXCIsXG4gIGxhc3Q6IChtLCBhbGwpID0+IGBMYXRlc3Qgc2FtcGxlIHdpdGggbiA9IDM6IG1lYW4gJHttfSBtbSAoYWxsIDQxIHdpbnRlcnM6ICR7YWxsfSBtbSkuYCxcbiAgcmFuZ2U6IChuLCBhLCBiKSA9PiBgZm9yIG4gPSAke259IGJldHdlZW4gJHthfSBhbmQgJHtifSBtbWAsXG4gIG1hbnlfdGV4dDogKGssIHIpID0+IGBGcm9tICR7a30gc2FtcGxlcyBlYWNoLCA5MCBvZiAxMDAgbWVhbnMgbGllICR7cn0uYFxuIH0sXG4gZXM6IHtcbiAgbG9jYWxlOiBcImVzLUNMXCIsIG9uZTogXCIxIG11ZXN0cmEgcG9yIG5cIiwgbWFueTogXCIxMDAgbXVlc3RyYXMgcG9yIG5cIiwgcmVzZXQ6IFwiUmVpbmljaWFyXCIsXG4gIGFyaWExOiBcIkRpYWdyYW1hIGRlIHB1bnRvcyBkZSBsb3MgNDEgaW52aWVybm9zLiBMb3MgaW52aWVybm9zIGRlIGxhIMO6bHRpbWEgbXVlc3RyYSBjb24gbiA9IDMgYXBhcmVjZW4gcmVzYWx0YWRvcyBlbiBhenVsLlwiLFxuICBhcmlhMjogXCJUcmVzIGhpc3RvZ3JhbWFzIGRlIGxhcyBtZWRpYXMgbXVlc3RyYWxlcyBwYXJhIG11ZXN0cmFzIGRlIDMsIDEwIHkgMzAgaW52aWVybm9zLiBMw61uZWEgYXp1bDogbWVkaWEgbcOhcyByZWNpZW50ZS4gQ29yY2hldGUgbmVncm86IGludGVydmFsbyBxdWUgY29udGllbmUgOTAgZGUgY2FkYSAxMDAgbWVkaWFzLlwiLFxuICB4MTogXCJQcmVjaXBpdGFjacOzbiBkaWFyaWEgbcOheGltYSBkZWwgaW52aWVybm8gKG1tKVwiLCB4MjogXCJNZWRpYSBkZSBsYSBtdWVzdHJhIChtbSlcIiwgY291bnQ6IFwiRnJlY3VlbmNpYVwiLCBhbGw6IFwibG9zIDQxIGludmllcm5vc1wiLCB0aGlzOiBcIm11ZXN0cmEgKG4gPSAzKVwiLFxuICBlbXB0eTogXCJHcmlzOiBsb3MgNDEgdmFsb3JlcyBkZSBpbnZpZXJuby4gVG9kYXbDrWEgbm8gc2UgaGEgZXh0cmHDrWRvIG5pbmd1bmEgbXVlc3RyYS5cIixcbiAgbGFzdDogKG0sIGFsbCkgPT4gYMOabHRpbWEgbXVlc3RyYSBjb24gbiA9IDM6IG1lZGlhICR7bX0gbW0gKGxvcyA0MSBpbnZpZXJub3M6ICR7YWxsfSBtbSkuYCxcbiAgcmFuZ2U6IChuLCBhLCBiKSA9PiBgY29uIG4gPSAke259IGVudHJlICR7YX0geSAke2J9IG1tYCxcbiAgbWFueV90ZXh0OiAoaywgcikgPT4gYENvbiAke2t9IG11ZXN0cmFzIHBvciBuLCA5MCBkZSBjYWRhIDEwMCBtZWRpYXMgcXVlZGFuICR7cn0uYFxuIH1cbn0pW2RvY3VtZW50LmRvY3VtZW50RWxlbWVudC5sYW5nLnNsaWNlKDAsIDIpXVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGRyYXdCdXR0b25zID0gSW5wdXRzLmJ1dHRvbihbXG4gIFt0Lm9uZSwgKCkgPT4gZHJhdygxKV0sXG4gIFt0Lm1hbnksICgpID0+IGRyYXcoMTAwKV0sXG4gIFt0LnJlc2V0LCAoKSA9PiByZXNldCgpXVxuXSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imh0bWxgPGRpdiBjbGFzcz1cImVyZ2VibmlzXCIgcm9sZT1cInN0YXR1c1wiIGFyaWEtbGl2ZT1cInBvbGl0ZVwiPiR7bWVzc2FnZS5hfSR7bWVzc2FnZS5iID8gaHRtbGA8YnI+JHttZXNzYWdlLmJ9YCA6IFwiXCJ9PC9kaXY+YFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiUGxvdC5wbG90KHtcbiAgd2lkdGg6IHBsb3RXaWR0aCwgaGVpZ2h0OiAxOTAsIG1hcmdpbkxlZnQ6IDQ1LCBtYXJnaW5SaWdodDogNzAsIG1hcmdpbkJvdHRvbTogNDYsXG4gIGFyaWFMYWJlbDogdC5hcmlhMSxcbiAgc3R5bGU6IHtmb250U2l6ZTogXCIxM3B4XCIsIGNvbG9yOiBcIiMxOTE5MTlcIiwgYmFja2dyb3VuZDogXCJ3aGl0ZVwifSxcbiAgeDoge2RvbWFpbjogWzAsIDYwXSwgbGFiZWw6IHQueDEsIGxhYmVsQW5jaG9yOiBcImNlbnRlclwiLCBsYWJlbEFycm93OiBmYWxzZSwgbGFiZWxPZmZzZXQ6IDM2fSxcbiAgbWFya3M6IFtcbiAgICBQbG90LnJ1bGVYKFt0cnVlTWVhbl0sIHtzdHJva2U6IFwiIzE5MTkxOVwiLCBzdHJva2VEYXNoYXJyYXk6IFwiNCAzXCJ9KSxcbiAgICBQbG90LnRleHQoW3RydWVNZWFuXSwge3g6IGQgPT4gZCwgdGV4dDogW3QuYWxsXSwgZnJhbWVBbmNob3I6IFwidG9wXCIsIGR4OiBvblJpZ2h0ID8gLTYgOiA2LCB0ZXh0QW5jaG9yOiBvblJpZ2h0ID8gXCJlbmRcIiA6IFwic3RhcnRcIiwgZmlsbDogXCIjMTkxOTE5XCIsIHN0cm9rZTogXCJ3aGl0ZVwiLCBzdHJva2VXaWR0aDogNCwgcGFpbnRPcmRlcjogXCJzdHJva2VcIn0pLFxuICAgIFBsb3QuZG90KHdpbnRlcnMsIFBsb3QuZG9kZ2VZKHtcbiAgICAgIHg6IFwicmFpbl9tbVwiLCByOiA1LCBhbmNob3I6IFwiYm90dG9tXCIsIHBhZGRpbmc6IDEsXG4gICAgICBmaWxsOiBkID0+IGRyYXduLmhhcyhkLnllYXIpID8gXCIjMjU3ZGUwXCIgOiBcIiNjOWM5YzlcIixcbiAgICAgIHRpdGxlOiBkID0+IGAke2QueWVhcn06ICR7Zm10KGQucmFpbl9tbSl9IG1tYFxuICAgIH0pKSxcbiAgICBsYXRlc3QzID8gUGxvdC5ydWxlWChbbGF0ZXN0My5tZWFuXSwge3N0cm9rZTogXCIjMjU3ZGUwXCIsIHN0cm9rZVdpZHRoOiAzfSkgOiBudWxsLFxuICAgIGxhdGVzdDMgPyBQbG90LnRleHQoW2xhdGVzdDMubWVhbl0sIHt4OiBkID0+IGQsIHRleHQ6IFt0LnRoaXNdLCBmcmFtZUFuY2hvcjogXCJ0b3BcIiwgZHg6IGxhYmVsUG9zLmR4LCBkeTogbGFiZWxQb3MuZHksIHRleHRBbmNob3I6IGxhYmVsUG9zLmFuY2hvciwgZmlsbDogXCIjMTkxOTE5XCIsIHN0cm9rZTogXCJ3aGl0ZVwiLCBzdHJva2VXaWR0aDogNCwgcGFpbnRPcmRlcjogXCJzdHJva2VcIn0pIDogbnVsbFxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiUGxvdC5wbG90KHtcbiAgd2lkdGg6IHBsb3RXaWR0aCwgaGVpZ2h0OiA0MjAsIG1hcmdpbkxlZnQ6IDQ1LCBtYXJnaW5SaWdodDogNzAsIG1hcmdpbkJvdHRvbTogNDYsXG4gIGFyaWFMYWJlbDogdC5hcmlhMixcbiAgc3R5bGU6IHtmb250U2l6ZTogXCIxM3B4XCIsIGNvbG9yOiBcIiMxOTE5MTlcIiwgYmFja2dyb3VuZDogXCJ3aGl0ZVwifSxcbiAgeDoge2RvbWFpbjogWzAsIDYwXSwgbGFiZWw6IHQueDIsIGxhYmVsQW5jaG9yOiBcImNlbnRlclwiLCBsYWJlbEFycm93OiBmYWxzZSwgbGFiZWxPZmZzZXQ6IDM2fSxcbiAgeToge2xhYmVsOiB0LmNvdW50LCB0aWNrczogZDMudGlja3MoMCwgeU1heCwgMyksIGxhYmVsQXJyb3c6IGZhbHNlLCBkb21haW46IFstMC4yICogeU1heCwgeU1heF19LFxuICBmeToge2RvbWFpbjogTlMsIGxhYmVsOiBudWxsLCB0aWNrRm9ybWF0OiBkID0+IGBuID0gJHtkfWAsIHBhZGRpbmc6IDAuMn0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5mcmFtZSh7c3Ryb2tlOiBcIiNlNWU1ZTVcIn0pLFxuICAgIFBsb3QucnVsZVkoTlMsIHt5OiAwLCBmeTogZCA9PiBkLCBzdHJva2U6IFwiI2U1ZTVlNVwifSksXG4gICAgUGxvdC5yZWN0WShkcmF3cywgUGxvdC5iaW5YKHt5OiBcImNvdW50XCJ9LCB7eDogXCJtZWFuXCIsIGZ5OiBcIm5cIiwgdGhyZXNob2xkczogZDMucmFuZ2UoMCwgNjEsIDEpLCBmaWxsOiBcIiNjOWM5YzlcIiwgaW5zZXQ6IDAuNX0pKSxcbiAgICBQbG90LnJ1bGVYKFt0cnVlTWVhbl0sIHtzdHJva2U6IFwiIzE5MTkxOVwiLCBzdHJva2VEYXNoYXJyYXk6IFwiNCAzXCJ9KSxcbiAgICBQbG90LnJ1bGVYKGxhdGVzdEFsbCwge3g6IFwibWVhblwiLCBmeTogXCJuXCIsIHkxOiAwLCB5MjogeU1heCwgc3Ryb2tlOiBcIiMyNTdkZTBcIiwgc3Ryb2tlV2lkdGg6IDN9KSxcbiAgICBrID49IDIwID8gUGxvdC5ydWxlWShyYW5nZXMsIHt4MTogXCJhXCIsIHgyOiBcImJcIiwgeTogLTAuMSAqIHlNYXgsIGZ5OiBcIm5cIiwgc3Ryb2tlOiBcIiMxOTE5MTlcIiwgc3Ryb2tlV2lkdGg6IDJ9KSA6IG51bGwsXG4gICAgayA+PSAyMCA/IFBsb3QucnVsZVgocmFuZ2VzLmZsYXRNYXAociA9PiBbe246IHIubiwgeDogci5hfSwge246IHIubiwgeDogci5ifV0pLCB7eDogXCJ4XCIsIGZ5OiBcIm5cIiwgeTE6IC0wLjE1ICogeU1heCwgeTI6IC0wLjA1ICogeU1heCwgc3Ryb2tlOiBcIiMxOTE5MTlcIiwgc3Ryb2tlV2lkdGg6IDJ9KSA6IG51bGxcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ik5TID0gWzMsIDEwLCAzMF1cbndpbnRlcnMgPSBGaWxlQXR0YWNobWVudChcIi9kYXRhL3dpbnRlcl9leHRyZW1lcy5jc3ZcIikuY3N2KHt0eXBlZDogdHJ1ZX0pXG50cnVlTWVhbiA9IGQzLm1lYW4od2ludGVycywgZCA9PiBkLnJhaW5fbW0pXG5mbXQgPSBkID0+IGQudG9Mb2NhbGVTdHJpbmcodC5sb2NhbGUsIHttaW5pbXVtRnJhY3Rpb25EaWdpdHM6IDEsIG1heGltdW1GcmFjdGlvbkRpZ2l0czogMX0pXG5waWNrID0gZDMucmFuZG9tSW50KHdpbnRlcnMubGVuZ3RoKVxubXV0YWJsZSBkcmF3cyA9IFtdXG5kcmF3ID0gY291bnQgPT4ge1xuICBjb25zdCBhZGRlZCA9IFtdO1xuICBmb3IgKGxldCBpID0gMDsgaSA8IGNvdW50OyBpKyspIHtcbiAgICBmb3IgKGNvbnN0IG4gb2YgTlMpIHtcbiAgICAgIC8vIG1pdCBadXLDvGNrbGVnZW46IGplZGVyIFdpbnRlciBrYW5uIG1laHJtYWxzIGdlem9nZW4gd2VyZGVuXG4gICAgICBjb25zdCBzID0gQXJyYXkuZnJvbSh7bGVuZ3RoOiBufSwgKCkgPT4gd2ludGVyc1twaWNrKCldKTtcbiAgICAgIGFkZGVkLnB1c2goe24sIG1lYW46IGQzLm1lYW4ocywgZCA9PiBkLnJhaW5fbW0pLCB5ZWFyczogcy5tYXAoZCA9PiBkLnllYXIpfSk7XG4gICAgfVxuICB9XG4gIG11dGFibGUgZHJhd3MgPSBtdXRhYmxlIGRyYXdzLmNvbmNhdChhZGRlZCk7XG59XG5yZXNldCA9ICgpID0+IHsgbXV0YWJsZSBkcmF3cyA9IFtdOyB9XG5wbG90V2lkdGggPSBNYXRoLm1heCgzMDAsIE1hdGgubWluKDcyMCwgd2lkdGggLSA0MCkpXG5sYXRlc3RBbGwgPSBOUy5tYXAobiA9PiBkcmF3cy5maW5kTGFzdChkID0+IGQubiA9PT0gbikpLmZpbHRlcihkID0+IGQpXG5sYXRlc3QzID0gbGF0ZXN0QWxsLmZpbmQoZCA9PiBkLm4gPT09IDMpXG5vblJpZ2h0ID0gbGF0ZXN0MyA/IGxhdGVzdDMubWVhbiA+PSB0cnVlTWVhbiA6IGZhbHNlXG5sYWJlbFBvcyA9IHtcbiAgLy8gQmVzY2hyaWZ0dW5nIGRlciBTdGljaHByb2JlbmxpbmllOiB3ZWljaHQgZWluZSBaZWlsZSBuYWNoIHVudGVuIGF1cywgd2VubiBzaWUgc2VpdGxpY2ggbmljaHQgaGluZWlucGFzc3RcbiAgaWYgKCFsYXRlc3QzKSByZXR1cm4gbnVsbDtcbiAgY29uc3QgeCA9IDQ1ICsgKHBsb3RXaWR0aCAtIDExNSkgKiBsYXRlc3QzLm1lYW4gLyA2MCwgbmVlZCA9IDEyNTtcbiAgY29uc3Qgcm9vbUxlZnQgPSB4LCByb29tUmlnaHQgPSBwbG90V2lkdGggLSB4O1xuICBpZiAoKG9uUmlnaHQgPyByb29tUmlnaHQgOiByb29tTGVmdCkgPj0gbmVlZCkgcmV0dXJuIHtkeDogb25SaWdodCA/IDYgOiAtNiwgZHk6IDAsIGFuY2hvcjogb25SaWdodCA/IFwic3RhcnRcIiA6IFwiZW5kXCJ9O1xuICBjb25zdCByaWdodCA9IHJvb21SaWdodCA+PSByb29tTGVmdDtcbiAgcmV0dXJuIHtkeDogcmlnaHQgPyA2IDogLTYsIGR5OiAxOCwgYW5jaG9yOiByaWdodCA/IFwic3RhcnRcIiA6IFwiZW5kXCJ9O1xufVxuZHJhd24gPSBuZXcgU2V0KGxhdGVzdDMgPyBsYXRlc3QzLnllYXJzIDogW10pXG5rID0gZHJhd3MuZmlsdGVyKGQgPT4gZC5uID09PSAzKS5sZW5ndGhcbnJhbmdlcyA9IE5TLm1hcChuID0+IHtcbiAgY29uc3QgbSA9IGRyYXdzLmZpbHRlcihkID0+IGQubiA9PT0gbikubWFwKGQgPT4gZC5tZWFuKTtcbiAgcmV0dXJuIHtuLCBhOiBkMy5xdWFudGlsZShtLCAwLjA1KSwgYjogZDMucXVhbnRpbGUobSwgMC45NSl9O1xufSlcbnlNYXggPSBNYXRoLm1heCgxMCwgZDMubWF4KE5TLCBuID0+IGQzLm1heChkMy5iaW4oKS5kb21haW4oWzAsIDYwXSkudGhyZXNob2xkcyhkMy5yYW5nZSgwLCA2MSwgMSkpKGRyYXdzLmZpbHRlcihkID0+IGQubiA9PT0gbikubWFwKGQgPT4gZC5tZWFuKSksIGIgPT4gYi5sZW5ndGgpKSlcbm1lc3NhZ2UgPSB7XG4gIGlmICghbGF0ZXN0MykgcmV0dXJuIHthOiB0LmVtcHR5fTtcbiAgY29uc3QgYSA9IHQubGFzdChmbXQobGF0ZXN0My5tZWFuKSwgZm10KHRydWVNZWFuKSk7XG4gIGlmIChrIDwgMjApIHJldHVybiB7YX07XG4gIHJldHVybiB7YSwgYjogdC5tYW55X3RleHQoaywgcmFuZ2VzLm1hcChyID0+IHQucmFuZ2Uoci5uLCBmbXQoci5hKSwgZm10KHIuYikpKS5qb2luKFwiLCBcIikpfTtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZHJhd0J1dHRvbnMnKSJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../espanol";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Datos meteorológicos: Hoffmeister (2018), CRC1211DB, CC BY-NC-SA 4.0. Catálogo de eventos: Matus et al.&nbsp;(2026), CC BY 4.0. Mapa: Natural Earth.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

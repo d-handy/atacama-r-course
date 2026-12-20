@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Background – Methods of Data Collection and Data Analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5e5398e5186bb49c3f4e32da25f41598.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../stil.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Methods of Data Collection and Data Analysis</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../english/index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../english/chapter-1.html"> 
+<span class="menu-text">Chapter 1</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../english/chapter-2.html"> 
+<span class="menu-text">Chapter 2</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-more" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">More</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-more">    
+        <li>
+    <a class="dropdown-item" href="../english/overview.html">
+ <span class="dropdown-text">Course overview</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../english/background.html">
+ <span class="dropdown-text">Background: Atacama and El Niño</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../english/setup.html">
+ <span class="dropdown-text">Setup on your own computer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../english/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../english/using-ai.html"> 
+<span class="menu-text">Using AI</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#atacama" id="toc-atacama" class="nav-link active" data-scroll-target="#atacama">Why the Atacama is so dry</a></li>
+  <li><a href="#aridity" id="toc-aridity" class="nav-link" data-scroll-target="#aridity">Since when has the Atacama been so dry?</a></li>
+  <li><a href="#enso" id="toc-enso" class="nav-link" data-scroll-target="#enso">What El Niño is</a></li>
+  <li><a href="#name" id="toc-name" class="nav-link" data-scroll-target="#name">Where the name El Niño comes from</a></li>
+  <li><a href="#rain" id="toc-rain" class="nav-link" data-scroll-target="#rain">Why El Niño does not bring rain everywhere</a></li>
+  <li><a href="#chanaral" id="toc-chanaral" class="nav-link" data-scroll-target="#chanaral">The Chañaral flood of 2015</a></li>
+  <li><a href="#record" id="toc-record" class="nav-link" data-scroll-target="#record">Is the 2026 El Niño a record?</a></li>
+  <li><a href="#questions-for-further-thought" id="toc-questions-for-further-thought" class="nav-link" data-scroll-target="#questions-for-further-thought">Questions for further thought</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Background</h1>
+<p class="subtitle lead">The Atacama and El Niño</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page explores the case study in more depth. The sections are independent of one another, and you need none of them for the chapters.</p>
+<section id="atacama" class="level2">
+<h2 class="anchored" data-anchor-id="atacama">Why the Atacama is so dry</h2>
+<p>The Atacama in northern Chile is the driest desert outside the polar regions. In its core, less than 2 mm of precipitation falls per year on average <span class="citation" data-cites="ritter2026">(<a href="#ref-ritter2026" role="doc-biblioref">Ritter-Prinz et al. 2026</a>)</span>, and in many places years pass without any significant rain. There are three main reasons for this: in the subtropical high-pressure zone the air subsides, so that hardly any rain clouds form. The Andes shield the desert to the east, and off the coast, upwelling deep water cools the air coming from the Pacific <span class="citation" data-cites="wilcox2016">(<a href="#ref-wilcox2016" role="doc-biblioref">Wilcox et al. 2016</a>)</span>.</p>
+</section>
+<section id="aridity" class="level2">
+<h2 class="anchored" data-anchor-id="aridity">Since when has the Atacama been so dry?</h2>
+<p>That the high-pressure zone, the Andes and cold coastal water keep the Atacama dry is hardly disputed. What remains open is which of these factors was decisive, and when. Houston and Hartley <span class="citation" data-cites="houston2003">(<a href="#ref-houston2003" role="doc-biblioref">2003</a>)</span> link the onset of extreme aridity to the uplift of the Andes and a stronger cold ocean current 15 to 10 million years ago. Garreaud et al. <span class="citation" data-cites="garreaud2010">(<a href="#ref-garreaud2010" role="doc-biblioref">2010</a>)</span> tested this explanation with a climate model in which they lowered the Andes. Because the Atacama stayed dry in that case and only received more rain when the ocean off the coast warmed, they consider the cold water more important than the mountains.</p>
+<p>The datings also differ widely. Hartley and Chong <span class="citation" data-cites="hartley2002">(<a href="#ref-hartley2002" role="doc-biblioref">2002</a>)</span> conclude from sediments that the desert has been hyperarid only since the late Pliocene, that is, for about three million years. On the other hand, some quartz pebbles have lain at the surface since the Oligocene or even longer, which points to a much earlier desiccation, possibly as early as the Eocene <span class="citation" data-cites="ritter2026">(<a href="#ref-ritter2026" role="doc-biblioref">Ritter-Prinz et al. 2026</a>)</span>. The two can be reconciled if the climatic differences within the desert are taken into account <span class="citation" data-cites="ritter2018">(<a href="#ref-ritter2018" role="doc-biblioref">Ritter et al. 2018</a>)</span>.</p>
+</section>
+<section id="enso" class="level2">
+<h2 class="anchored" data-anchor-id="enso">What El Niño is</h2>
+<p>Normally the trade winds push the warm surface water of the tropical Pacific westwards, while cold water wells up off South America. Every few years the trade winds weaken, and the central and eastern Pacific warms for several months. This phase is called El Niño, its cold counterpart La Niña. Because ocean and atmosphere interact in this process, it is called the <em>El Niño–Southern Oscillation</em>, ENSO for short.</p>
+</section>
+<section id="name" class="level2">
+<h2 class="anchored" data-anchor-id="name">Where the name El Niño comes from</h2>
+<p>“El Niño”, the Christ Child, was originally the name of an ocean current that appeared every year around Christmas off northern Peru and Ecuador. That today we use it to mean a warming of the entire tropical Pacific goes back to research, for example to Bjerknes <span class="citation" data-cites="bjerknes1969">(<a href="#ref-bjerknes1969" role="doc-biblioref">1969</a>)</span>, who linked sea temperature to a large-scale fluctuation in air pressure, the Southern Oscillation. According to Adamson <span class="citation" data-cites="adamson2022">(<a href="#ref-adamson2022" role="doc-biblioref">2022</a>)</span>, however, economic and geopolitical interests played as large a part in this as the observations did.</p>
+<p>How El Niño is defined also has practical consequences, because development funding, for example, can depend on it <span class="citation" data-cites="adamson2022">(<a href="#ref-adamson2022" role="doc-biblioref">Adamson 2022</a>)</span>. In early 2017, only the far eastern tropical Pacific off South America warmed, after which heavy rainfall caused severe damage in Peru and Ecuador <span class="citation" data-cites="garreaud2018">(<a href="#ref-garreaud2018" role="doc-biblioref">Garreaud 2018</a>)</span>. According to Adamson, the usual definitions made it harder to prepare for this “coastal El Niño” in Peru.</p>
+</section>
+<section id="rain" class="level2">
+<h2 class="anchored" data-anchor-id="rain">Why El Niño does not bring rain everywhere</h2>
+<p>The Atacama receives rain from two directions. Houston <span class="citation" data-cites="houston2006">(<a href="#ref-houston2006" role="doc-biblioref">2006</a>)</span> showed this for 27 stations between 18° and 28° South: in the north and east it rains in summer, when moist air from Amazonia crosses the Andes; in the south it rains in winter, when the moisture comes from the Pacific. Heavy summer rains are more frequent in La Niña years, while winter rainfall tends to be higher in El Niño years. Accordingly, the flood that inundated the city of Calama in February 2001 also fell during a La Niña <span class="citation" data-cites="houston2005">(<a href="#ref-houston2005" role="doc-biblioref">Houston 2005</a>)</span>.</p>
+<p>In the dry core, there is an additional factor. According to Vicencio et al. <span class="citation" data-cites="vicencio2024">(<a href="#ref-vicencio2024" role="doc-biblioref">2024</a>)</span>, three quarters of the rain days there are triggered by moist flows from the north, and these are more frequent when there is no El Niño under way. Anyone who adds up rain from the whole Atacama can therefore easily overlook a relationship with ENSO.</p>
+<p>ENSO acts only indirectly. For it to rain, a suitable weather situation has to develop, and ENSO influences how favourable the conditions for this are <span class="citation" data-cites="houston2006">(<a href="#ref-houston2006" role="doc-biblioref">Houston 2006</a>)</span>. In March 2015, this was an upper-level low over the Pacific.</p>
+</section>
+<section id="chanaral" class="level2">
+<h2 class="anchored" data-anchor-id="chanaral">The Chañaral flood of 2015</h2>
+<p>From 24 to 26 March 2015, more than 40 mm of rain fell in a single day at several places in the south of the Atacama <span class="citation" data-cites="bozkurt2016">(<a href="#ref-bozkurt2016" role="doc-biblioref">Bozkurt et al. 2016</a>)</span>. The Río Salado, which otherwise carries hardly any water, swelled to an estimated 1000 m³/s, and in the coastal town of Chañaral the water stood more than 4.5 m deep in places. In the region, 31 people died, 16 were reported missing, and around 30,000 had to leave their homes <span class="citation" data-cites="wilcox2016">(<a href="#ref-wilcox2016" role="doc-biblioref">Wilcox et al. 2016</a>)</span>.</p>
+<p>The rain was triggered by an upper-level low that was strong but not exceptional. Bozkurt et al. <span class="citation" data-cites="bozkurt2016">(<a href="#ref-bozkurt2016" role="doc-biblioref">2016</a>)</span> therefore investigated what role the unusually warm ocean played, and simulated the same low without this warming. Over northern Chile, 60 to 80% less rain then fell. This is, however, a single event in a single model.</p>
+<p>How high the water rose in the town was, however, also due to the town itself. Over decades, copper mines had discharged 150 to 200 million tonnes of mine waste into the bay, and building on the banks had narrowed the riverbed. Contreras et al. <span class="citation" data-cites="contreras2024">(<a href="#ref-contreras2024" role="doc-biblioref">2024</a>)</span> recalculated the flood twice: with the terrain before the flood and with the terrain after it, when the interventions carried less weight. With the terrain before the flood, the deposits, about 10 m high, dammed the water and directed it towards the town centre, and the flooded area was almost 12% larger.</p>
+<p>Although unusually heavy rain had been forecast, there was no flood forecast on the basis of which the town could have been evacuated <span class="citation" data-cites="wilcox2016">(<a href="#ref-wilcox2016" role="doc-biblioref">Wilcox et al. 2016</a>)</span>. Instead, many people warned one another. This is reported by almost all of the 38 affected people from Chañaral and Diego de Almagro whom Pérez Tello et al. <span class="citation" data-cites="perez2022">(<a href="#ref-perez2022" role="doc-biblioref">2022</a>)</span> interviewed. The interviewees, however, were selected purposively and by snowball sampling, so the selection is not representative.</p>
+</section>
+<section id="record" class="level2">
+<h2 class="anchored" data-anchor-id="record">Is the 2026 El Niño a record?</h2>
+<p>That depends on which index you use. The ONI indicates how strongly the three-month mean sea temperature in the central equatorial Pacific deviates from the mean of a 30-year reference period, which is updated every five years. The RONI subtracts from this the mean deviation of the tropics as a whole. It thus indicates how much more this region deviates than the tropics on average. The US National Weather Service has used it as the official index since 1 February 2026 <span class="citation" data-cites="nws2026">(<a href="#ref-nws2026" role="doc-biblioref">National Weather Service 2026</a>)</span>. By the ONI, 2026 is a record; by the RONI, so far it is not:</p>
+<table class="caption-top table">
+<caption>Values: <span class="citation" data-cites="cpc2026">NOAA Climate Prediction Center (<a href="#ref-cpc2026" role="doc-biblioref">2026</a>)</span></caption>
+<thead>
+<tr class="header">
+<th>Index</th>
+<th>Sep–Nov 2026</th>
+<th>highest value before</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ONI</td>
+<td>2.73 °C</td>
+<td>2.59 °C (Nov 2015–Jan 2016)</td>
+</tr>
+<tr class="even">
+<td>RONI</td>
+<td>2.15 °C</td>
+<td>2.40 °C (Dec 1982–Feb 1983)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="questions-for-further-thought" class="level2">
+<h2 class="anchored" data-anchor-id="questions-for-further-thought">Questions for further thought</h2>
+<ol type="1">
+<li>Was the Chañaral flood a natural disaster? What data would you need to support your answer?</li>
+<li>Suppose an aid organisation pays out funds as soon as an ENSO index exceeds a threshold. What changes if it switches from the ONI to the RONI?</li>
+</ol>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-adamson2022" class="csl-entry" role="listitem">
+Adamson, George. 2022. <span>“El Niño Without <span>‘El Niño’</span>? Path Dependency and the Definition Problem in El Niño Southern Oscillation Research.”</span> <em>Environment and Planning E: Nature and Space</em> 6 (3): 2047–70. <a href="https://doi.org/10.1177/25148486221120546">https://doi.org/10.1177/25148486221120546</a>.
+</div>
+<div id="ref-bjerknes1969" class="csl-entry" role="listitem">
+Bjerknes, Jacob. 1969. <span>“Atmospheric Teleconnections from the Equatorial Pacific.”</span> <em>Monthly Weather Review</em> 97 (3): 163–72. <a href="https://doi.org/10.1175/1520-0493(1969)097<0163:ATFTEP>2.3.CO;2">https://doi.org/10.1175/1520-0493(1969)097&lt;0163:ATFTEP&gt;2.3.CO;2</a>.
+</div>
+<div id="ref-bozkurt2016" class="csl-entry" role="listitem">
+Bozkurt, Deniz, Roberto Rondanelli, René Garreaud, and Andrés Arriagada. 2016. <span>“Impact of Warmer Eastern Tropical Pacific SST on the March 2015 Atacama Floods.”</span> <em>Monthly Weather Review</em> 144 (11): 4441–60. <a href="https://doi.org/10.1175/MWR-D-16-0041.1">https://doi.org/10.1175/MWR-D-16-0041.1</a>.
+</div>
+<div id="ref-contreras2024" class="csl-entry" role="listitem">
+Contreras, María Teresa, Sebastián Nash, and Cristián Escauriaza. 2024. <span>“Anthropogenic Effects on Flood Hazards in a Hyper-Arid Watershed: The 2015 Atacama Floods.”</span> <em>Earth Surface Processes and Landforms</em> 49 (15): 5362–76. <a href="https://doi.org/10.1002/esp.6017">https://doi.org/10.1002/esp.6017</a>.
+</div>
+<div id="ref-garreaud2018" class="csl-entry" role="listitem">
+Garreaud, René D. 2018. <span>“A Plausible Atmospheric Trigger for the 2017 Coastal El Niño.”</span> <em>International Journal of Climatology</em> 38 (S1): e1296–302. <a href="https://doi.org/10.1002/joc.5426">https://doi.org/10.1002/joc.5426</a>.
+</div>
+<div id="ref-garreaud2010" class="csl-entry" role="listitem">
+Garreaud, René D., Alejandra Molina, and Marcelo Farias. 2010. <span>“Andean Uplift, Ocean Cooling and Atacama Hyperaridity: A Climate Modeling Perspective.”</span> <em>Earth and Planetary Science Letters</em> 292 (1-2): 39–50. <a href="https://doi.org/10.1016/j.epsl.2010.01.017">https://doi.org/10.1016/j.epsl.2010.01.017</a>.
+</div>
+<div id="ref-hartley2002" class="csl-entry" role="listitem">
+Hartley, Adrian J., and Guillermo Chong. 2002. <span>“Late Pliocene Age for the Atacama Desert: Implications for the Desertification of Western South America.”</span> <em>Geology</em> 30 (1): 43–46. <a href="https://doi.org/10.1130/0091-7613(2002)030<0043:LPAFTA>2.0.CO;2">https://doi.org/10.1130/0091-7613(2002)030&lt;0043:LPAFTA&gt;2.0.CO;2</a>.
+</div>
+<div id="ref-houston2005" class="csl-entry" role="listitem">
+Houston, John. 2005. <span>“The Great Atacama Flood of 2001 and Its Implications for Andean Hydrology.”</span> <em>Hydrological Processes</em> 20 (3): 591–610. <a href="https://doi.org/10.1002/hyp.5926">https://doi.org/10.1002/hyp.5926</a>.
+</div>
+<div id="ref-houston2006" class="csl-entry" role="listitem">
+Houston, John. 2006. <span>“Variability of Precipitation in the Atacama Desert: Its Causes and Hydrological Impact.”</span> <em>International Journal of Climatology</em> 26 (15): 2181–98. <a href="https://doi.org/10.1002/joc.1359">https://doi.org/10.1002/joc.1359</a>.
+</div>
+<div id="ref-houston2003" class="csl-entry" role="listitem">
+Houston, John, and Adrian J. Hartley. 2003. <span>“The Central Andean West-Slope Rainshadow and Its Potential Contribution to the Origin of Hyper-Aridity in the Atacama Desert.”</span> <em>International Journal of Climatology</em> 23 (12): 1453–64. <a href="https://doi.org/10.1002/joc.938">https://doi.org/10.1002/joc.938</a>.
+</div>
+<div id="ref-nws2026" class="csl-entry" role="listitem">
+National Weather Service. 2026. <em>Public Information Statement 26-05: Relative Oceanic Niño Index</em>. <a href="https://weather.gov/media/notification/pdf_2026/pns26-05_Relative_ONI.pdf">https://weather.gov/media/notification/pdf_2026/pns26-05_Relative_ONI.pdf</a>.
+</div>
+<div id="ref-cpc2026" class="csl-entry" role="listitem">
+NOAA Climate Prediction Center. 2026. <em>ONI and RONI Index Tables</em>. <a href="https://www.cpc.ncep.noaa.gov/data/indices/">https://www.cpc.ncep.noaa.gov/data/indices/</a>.
+</div>
+<div id="ref-perez2022" class="csl-entry" role="listitem">
+Pérez Tello, Sonia, Paulina Aldunce Ide, Fernanda Flores-Haverbeck, Dania Mena Maldonado, Carmen Paz Castro Correa, and Katherine Wyndham Vásquez. 2022. <span>“Coping Strategies and Tactics to Deal with Social Vulnerability in the Flood Disaster of March 25, 2015, in Chañaral and Diego de Almagro, Chile.”</span> <em>Frontiers in Climate</em> 4: 763413. <a href="https://doi.org/10.3389/fclim.2022.763413">https://doi.org/10.3389/fclim.2022.763413</a>.
+</div>
+<div id="ref-ritter2018" class="csl-entry" role="listitem">
+Ritter, Benedikt, Finlay M. Stuart, Steven A. Binnie, Axel Gerdes, Volker Wennrich, and Tibor J. Dunai. 2018. <span>“Neogene Fluvial Landscape Evolution in the Hyperarid Core of the Atacama Desert.”</span> <em>Scientific Reports</em> 8: 13952. <a href="https://doi.org/10.1038/s41598-018-32339-9">https://doi.org/10.1038/s41598-018-32339-9</a>.
+</div>
+<div id="ref-ritter2026" class="csl-entry" role="listitem">
+Ritter-Prinz, Benedikt, Steven A. Binnie, Finlay M. Stuart, et al. 2026. <span>“Evidence for Eocene Aridification of the Atacama Desert’s Hyperarid Core.”</span> <em>Nature Communications</em> 17: 4520. <a href="https://doi.org/10.1038/s41467-026-73422-4">https://doi.org/10.1038/s41467-026-73422-4</a>.
+</div>
+<div id="ref-vicencio2024" class="csl-entry" role="listitem">
+Vicencio Veloso, José, Christoph Böhm, Jan H. Schween, Ulrich Löhnert, and Susanne Crewell. 2024. <span>“The Overlooked Role of Moist Northerlies as a Source of Summer Rainfall in the Hyperarid Atacama Desert.”</span> <em>Journal of Geophysical Research: Atmospheres</em> 129 (21): e2024JD041021. <a href="https://doi.org/10.1029/2024JD041021">https://doi.org/10.1029/2024JD041021</a>.
+</div>
+<div id="ref-wilcox2016" class="csl-entry" role="listitem">
+Wilcox, Andrew C., Cristian Escauriaza, Roberto Agredano, et al. 2016. <span>“An Integrated Analysis of the March 2015 Atacama Floods.”</span> <em>Geophysical Research Letters</em> 43 (15): 8035–43. <a href="https://doi.org/10.1002/2016GL069751">https://doi.org/10.1002/2016GL069751</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Sprachwahl: fügt in der Kopfleiste „DE · EN · ES“ ein und verlinkt auf
+     dieselbe Seite in der anderen Sprache. Abschnittsanker fallen dabei weg. -->
+<script>
+(function () {
+  var langs = [
+    { code: "de", dir: "deutsch", name: "Deutsch" },
+    { code: "en", dir: "english", name: "English" },
+    { code: "es", dir: "espanol", name: "Español" }
+  ];
+  // Seiten in der Reihenfolge de, en, es
+  var pages = [
+    ["index", "index", "index"],
+    ["kapitel-1", "chapter-1", "capitulo-1"],
+    ["kapitel-2", "chapter-2", "capitulo-2"],
+    ["uebersicht", "overview", "resumen"],
+    ["weiterfuehrend", "background", "contexto"],
+    ["einrichtung", "setup", "instalacion"],
+    ["glossar", "glossary", "glosario"],
+    ["umgang-mit-ki", "using-ai", "uso-de-ia"]
+  ];
+  function start() {
+    var m = location.pathname.match(/\/(de|en|es)\/(deutsch|english|espanol)\/([^\/]*?)(?:\.html)?$/);
+    var nav = document.getElementById("navbarCollapse");
+    if (!m || !nav) return;
+    var cur = langs.findIndex(function (l) { return l.code === m[1]; });
+    var name = m[3] || "index";
+    var row = pages.find(function (p) { return p[cur] === name; }) || pages[0];
+    var ul = document.createElement("ul");
+    ul.className = "navbar-nav sprachwahl";
+    ul.setAttribute("aria-label", ["Sprache", "Language", "Idioma"][cur]);
+    langs.forEach(function (l, i) {
+      var li = document.createElement("li");
+      li.className = "nav-item";
+      var a = document.createElement("a");
+      a.className = "nav-link" + (i === cur ? " active" : "");
+      a.textContent = l.code.toUpperCase();
+      a.title = l.name;
+      a.lang = l.code;
+      a.hreflang = l.code;
+      a.href = "../../" + l.code + "/" + l.dir + "/" + row[i] + ".html";
+      if (i === cur) a.setAttribute("aria-current", "page");
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    nav.appendChild(ul);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<style>
+.sprachwahl { flex-direction: row; gap: 0.1rem; }
+.sprachwahl .nav-link { padding-left: 0.4rem; padding-right: 0.4rem; }
+.sprachwahl .nav-link.active { font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+</style>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Weather data: Hoffmeister (2018), CRC1211DB, CC BY-NC-SA 4.0. Event catalogue: Matus et al.&nbsp;(2026), CC BY 4.0. Map: Natural Earth.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

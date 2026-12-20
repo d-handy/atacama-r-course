@@ -1,0 +1,45 @@
+---
+title: "Course overview"
+subtitle: "Methods and tools of the chapters"
+toc: false
+---
+
+For each chapter, this page lists the question it answers and all the methods and tools it introduces.
+
+## [1 What does a station measure?](chapter-1.qmd)
+
+*How much rain is a lot of rain?*
+
+- RStudio and notebook: panes, help, project, chunks, loading packages, formatting text, rendering, reproducibility
+- First analysis: reading data, filtering and sorting rows, calculating columns, sum, mean and median, bar chart and line chart
+
+## [2 Measurement error or extreme event?](chapter-2.qmd) *(in progress)*
+
+*Which values can be trusted?*
+
+- Preparing data: delimiters and other file formats, data types, date and time, factors, addressing rows and columns, saving data
+- Reshaping: selecting columns, forming groups, combining conditions
+- Describing: measures of spread and quantiles, frequencies and proportions of categorical data, correlation
+- Visualising: the grammar of `ggplot2`, histogram, boxplot, line chart, scatterplot and bar chart, colour and facets
+- Sample: sampling distribution and standard error
+
+## 3 Are winter extremes stronger during El Niño? *(in progress)*
+
+*How strong is the relationship?*
+
+- Linear regression: structure and assumptions of the model, fitting with `lm()`, numerical and categorical predictor, interpreting coefficients, checking residuals graphically
+
+## 4 How certain is this? *(in progress)*
+
+*What does the sample support?*
+
+- Distributions: normal and t distribution
+- Mean: confidence interval and t-test
+- Regression: method of least squares, standard errors, confidence intervals, R²
+- Resampling: bootstrap and permutation test, their assumptions and limits
+
+## 5 Can an algorithm recognise event types? *(in progress)*
+
+*How does a model perform on new data?*
+
+- Machine learning: classification with k nearest neighbours, training and test data, cross-validation, random forest for predicting a measured variable, variable importance

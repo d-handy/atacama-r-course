@@ -1,0 +1,45 @@
+---
+title: "Resumen del curso"
+subtitle: "Métodos y herramientas de los capítulos"
+toc: false
+---
+
+Para cada capítulo se indican aquí la pregunta que responde y todos los métodos y herramientas que introduce.
+
+## [1 ¿Qué mide una estación?](capitulo-1.qmd)
+
+*¿Cuánta lluvia es mucha lluvia?*
+
+- RStudio y notebook: paneles, ayuda, proyecto, chunks, cargar paquetes, dar formato al texto, renderizar, reproducibilidad
+- Primer análisis: leer datos, filtrar y ordenar filas, calcular columnas, suma, media y mediana, gráfico de barras y gráfico de líneas
+
+## [2 ¿Error de medición o evento extremo?](capitulo-2.qmd) *(en preparación)*
+
+*¿En qué valores se puede confiar?*
+
+- Preparar datos: separadores y otros formatos de archivo, tipos de datos, fecha y hora, factores, acceder a filas y columnas, guardar datos
+- Transformar: seleccionar columnas, formar grupos, combinar condiciones
+- Describir: medidas de dispersión y cuantiles, frecuencias y proporciones de datos categóricos, correlación
+- Representar: la gramática de `ggplot2`, histograma, diagrama de caja, gráficos de líneas, de dispersión y de barras, color y facetas
+- Muestra: distribución muestral y error estándar
+
+## 3 ¿Son más intensos los extremos invernales con El Niño? *(en preparación)*
+
+*¿Qué tan fuerte es la relación?*
+
+- Regresión lineal: estructura y supuestos del modelo, ajuste con `lm()`, predictor numérico y categórico, interpretar coeficientes, revisar gráficamente los residuos
+
+## 4 ¿Qué tan seguro es esto? *(en preparación)*
+
+*¿Qué permite afirmar la muestra?*
+
+- Distribuciones: distribución normal y distribución t
+- Media: intervalo de confianza y prueba t
+- Regresión: método de mínimos cuadrados, error estándar, intervalos de confianza, R²
+- Remuestreo: bootstrap y prueba de permutación, sus supuestos y sus límites
+
+## 5 ¿Reconoce un algoritmo tipos de eventos? *(en preparación)*
+
+*¿Qué rendimiento tiene un modelo con datos nuevos?*
+
+- Aprendizaje automático: clasificación con k vecinos más cercanos, datos de entrenamiento y de prueba, validación cruzada, random forest para predecir una variable medida, importancia de las variables

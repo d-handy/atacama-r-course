@@ -9,7 +9,7 @@ format:
     toc-depth: 3
     toc-expand: 1
     code-copy: false
-    include-after-body: [../viz/check.html, ../viz/glossar.html]
+    include-after-body: [../viz/check.html, ../viz/glossar.html, ../viz/sprache.html]
 engine: knitr
 webr:
   show-startup-message: true
@@ -39,17 +39,26 @@ Vom 16. bis 18. August 2026 zog ein Sturm über die Küste nördlich von Taltal.
 ::: {.viz}
 ```{ojs}
 //| echo: false
-ts = document.documentElement.lang.startsWith("de") ? ({
+ts = ({
+ de: {
   locale: "de-DE", coast: "Küste (Caleta Sur de Punta Grande)", inland: "Landeinwärts (Quebrada Matancilla)", coastShort: "Küste", inlandShort: "Landeinwärts",
   storm: "Sturm", y: "Niederschlag (mm)", none: "keine Daten",
   tip: (d, f) => d.year === "storm" ? `Sturm 16.–18.8.2026: ${f(d.rain_mm)} mm` : d.rain_mm == null ? `${d.year}: keine Messwerte` : `${d.year}: ${f(d.rain_mm)} mm, ${d.valid} % der Messwerte vorhanden`,
   aria: "Säulendiagramm in zwei Feldern. Links die Küstenstation: Jahressummen 2019 bis 2025 zwischen 4,6 und 40,1 mm, 2024 ohne Daten, der Sturm brachte 44,7 mm. Rechts die Station landeinwärts: Jahressummen zwischen 2,6 und 12,2 mm, der Sturm brachte 18,0 mm."
-}) : ({
+ },
+ en: {
   locale: "en-GB", coast: "Coast (Caleta Sur de Punta Grande)", inland: "Inland (Quebrada Matancilla)", coastShort: "Coast", inlandShort: "Inland",
   storm: "Storm", y: "Rainfall (mm)", none: "no data",
   tip: (d, f) => d.year === "storm" ? `Storm 16–18 Aug 2026: ${f(d.rain_mm)} mm` : d.rain_mm == null ? `${d.year}: no record` : `${d.year}: ${f(d.rain_mm)} mm, ${d.valid}% of values present`,
   aria: "Bar chart in two panels. Left, the coastal station: annual totals 2019 to 2025 between 4.6 and 40.1 mm, no data for 2024, 44.7 mm in the storm. Right, the inland station: annual totals between 2.6 and 12.2 mm, 18.0 mm in the storm."
-})
+ },
+ es: {
+  locale: "es-CL", coast: "Costa (Caleta Sur de Punta Grande)", inland: "Interior (Quebrada Matancilla)", coastShort: "Costa", inlandShort: "Interior",
+  storm: "Tormenta", y: "Precipitación (mm)", none: "sin datos",
+  tip: (d, f) => d.year === "storm" ? `Tormenta del 16 al 18 de agosto de 2026: ${f(d.rain_mm)} mm` : d.rain_mm == null ? `${d.year}: sin registros` : `${d.year}: ${f(d.rain_mm)} mm, ${d.valid} % de los valores disponibles`,
+  aria: "Gráfico de barras en dos paneles. A la izquierda, la estación costera: totales anuales de 2019 a 2025 entre 4,6 y 40,1 mm, sin datos para 2024; la tormenta aportó 44,7 mm. A la derecha, la estación del interior: totales anuales entre 2,6 y 12,2 mm; la tormenta aportó 18,0 mm."
+ }
+})[document.documentElement.lang.slice(0, 2)]
 ```
 
 ```{ojs}
@@ -769,7 +778,9 @@ sum(wettest_18$rain_mm) / sum(storm_18$rain_mm)
 
 ### Das Portal sagt 0,18 mm
 
-Das Datenportal der Station gibt für den 17. August bei der Auflösung „24 h“ den Wert **0,18 mm** aus. Das ist kein Tippfehler. Finden Sie heraus, wie er zustande kommt.
+Das [Datenportal](https://www.crc1211db.uni-koeln.de/wd/wdVisualisationStationary.php) der Station gibt für den 17. August bei der Auflösung „24 h“ den Wert **0,18 mm** aus. Das ist kein Tippfehler. Finden Sie heraus, wie er zustande kommt.
+
+![Ansicht im Datenportal: Station 31, Tageswerte vom 15. bis 20. August 2026 [@hoffmeister2018s31].](../images/portal-station-31.png){.lightbox fig-alt="Liniendiagramm aus dem Datenportal mit dem Niederschlag in mm an der Station 31 vom 15. bis 20. August 2026. Die y-Achse reicht bis 0,2 mm. Der höchste Punkt liegt am 17. August bei 0,18, am 18. August folgt 0,12, am 19. und 20. August 0."}
 
 ::: {.check data-label="Durch welche Zahl wurde die Tagessumme geteilt?"}
 ::: {.right data-value="144" data-tol="0"}

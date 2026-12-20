@@ -1,0 +1,42 @@
+---
+title: "Setting up your own computer"
+toc: false
+---
+
+In the computer room of the Cologne course, R, RStudio Desktop and the package `tidyverse` are already installed. There you only need the last section, *RStudio settings*. On your own computer, go through all the steps in order.
+
+## Installing R and RStudio
+
+First install [R](https://cran.r-project.org/) and then [RStudio Desktop](https://posit.co/download/rstudio-desktop/). Quarto is included in RStudio.
+
+- **Windows:** Under *Download R for Windows*, choose *base* and download the current version.
+- **macOS:** CRAN offers two installation files. Which one you need is shown in the Apple menu under *About This Mac*. For an “Apple M…” chip, take the file with `arm64` in its name; for an Intel processor, the one with `x86_64`.
+- **Linux:** Follow the instructions on CRAN for your distribution.
+
+## Installing packages {#installing-packages}
+
+Open RStudio and enter in the *Console*:
+
+```r
+install.packages(c("tidyverse", "nycflights13"))
+```
+
+`nycflights13` contains example data for the reading in Chapter 1.
+
+This can take a few minutes. If R asks whether packages should be installed “from sources”, answer `no`. You install the packages only once. After an update of R, for example from 4.5 to 4.6, repeat the installation.
+
+## Checking the installation
+
+```r
+library(tidyverse)
+ggplot(mpg, aes(x = displ, y = hwy)) + geom_point()
+```
+
+If a dot plot appears under *Plots*, everything is ready. If R instead reports *there is no package called 'tidyverse'*, the installation has failed. Run `install.packages("tidyverse")` again and read the messages in the Console.
+
+## RStudio settings {#rstudio-settings}
+
+Two settings apply to all projects. Make them once, under *Tools → Global Options*, and confirm with *OK*:
+
+- **General:** Untick *Restore .RData into workspace at startup* and set *Save workspace to .RData on exit* to *Never*. Otherwise RStudio loads objects from the last session at startup, and errors only become apparent when rendering.
+- **Code:** Activate *Use native pipe operator*. Then Ctrl + Shift + M (Mac: Cmd + Shift + M) inserts the pipe `|>`, which the course uses.

@@ -1,0 +1,119 @@
+---
+title: "Métodos de recolección y análisis de datos"
+subtitle: "Estadística con R a partir del ejemplo de El Niño y la precipitación en el desierto de Atacama"
+toc: false
+---
+
+::: {.column-margin}
+::: {#fig-karte}
+```{ojs}
+//| echo: false
+{
+  const land = await FileAttachment("/data/countries.geojson").json();
+  const places = [
+    ["Iquique", -20.21, -70.15], ["Tocopilla", -22.09, -70.20], ["Antofagasta", -23.65, -70.40], ["Taltal", -25.41, -70.48], ["Copiapó", -27.37, -70.33]
+  ].map(([name, lat, lon]) => ({name, lat, lon}));
+  // CRC1211 stations 31 and 32, coordinates from the CRC1211DB weather data portal
+  const stations = [{lat: -25.1151, lon: -70.458}, {lat: -25.101, lon: -70.401}];
+  const ring = [[-74, -23.5], [-66, -23.5], [-66, -27], [-74, -27], [-74, -23.5]];
+  const band = {type: "Polygon", coordinates: [ring]};
+  if (d3.geoArea(band) > 2 * Math.PI) ring.reverse();
+  const m = ({
+    de: {bolivia: "BOLIVIEN", argentina: "ARGENTINIEN", area: "Untersuchungsgebiet", ocean: "Pazifik", stations: "Stationen",
+         aria: "Karte Nordchiles mit Iquique, Tocopilla, Antofagasta, Taltal und Copiapó, den beiden Wetterstationen nördlich von Taltal und dem Streifen zwischen 23,5° und 27° Süd."},
+    en: {bolivia: "BOLIVIA", argentina: "ARGENTINA", area: "Study area", ocean: "Pacific", stations: "Stations",
+         aria: "Map of northern Chile with Iquique, Tocopilla, Antofagasta, Taltal and Copiapó, the two weather stations north of Taltal and the band between 23.5° and 27° south."},
+    es: {bolivia: "BOLIVIA", argentina: "ARGENTINA", area: "Área de estudio", ocean: "Pacífico", stations: "Estaciones",
+         aria: "Mapa del norte de Chile con Iquique, Tocopilla, Antofagasta, Taltal y Copiapó, las dos estaciones meteorológicas al norte de Taltal y la franja entre 23,5° y 27° de latitud sur."}
+  })[document.documentElement.lang.slice(0, 2)];
+  const countries = [[m.bolivia, -20.6, -67.2], [m.argentina, -26.0, -66.9], ["CHILE", -27.9, -70.0]];
+  return Plot.plot({
+    width: 300, height: 470,
+    ariaLabel: m.aria,
+    style: {fontSize: "12px", color: "#191919", background: "white"},
+    projection: {type: "mercator", domain: {type: "MultiPoint", coordinates: [[-74, -28.3], [-66, -19.6]]}},
+    marks: [
+      Plot.frame({fill: "#dfe9f2", stroke: null}),
+      Plot.geo(land, {fill: d => d.properties.name === "Chile" ? "#ffffff" : "#f3f1ec", stroke: "#8a8a8a", strokeWidth: 0.8}),
+      Plot.geo(band, {fill: "#e8a33d", fillOpacity: 0.22, stroke: "#c07d16", strokeDasharray: "4,3"}),
+      Plot.text([[m.area, -26.75, -67.0]], {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#8a5a10", fontSize: 11, textAnchor: "middle"}),
+      Plot.text(countries, {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#666666", fontSize: 10}),
+      Plot.text([[m.ocean, -22.0, -72.6]], {x: d => d[2], y: d => d[1], text: d => d[0], fill: "#4a6178", fontStyle: "italic"}),
+      Plot.dot(places, {x: "lon", y: "lat", r: 4, fill: "#1b62b5", stroke: "white", strokeWidth: 1.5}),
+      Plot.text(places, {x: "lon", y: "lat", text: "name", dx: -8, textAnchor: "end", fontWeight: 600, stroke: "#dfe9f2", strokeWidth: 4, fill: "#191919"}),
+      Plot.dot(stations, {x: "lon", y: "lat", symbol: "triangle", r: 4.5, fill: "#b8321f", stroke: "white", strokeWidth: 1}),
+      Plot.text([[m.stations, -25.1, -70.33]], {x: d => d[2], y: d => d[1], text: d => d[0], dx: 6, textAnchor: "start", fontWeight: 600, fill: "#b8321f", stroke: "white", strokeWidth: 3})
+    ]
+  });
+}
+```
+
+Norte de Chile con las localidades y estaciones de esta página. Cartografía base: Natural Earth.
+:::
+:::
+
+El desierto de Atacama, en el norte de Chile, es el desierto más árido fuera de las regiones polares. Aun así, una estación meteorológica en su costa, al norte de Taltal, midió casi 45 mm de lluvia del 16 al 18 de agosto de 2026. Una segunda estación, pocos kilómetros tierra adentro, midió 18 mm en esos tres días, más que en cualquiera de los siete años anteriores. La tormenta trajo granizo y nieve; más al norte provocó un aluvión en Iquique e inundaciones en Tocopilla [@dmc2026].
+
+Al mismo tiempo se desarrollaba en el Pacífico un El Niño muy intenso, según uno de los dos índices habituales el más intenso desde el inicio de la serie de mediciones en 1950 ([más información](contexto.qmd#record)) [@cpc2026]. En el sur de Atacama, los inviernos con El Niño traen en promedio más lluvia [@houston2006]. El Niño aún continúa, y si favoreció esta tormenta no se ha investigado hasta ahora. De todos modos, ninguna tormenta aislada podría mostrar la relación en sí; para ello hay que comparar muchos inviernos.
+
+En Atacama, la lluvia puede destruir y también dar lugar a una maravilla natural, a veces en el mismo tramo de costa. En la Ruta 1, la carretera costera entre Paposo y El Cobre, al norte de las dos estaciones meteorológicas, se reactivaron abanicos aluviales, probablemente durante la tormenta de agosto. Se llevaron la carretera en muchos puntos.
+
+![Ruta 1 entre Paposo y El Cobre, octubre de 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0](../images/kuestenstrasse.jpg){fig-alt="Una carretera costera en el desierto está cubierta y socavada en una amplia superficie por escombros y grandes bloques de roca; al fondo, el Pacífico y un tramo intacto de la carretera."}
+
+En el mismo tramo de costa floreció el desierto. Normalmente allí solo sobreviven especies aisladas y muy especializadas, que obtienen su humedad de la neblina costera. Por lo general, el desierto florido llega hacia el norte solo hasta Copiapó, en el Norte Chico de Chile, es decir, hasta el sur de Atacama. En 2026, en cambio, se extendió mucho más al norte, hasta la ciudad costera de Iquique.
+
+![Desierto florido en la Ruta 1, octubre de 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0](../images/desierto-florido.jpg){fig-alt="Una persona con una vara de medición camina en la neblina por una amplia superficie densamente cubierta de pequeñas flores de color azul violáceo."}
+
+::: {.frage}
+**Pregunta de investigación:** ¿Hace El Niño más intensas las lluvias extremas en Atacama, y debería haber sorprendido una tormenta como la de 2026?
+:::
+
+Anote de antemano, en una o dos oraciones, qué respuesta espera. Al final del curso podrá compararla con el resultado.
+
+Para responder la pregunta con datos, esta debe volverse medible. Usted debe definir qué cuenta como lluvia extrema, dónde se mide y qué años se consideran años de El Niño. Por eso, en el curso la pregunta es:
+
+::: {.frage}
+**Operacionalizada:** ¿Es mayor la precipitación diaria más intensa de un invierno, en la franja entre 23,5° y 27° de latitud sur en la que se encuentra Taltal, en los inviernos con El Niño que en los demás inviernos? ¿Y qué valor se habría podido esperar, según esto, para un invierno con El Niño como el de 2026?
+:::
+
+Cada una de estas definiciones puede cambiar el resultado. Qué inviernos se consideran inviernos con El Niño depende, por ejemplo, del índice que se utilice ([más información](contexto.qmd#record)).
+
+Los datos para ello son 41 inviernos, de 1979 a 2019, tomados de un catálogo de eventos publicado. Con tan pocos inviernos, una diferencia entre los inviernos con El Niño y los demás también puede surgir por azar. Qué tan grande es y con qué claridad se distingue del azar lo comprobará con métodos estadísticos. Para ello, el curso lo lleva desde las primeras líneas de código en R hasta la regresión y el aprendizaje automático.
+
+El curso acompaña la asignatura de maestría «Methoden der Datenerhebung und Datenanalyse» (Métodos de recolección y análisis de datos) de Geografía en la Universidad de Colonia. Los datos provienen directamente de la investigación. Las dos estaciones meteorológicas al norte de Taltal son operadas por el [Centro de Investigación Colaborativa 1211 «Earth – Evolution at the dry limit»](https://sfb1211.uni-koeln.de/) de Colonia, y con sus mediciones trabajará usted en el capítulo 1.
+
+No necesita conocimientos de programación. Además, el curso está abierto a todas las personas que deseen aprender estadística con R de forma autodidacta.
+
+## Cómo trabajar con el curso
+
+- Usted trabaja con R y RStudio. En la sala de computación del curso de Colonia están instalados ambos y el paquete `tidyverse`; en su propio computador, siga las [instrucciones de instalación](instalacion.qmd).
+- Para cada capítulo, cree en RStudio un notebook de Quarto vacío. Al final contendrá su código, sus resultados y su interpretación.
+- Escriba el código usted mismo, porque al escribirlo comete los errores con los que se aprende R.
+- En la página del curso verá cómo funciona el código y podrá comprobar sus resultados. Los gráficos ilustran los conceptos estadísticos. El código de la página del curso se ejecuta en su navegador.
+- Intente primero resolver cada tarea por su cuenta y compare después. Esto también vale para las herramientas de IA. Cómo usarlas de manera adecuada se explica en [Uso de la IA](uso-de-ia.qmd).
+
+Las preguntas para discutir al final de los capítulos también sirven para el trabajo en grupo.
+
+## Capítulos
+
+| Capítulo | Lo que aprenderá |
+|---|---|
+| [1 ¿Qué mide una estación?](capitulo-1.qmd) | RStudio y notebook, leer y filtrar datos, suma, media y mediana, primeros gráficos |
+| [2 ¿Error de medición o evento extremo?](capitulo-2.qmd) *(en preparación)* | Preparar y transformar datos, dispersión y correlación, muestra y error estándar, gráficos con `ggplot2` |
+| 3 ¿Son más intensos los extremos invernales con El Niño? *(en preparación)* | Regresión lineal |
+| 4 ¿Qué tan seguro es esto? *(en preparación)* | Intervalos de confianza y pruebas, bootstrap y prueba de permutación |
+| 5 ¿Reconoce un algoritmo tipos de eventos? *(en preparación)* | Aprendizaje automático: clasificación, validación cruzada, random forest |
+
+Todos los métodos y herramientas de cada capítulo se encuentran en el [Resumen del curso](resumen.qmd). Encontrará más sobre Atacama y El Niño en [Contexto](contexto.qmd).
+
+## Datos
+
+- **Estaciones meteorológicas:** Hoffmeister, D. (2018): Meteorological and soil measurements of the permanent weather stations in the Atacama desert, Chile. CRC1211 Database. [doi:10.5880/CRC1211DB.1](https://doi.org/10.5880/CRC1211DB.1), CC BY-NC-SA 4.0. Valores de las estaciones 31 y 32 obtenidos del [portal de datos](https://www.crc1211db.uni-koeln.de/), consultados el 16 de diciembre de 2026 y agregados para el curso en totales horarios y anuales.
+- **Catálogo de eventos:** Matus, F. et al. (2026): Extreme precipitation events: a comprehensive catalog for northern Chile (17.5°S to 30.0°S). Earth System Science Data 18, 7861–7881. [doi:10.5194/essd-18-7861-2026](https://doi.org/10.5194/essd-18-7861-2026). Datos: Zenodo, versión del 7 de septiembre de 2026, [doi:10.5281/zenodo.22647467](https://doi.org/10.5281/zenodo.22647467), CC BY 4.0. Para el curso: la precipitación diaria más intensa de cada invierno (junio a agosto) de 1979 a 2019 en la franja de 23,5° a 27° de latitud sur.
+
+## Referencias
+
+::: {#refs}
+:::
+
+Dennis Handy, Universidad de Colonia. Material del curso bajo [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), datos bajo las licencias indicadas arriba.

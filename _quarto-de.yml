@@ -14,6 +14,8 @@ website:
         text: Start
       - href: deutsch/kapitel-1.qmd
         text: "Kapitel 1"
+      - href: deutsch/kapitel-2.qmd
+        text: "Kapitel 2"
       - text: "Weiterführendes"
         menu:
           - href: deutsch/uebersicht.qmd
