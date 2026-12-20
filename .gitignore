@@ -40,8 +40,16 @@ vignettes/*.pdf
 .Renviron
 .env
 
-# pkgdown site
-docs/
+# Quarto working files (docs/ is committed: GitHub Pages serves it)
+/.quarto/
+*_files/
+!docs/**/*_files/
+**/*.quarto_ipynb
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
 
 # translation temp files
 po/*~

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this course material, please cite it as below."
+title: "Atacama R Course"
+abstract: >-
+  A self-paced course in statistics and data analysis with R that uses
+  rainfall extremes in the Atacama Desert and their link to El Niño as its
+  case study.
+authors:
+  - family-names: Handy
+    given-names: Dennis
+    email: dhandy1@uni-koeln.de
+    affiliation: University of Cologne
+repository-code: "https://github.com/d-handy/atacama-r-course"
+license: CC-BY-NC-SA-4.0
+keywords:
+  - R
+  - statistics
+  - data analysis
+  - course
+  - Atacama Desert
+  - El Niño
