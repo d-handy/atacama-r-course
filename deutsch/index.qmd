@@ -65,7 +65,11 @@ Am selben Küstenabschnitt blühte die Wüste. Sonst überleben dort nur vereinz
 ![Desierto florido an der Ruta 1, Oktober 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0](../images/desierto-florido.jpg){fig-alt="Eine Person mit Messstange geht im Nebel über eine weite Fläche, die dicht mit kleinen blauvioletten Blüten bedeckt ist."}
 
 ::: {.frage}
-**Forschungsfrage:** Macht El Niño die Extremregen in der Atacama stärker, und hätte man von einem Sturm wie 2026 überrascht sein dürfen?
+**Forschungsfrage:** War der Sturm vom August 2026 ein El-Niño-Sturm?
+
+1. Wie extrem war das Ereignis? (Kapitel 1 und 2)
+2. Bringen El-Niño-Winter stärkere Extremregen, und je stärker El Niño, desto stärker? (Kapitel 3)
+3. Wie sicher ist das, und was hätte man für 2026 erwarten dürfen? (Kapitel 4)
 :::
 
 Halten Sie vorab in ein oder zwei Sätzen fest, welche Antwort Sie erwarten. Am Ende des Kurses können Sie sie mit dem Ergebnis vergleichen.
@@ -73,7 +77,7 @@ Halten Sie vorab in ein oder zwei Sätzen fest, welche Antwort Sie erwarten. Am 
 Um die Frage mit Daten zu beantworten, muss sie messbar werden. Sie müssen festlegen, was als Extremregen zählt, wo gemessen wird und welche Jahre als El-Niño-Jahre gelten. Im Kurs lautet die Frage deshalb:
 
 ::: {.frage}
-**Operationalisiert:** Fällt der stärkste Tagesniederschlag eines Winters im Streifen zwischen 23,5° und 27° Süd, in dem Taltal liegt, in El-Niño-Wintern höher aus als in anderen Wintern? Und welchen Wert hätte man danach für einen El-Niño-Winter wie 2026 erwarten können?
+**Operationalisiert:** Fällt der stärkste Tagesniederschlag eines Winters im Streifen zwischen 23,5° und 27° Süd, in dem Taltal liegt, in El-Niño-Wintern höher aus als in anderen Wintern, und steigt er mit der Stärke des El Niño? Und welchen Wert hätte man danach für einen El-Niño-Winter wie 2026 erwarten können?
 :::
 
 Jede dieser Festlegungen kann das Ergebnis verändern. Welche Winter als El-Niño-Winter gelten, hängt zum Beispiel davon ab, welchen Index man verwendet ([mehr dazu](weiterfuehrend.qmd#rekord)).

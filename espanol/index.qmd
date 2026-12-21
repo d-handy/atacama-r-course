@@ -65,7 +65,11 @@ En el mismo tramo de costa floreció el desierto. Normalmente allí solo sobrevi
 ![Desierto florido en la Ruta 1, octubre de 2026. Foto: Dennis Handy, CC BY-NC-SA 4.0](../images/desierto-florido.jpg){fig-alt="Una persona con una vara de medición camina en la neblina por una amplia superficie densamente cubierta de pequeñas flores de color azul violáceo."}
 
 ::: {.frage}
-**Pregunta de investigación:** ¿Hace El Niño más intensas las lluvias extremas en Atacama, y debería haber sorprendido una tormenta como la de 2026?
+**Pregunta de investigación:** ¿Fue la tormenta de agosto de 2026 una tormenta de El Niño?
+
+1. ¿Qué tan extremo fue el evento? (capítulos 1 y 2)
+2. ¿Traen los inviernos con El Niño lluvias extremas más intensas, y cuanto más fuerte El Niño, más intensas? (capítulo 3)
+3. ¿Qué tan seguro es eso, y qué se habría podido esperar para 2026? (capítulo 4)
 :::
 
 Anote de antemano, en una o dos oraciones, qué respuesta espera. Al final del curso podrá compararla con el resultado.
@@ -73,7 +77,7 @@ Anote de antemano, en una o dos oraciones, qué respuesta espera. Al final del c
 Para responder la pregunta con datos, esta debe volverse medible. Usted debe definir qué cuenta como lluvia extrema, dónde se mide y qué años se consideran años de El Niño. Por eso, en el curso la pregunta es:
 
 ::: {.frage}
-**Operacionalizada:** ¿Es mayor la precipitación diaria más intensa de un invierno, en la franja entre 23,5° y 27° de latitud sur en la que se encuentra Taltal, en los inviernos con El Niño que en los demás inviernos? ¿Y qué valor se habría podido esperar, según esto, para un invierno con El Niño como el de 2026?
+**Operacionalizada:** ¿Es mayor la precipitación diaria más intensa de un invierno, en la franja entre 23,5° y 27° de latitud sur en la que se encuentra Taltal, en los inviernos con El Niño que en los demás inviernos, y aumenta con la intensidad de El Niño? ¿Y qué valor se habría podido esperar, según esto, para un invierno con El Niño como el de 2026?
 :::
 
 Cada una de estas definiciones puede cambiar el resultado. Qué inviernos se consideran inviernos con El Niño depende, por ejemplo, del índice que se utilice ([más información](contexto.qmd#record)).

@@ -23,6 +23,19 @@ También las dataciones difieren ampliamente. Hartley y Chong [-@hartley2002] co
 
 Normalmente, los vientos alisios empujan hacia el oeste el agua superficial cálida del Pacífico tropical, mientras que frente a Sudamérica aflora agua fría. Cada pocos años los alisios se debilitan, y el Pacífico central y oriental se calienta durante varios meses. Esta fase se llama El Niño; su contraparte fría, La Niña. Como el océano y la atmósfera actúan conjuntamente en este proceso, se habla de *El Niño–Southern Oscillation*, abreviado ENSO.
 
+::: {.panel-tabset}
+#### Normal
+![](../images/enso-normal-es.svg){fig-alt="Mapa esquemático del Pacífico tropical en condiciones normales: alisios intensos soplan de este a oeste, el agua cálida se acumula en el oeste y frente a Sudamérica aflora agua fría. Están marcadas la región Niño 3.4 y Atacama."}
+
+#### El Niño
+![](../images/enso-elnino-es.svg){fig-alt="El mismo mapa esquemático durante El Niño: los alisios se debilitan, el agua cálida llega hasta Ecuador y Perú, el Pacífico occidental está más frío de lo normal."}
+
+#### La Niña
+![](../images/enso-lanina-es.svg){fig-alt="El mismo mapa esquemático durante La Niña: los alisios son aún más intensos, el agua fría se extiende desde Sudamérica muy al oeste, el Pacífico occidental está más cálido de lo normal."}
+:::
+
+Mapa esquemático del Pacífico tropical en condiciones normales, durante El Niño y durante La Niña. Durante La Niña, los alisios soplan más fuerte de lo habitual y empujan más agua cálida hacia el oeste, y frente a Sudamérica aflora más agua fría [@nos2026]. Mapa base: Natural Earth.
+
 «El Niño», es decir, el Niño Jesús, era originalmente el nombre de una corriente marina que aparecía cada año en torno a Navidad frente al norte del Perú y Ecuador. Que hoy designemos con él un calentamiento de todo el Pacífico tropical se debe a la investigación, por ejemplo a Bjerknes [-@bjerknes1969], quien relacionó la temperatura del mar con una oscilación de la presión atmosférica a gran escala, la Southern Oscillation. Sin embargo, según Adamson [-@adamson2022], los intereses económicos y geopolíticos tuvieron en ello tanto peso como las observaciones.
 
 Cómo se define El Niño tiene también consecuencias prácticas, porque de ello pueden depender, por ejemplo, fondos para el desarrollo [@adamson2022]. A comienzos de 2017 se calentó solo el extremo oriental del Pacífico tropical frente a Sudamérica, tras lo cual hubo en el Perú y Ecuador fuertes lluvias con grandes daños [@garreaud2018]. Según Adamson, las definiciones habituales dificultaron la preparación para este «El Niño costero» en el Perú.

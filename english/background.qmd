@@ -23,6 +23,19 @@ The datings also differ widely. Hartley and Chong [-@hartley2002] conclude from 
 
 Normally the trade winds push the warm surface water of the tropical Pacific westwards, while cold water wells up off South America. Every few years the trade winds weaken, and the central and eastern Pacific warms for several months. This phase is called El Niño, its cold counterpart La Niña. Because ocean and atmosphere interact in this process, it is called the *El Niño–Southern Oscillation*, ENSO for short.
 
+::: {.panel-tabset}
+#### Normal
+![](../images/enso-normal-en.svg){fig-alt="Schematic map of the tropical Pacific under normal conditions: strong trade winds blow from east to west, warm water lies in the west, cold water wells up off South America. The Niño 3.4 region and the Atacama are marked."}
+
+#### El Niño
+![](../images/enso-elnino-en.svg){fig-alt="The same schematic map during El Niño: the trade winds weaken, warm water reaches Ecuador and Peru, the western Pacific is cooler than usual."}
+
+#### La Niña
+![](../images/enso-lanina-en.svg){fig-alt="The same schematic map during La Niña: the trade winds are even stronger, cold water extends far west from South America, the western Pacific is warmer than usual."}
+:::
+
+Schematic map of the tropical Pacific under normal conditions, during El Niño and during La Niña. During La Niña the trade winds are stronger than usual and push more warm water westwards, and more cold water wells up off South America [@nos2026]. Base map: Natural Earth.
+
 “El Niño”, the Christ Child, was originally the name of an ocean current that appeared every year around Christmas off northern Peru and Ecuador. That today we use it to mean a warming of the entire tropical Pacific goes back to research, for example to Bjerknes [-@bjerknes1969], who linked sea temperature to a large-scale fluctuation in air pressure, the Southern Oscillation. According to Adamson [-@adamson2022], however, economic and geopolitical interests played as large a part in this as the observations did.
 
 How El Niño is defined also has practical consequences, because development funding, for example, can depend on it [@adamson2022]. In early 2017, only the far eastern tropical Pacific off South America warmed, after which heavy rainfall caused severe damage in Peru and Ecuador [@garreaud2018]. According to Adamson, the usual definitions made it harder to prepare for this “coastal El Niño” in Peru.

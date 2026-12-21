@@ -23,6 +23,19 @@ Auch die Datierungen gehen weit auseinander. Hartley und Chong [-@hartley2002] s
 
 Normalerweise schieben die Passatwinde das warme Oberflächenwasser des tropischen Pazifiks nach Westen, während vor Südamerika kaltes Wasser aufsteigt. Alle paar Jahre lassen die Passate nach, und der zentrale und östliche Pazifik erwärmt sich für mehrere Monate. Diese Phase heißt El Niño, ihr kaltes Gegenstück La Niña. Weil Ozean und Atmosphäre dabei zusammenwirken, spricht man von der *El Niño–Southern Oscillation*, kurz ENSO.
 
+::: {.panel-tabset}
+#### Normal
+![](../images/enso-normal-de.svg){fig-alt="Schemakarte des tropischen Pazifiks im Normalzustand: kräftige Passatwinde wehen von Ost nach West, warmes Wasser liegt im Westen, vor Südamerika steigt kaltes Wasser auf. Markiert sind die Niño-3.4-Region und die Atacama."}
+
+#### El Niño
+![](../images/enso-elnino-de.svg){fig-alt="Dieselbe Schemakarte bei El Niño: Die Passate lassen nach, warmes Wasser reicht bis vor Ecuador und Peru, der Westpazifik ist kühler als sonst."}
+
+#### La Niña
+![](../images/enso-lanina-de.svg){fig-alt="Dieselbe Schemakarte bei La Niña: Die Passate wehen noch kräftiger, kaltes Wasser reicht von Südamerika weit nach Westen, der Westpazifik ist wärmer als sonst."}
+:::
+
+Schematische Karte des tropischen Pazifiks im Normalzustand, bei El Niño und bei La Niña. Bei La Niña wehen die Passate stärker als sonst und schieben mehr warmes Wasser nach Westen, vor Südamerika steigt mehr kaltes Wasser auf [@nos2026]. Kartengrundlage: Natural Earth.
+
 „El Niño“, das Christkind, war ursprünglich der Name einer Meeresströmung, die jedes Jahr um Weihnachten vor Nordperu und Ecuador auftrat. Dass wir damit heute eine Erwärmung des gesamten tropischen Pazifiks meinen, geht auf die Forschung zurück, etwa auf Bjerknes [-@bjerknes1969], der die Meerestemperatur mit einer großräumigen Luftdruckschwankung in Verbindung brachte, der Southern Oscillation. Adamson [-@adamson2022] zufolge hatten wirtschaftliche und geopolitische Interessen daran aber ebenso viel Anteil wie die Beobachtungen.
 
 Wie El Niño definiert ist, hat auch praktische Folgen, weil davon zum Beispiel Entwicklungsgelder abhängen können [@adamson2022]. Anfang 2017 erwärmte sich nur der äußerste Osten des tropischen Pazifiks vor Südamerika, worauf in Peru und Ecuador schwere Regenfälle mit großen Schäden folgten [@garreaud2018]. Adamson zufolge haben die üblichen Definitionen die Vorsorge für diesen „Küsten-El-Niño“ in Peru erschwert.
