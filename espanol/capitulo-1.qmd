@@ -518,6 +518,8 @@ El texto fuera de los chunks se escribe en Markdown. Bastan unos pocos caractere
 
 Las fórmulas van entre dos signos de dólar y siguen la notación de LaTeX. `\bar{x}` genera una x con una barra encima, el símbolo habitual de la media. Las llaves alrededor de la coma evitan que aparezca un espacio después de la coma decimal.
 
+En la vista Source se ven los propios caracteres de Markdown. Haga clic en *Visual*, arriba a la izquierda del editor, para ver el texto con formato. Después vuelva con *Source*.
+
 **Ahora usted:** Estructure su notebook. Ponga un título sobre cada sección, por ejemplo «Datos» y «El 17 de agosto», y destaque el total diario en su frase sobre el 17 de agosto.
 
 Escriba `sessionInfo()` en un chunk propio, al final de su notebook. A partir de ahora inserte los chunks nuevos encima de él. La salida registra con qué versión de R y qué versiones de paquetes se obtuvieron sus resultados.

@@ -518,6 +518,8 @@ You write the text outside the chunks in Markdown. A few characters are enough:
 
 Formulas go between two dollar signs and follow LaTeX notation. `\bar{x}` produces an x with a bar, the usual symbol for the mean.
 
+In the Source view you see the Markdown characters themselves. Click *Visual* at the top left of the editor to see the text formatted. Then switch back with *Source*.
+
 **Your turn:** Structure your notebook. Put a heading above each section, for example “Data” and “17 August”, and highlight the daily total in your sentence about 17 August.
 
 In a separate chunk at the very end of your notebook, write `sessionInfo()`. From now on, insert new chunks above it. The output records which R version and which package versions produced your results.

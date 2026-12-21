@@ -518,6 +518,8 @@ Text außerhalb der Chunks schreiben Sie in Markdown. Wenige Zeichen genügen:
 
 Formeln stehen zwischen zwei Dollarzeichen und folgen der Schreibweise von LaTeX. `\bar{x}` erzeugt ein x mit Strich, das übliche Zeichen für den Mittelwert. Die geschweiften Klammern um das Komma verhindern, dass nach dem Dezimalkomma eine Lücke entsteht.
 
+In der Source-Ansicht sehen Sie die Markdown-Zeichen selbst. Klicken Sie oben links im Editor auf *Visual*, um den Text formatiert zu sehen. Wechseln Sie danach mit *Source* zurück.
+
 **Jetzt Sie:** Gliedern Sie Ihr Notebook. Setzen Sie über jeden Abschnitt eine Überschrift, etwa „Daten“ und „Der 17. August“, und heben Sie in Ihrem Satz zum 17. August die Tagessumme hervor.
 
 Schreiben Sie in einen eigenen Chunk ganz am Ende Ihres Notebooks `sessionInfo()`. Neue Chunks fügen Sie ab jetzt darüber ein. Die Ausgabe hält fest, mit welcher R-Version und welchen Paketversionen Ihre Ergebnisse entstanden sind.
